@@ -305,3 +305,11 @@ footer h2{font-size:20px;font-weight:700}.phone{display:inline-block;font-size:3
 .gooey-active{transition:transform 800ms cubic-bezier(.22,1.16,.36,1)}.gooey-stretch{transform-box:fill-box;transform-origin:center}
 @media(max-width:760px){.detail-layout{grid-template-columns:1fr;gap:24px}.detail-image{min-height:300px}.detail-image img{height:300px}.detail-taste{grid-template-columns:1fr;padding:22px;margin-top:40px}.detail-taste .tasting-panel{grid-column:auto;order:initial}.recommend-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.recommend-card strong,.recommend-card b,.recommend-card span{font-size:14px}.detail-recommend{margin-top:40px}.social a,.social svg{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.gooey-active{transition:none}}
+
+/* Seoul Wine wordmark and cleaner slide controls */
+.logo{font-family:Pretendard,'Noto Sans KR',sans-serif;font-size:22px;font-weight:800;letter-spacing:.01em;color:#333;line-height:1;white-space:nowrap}
+.hero-controls .circle:hover,.hero-controls .circle:focus{text-decoration:none}
+.hero-controls .circle{transition:none;text-shadow:0 1px 2px #fff,0 0 5px #fff}
+.hero-controls:is([data-theme=burgundy],[data-theme=charcoal],[data-theme=forest]) .circle{text-shadow:0 1px 2px #201617,0 0 5px #201617}
+.hero-dots{transition:none}
+@media(max-width:760px){.logo{font-size:20px}}
