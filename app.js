@@ -149,8 +149,7 @@ function menuLinks(entries) {
 }
 document.querySelector('.main-nav').innerHTML = menuGroups.map(([name, url, entries], index) => `
   <div class="nav-item">
-    <a class="${index === 4 ? 'accent' : ''}" href="${url}">${name}</a>
-    <button class="nav-expand" aria-label="${name} 하위 메뉴" aria-expanded="false" aria-controls="submenu-${index}">⌄</button>
+    <a class="nav-trigger ${index === 4 ? 'accent' : ''}" href="${url}" aria-expanded="false" aria-controls="submenu-${index}">${name}</a>
     <ul id="submenu-${index}" class="submenu" hidden>${menuLinks(entries)}</ul>
   </div>`).join('');
 document.querySelector('#mobile-nav').innerHTML = menuGroups.map(([name, url, entries]) => `
@@ -162,14 +161,14 @@ document.querySelectorAll('#mobile-nav a').forEach(link => link.addEventListener
 }));
 const navItems = [...document.querySelectorAll('.nav-item')];
 function setMenu(item, open) {
-  item.querySelector('.nav-expand').setAttribute('aria-expanded', String(open));
+  item.querySelector('.nav-trigger').setAttribute('aria-expanded', String(open));
   item.querySelector('.submenu').hidden = !open;
 }
 function openMenu(item) {
   navItems.forEach(other => setMenu(other, item === other));
 }
 navItems.forEach(item => {
-  const toggle = item.querySelector('.nav-expand');
+  const toggle = item.querySelector('.nav-trigger');
   item.addEventListener('mouseenter', () => openMenu(item));
   item.addEventListener('mouseleave', () => {
     if (!item.contains(document.activeElement)) setMenu(item, false);
@@ -178,9 +177,10 @@ navItems.forEach(item => {
     if (!item.contains(event.relatedTarget)) setMenu(item, false);
   });
   toggle.addEventListener('click', event => {
-    if (event.detail && matchMedia('(hover: hover)').matches) openMenu(item);
-    else if (toggle.getAttribute('aria-expanded') === 'true') setMenu(item, false);
-    else openMenu(item);
+    if (matchMedia('(hover: none)').matches && toggle.getAttribute('aria-expanded') !== 'true') {
+      event.preventDefault();
+      openMenu(item);
+    }
   });
   item.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
