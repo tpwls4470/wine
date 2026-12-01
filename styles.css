@@ -327,3 +327,11 @@ footer h2{font-size:20px;font-weight:700}.phone{display:inline-block;font-size:3
 /* Give bestseller bottles more space inside their existing cards. */
 #popular .product-photo img{transform:scale(.84);transform-origin:center;transition:transform .25s}
 #popular .product:hover .product-photo img{transform:scale(.88)}
+
+/* 상품 크기와 상세 정보 정렬 */
+#spirit-grid [data-product="1000000027"] img, #spirit-grid [data-product="1000001597"] img { transform: scale(.64); }
+#spirit-grid [data-product="1000000027"]:hover img, #spirit-grid [data-product="1000001597"]:hover img { transform: scale(.68); }
+.taste-row { grid-template-columns: 40px 1fr; }
+.detail-taste { margin-top: 36px; }
+#cart-notice:empty { display: none; }
+.fact-note { margin: 10px 0 16px; color: #716863; font-size: 16px; }

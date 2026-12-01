@@ -8,9 +8,9 @@ const catalog=[
 {id:'1000000705',name:'오린 스위프트 팔레르모 2022',en:'Orin Swift Palermo',price:85000,old:200000,type:'red',purposes:['gift','party','premium'],img:'wine-4.png'},
 {id:'1000002361',name:'바타시올로 모스카토 스푸만테',en:'Batasiolo, Moscato Spumante',price:31000,old:53000,type:'sparkling',purposes:['daily','party','wedding','gift'],img:'wine-5.png'},
 {id:'1000002408',name:'샤또 마고 2015',en:'Château Margaux 2015',price:3300000,type:'red',purposes:['premium','gift'],img:'premium-1.png',tag:'그랑 크뤼'},
-{id:'1000002425',name:'루이 로드레 크리스탈 로제 2004',en:'Louis Roederer, Cristal Rosé 2004',price:1780000,type:'sparkling',purposes:['premium','gift','wedding'],img:'premium-2.png',tag:'프레스티지 샴페인'},
+{id:'1000002425',name:'루이 로드레 크리스탈 로제 2004',en:'Louis Roederer, Cristal Rosé 2004',price:1780000,type:'sparkling',purposes:['premium','gift','wedding'],img:'cristal-rose-2004-hd.png',tag:'프레스티지 샴페인'},
 {id:'1000002420',name:'샤또 오브리옹 2019',en:'Château Haut-Brion 2019',price:1210000,type:'red',purposes:['premium','gift'],img:'haut-brion-hd.png',tag:'그랑 크뤼'},
-{id:'1000000932',name:'돔 페리뇽 X 무라카미 에디션',en:'Dom Pérignon X Murakami',price:490000,old:530000,type:'sparkling',purposes:['premium','wedding','gift'],img:'dom-perignon-hd.png',tag:'프레스티지 샴페인'},
+{id:'1000000932',name:'돔 페리뇽 X 무라카미 에디션',en:'Dom Pérignon X Murakami',price:490000,old:530000,type:'sparkling',purposes:['premium','wedding','gift'],img:'dom-perignon-v2.png',tag:'프레스티지 샴페인'},
 {id:'1000000027',name:'글렌피딕 18년',en:'Glenfiddich 18 Years Old',price:175000,old:290000,type:'spirit',purposes:['premium','gift'],img:'spirit-1.png'},
 {id:'1000001782',name:'발베니 12년 더블우드',en:'Balvenie 12 Year Old DoubleWood',price:100000,old:200000,type:'spirit',purposes:['gift','premium'],img:'balvenie-12-hd.png'},
 {id:'1000001597',name:'맥캘란 12년 셰리 오크',en:'The Macallan 12 Sherry Oak',price:135000,old:160000,type:'spirit',purposes:['gift','premium'],img:'spirit-3.png'},
@@ -27,8 +27,8 @@ render('popular-grid',catalog.slice(0,5));render('premium-grid',catalog.slice(5,
 const hero=document.querySelector('.hero'),track=document.querySelector('.hero-track'),dots=document.querySelector('.hero-dots');
 const slides = [
   {theme:'ivory', label:'기업 선물 · 행사 · 웨딩', title:'행사 와인,|수량과 예산만 알려주세요', description:'행사의 목적과 예산에 맞춰 서울와인이 추천 리스트와 견적을 안내합니다.', action:'견적 요청하기', href:'#business', secondAction:'선물세트 보기', second:'#finder', photos:['wine-2','purpose-1','premium-1','purpose-3','spirit-1']},
-  {theme:'burgundy', label:'와인 선물세트', title:'고마운 분께,|마음을 전하는 한 병', description:'받는 분의 취향과 예산에 맞는 와인 선물을 찾아보세요.', action:'선물세트 보기', href:'#finder', secondAction:'대량 주문 견적', second:'#business', photos:['purpose-2','purpose-1','premium-2']},
-  {theme:'charcoal', label:'PREMIUM COLLECTION', title:'그랑 크뤼와|프레스티지 샴페인', description:'샤또 마고, 크리스탈, 돔 페리뇽까지. 특별한 날을 위한 서울와인 셀렉션.', action:'컬렉션 보기', href:'#premium', secondAction:'매장 상담 안내', second:'#contact', photos:['premium-2','premium-1','premium-4']},
+  {theme:'burgundy', label:'와인 선물세트', title:'고마운 분께,|마음을 전하는 한 병', description:'받는 분의 취향과 예산에 맞는 와인 선물을 찾아보세요.', action:'선물세트 보기', href:'#finder', secondAction:'대량 주문 견적', second:'#business', photos:['purpose-2','purpose-1','cristal-rose-2004-hd']},
+  {theme:'charcoal', label:'PREMIUM COLLECTION', title:'그랑 크뤼와|프레스티지 샴페인', description:'샤또 마고, 크리스탈, 돔 페리뇽까지. 특별한 날을 위한 서울와인 셀렉션.', action:'컬렉션 보기', href:'#premium', secondAction:'매장 상담 안내', second:'#contact', photos:['cristal-rose-2004-hd','premium-1','dom-perignon-v2']},
   {theme:'golden', label:'이달의 특가', title:'이번 달만 이 가격,|서울와인 이달의 특가', description:'스테디셀러부터 스파클링까지, 예산에 맞춰 골라보세요.', action:'특가 상품 보기', href:'#popular', tab:'sale', secondAction:'3만원 이하 와인', second:'#popular', secondTab:'under30', photos:['wine-1','wine-4','wine-5']},
   {theme:'forest', label:'SPIRITS', title:'싱글몰트부터|블렌디드까지', description:'글렌피딕, 맥캘란, 발렌타인. 서울와인의 스피릿 셀렉션을 만나보세요.', action:'스피릿 보기', href:'#spirits', secondAction:'매장 상담 안내', second:'#contact', photos:['spirit-1','spirit-3','spirit-4']}
 ];
@@ -235,19 +235,29 @@ function tastingPanel(product, scores) {
   if (product.type === 'spirit') return `
     <h3>위스키 테이스팅</h3>
     <p>향과 함께 즐기기 좋은 음식을 확인해 보세요.</p>
-    <p>도수와 용량은 공식 상품 페이지에서 확인할 수 있습니다.</p>`;
+    <p>상품의 향과 풍미를 살펴보세요.</p>`;
   return '<h3>테이스팅 프로필</h3>' + ['당도','산도','바디','탄닌'].map((label, i) => {
     const score = scores[i];
     return `<div class="taste-row"><span>${label}</span>${score === null ?
       '<span class="taste-na">미표기</span>' :
-      `<span class="taste-bars" role="img" aria-label="${score}/5">${Array.from({length:5}, (_, n) => `<i class="${n < score ? 'filled' : ''}"></i>`).join('')}</span><span>${score}/5</span>`}</div>`;
+      `<span class="taste-bars" role="img" aria-label="${score}/5">${Array.from({length:5}, (_, n) => `<i class="${n < score ? 'filled' : ''}"></i>`).join('')}</span>`}</div>`;
   }).join('');
 }
+// 상품 정보는 서울와인 및 각 상품의 유통 사양을 참고했습니다.
 const verifiedProductFacts = {
-  '1000000203': {alcohol:'13%', grape:'소비뇽 블랑', origin:'뉴질랜드 · 말보로'},
-  '1000002138': {alcohol:'12.5%', grape:'샤르도네', origin:'프랑스 · 부르고뉴'},
-  '1000001920': {volume:'750ml', alcohol:'13%', grape:'소비뇽 블랑'},
-  '1000000932': {volume:'750ml', origin:'프랑스'}
+ '1000000203': {volume:'750ml',alcohol:'13%',grape:'소비뇽 블랑',origin:'뉴질랜드 · 말보로'},
+ '1000002138': {volume:'750ml',alcohol:'12.5%',grape:'샤르도네',origin:'프랑스 · 부르고뉴'},
+ '1000001920': {volume:'750ml',alcohol:'13%',grape:'소비뇽 블랑'},
+ '1000000705': {volume:'750ml',alcohol:'15.2%'},
+ '1000002361': {volume:'750ml',alcohol:'6.5%'},
+ '1000002408': {volume:'750ml',alcohol:'13.5%'},
+ '1000002425': {volume:'750ml',alcohol:'12%'},
+ '1000002420': {volume:'750ml',alcohol:'14.5%'},
+ '1000000932': {volume:'750ml',alcohol:'12.5%',origin:'프랑스'},
+ '1000000027': {volume:'700ml',alcohol:'40%'},
+ '1000001782': {volume:'700ml',alcohol:'40%'},
+ '1000001597': {volume:'700ml',alcohol:'40%'},
+ '1000001940': {volume:'700ml',alcohol:'40%'}
 };
 const productOrigins = {
  '1000000203':'뉴질랜드', '1000002138':'프랑스', '1000001920':'뉴질랜드',
@@ -276,16 +286,15 @@ function openProduct(product) {
           ${fact('용량',facts.volume)}${fact('알코올 도수',facts.alcohol)}${facts.grape ? fact('품종',facts.grape) : ''}${facts.origin ? fact('원산지',facts.origin) : ''}
           ${fact('향',flavor)}${fact('추천 페어링',pair)}
         </dl>
+        <p class="fact-note">용량과 도수는 유통 사양에 따라 달라질 수 있습니다.</p>
         <div class="detail-actions">
           <button class="btn outline" type="button" id="add-to-cart">장바구니 담기</button>
           <a class="btn" href="${detail(product)}" target="_blank" rel="noopener">구매하기 ↗</a>
         </div>
         <p id="cart-notice" role="status"></p>
-        <p class="detail-pickup">주류는 서울와인 매장 방문 수령으로 안내됩니다.</p>
-        <a class="detail-official" href="${detail(product)}" target="_blank" rel="noopener">공식 상품정보 및 재고 확인 ↗</a>
       </div>
     </div>
-    <section class="detail-taste"><div><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미' : '이 와인의 취향을 살펴보세요'}</h3><p>와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.</p></div><div class="tasting-panel">${tastingPanel(product, scores)}<p class="taste-note">향과 지표는 시안용 참고 정보이며 실제 상품 정보와 다를 수 있습니다.</p></div></section>
+    <section class="detail-taste"><div><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미' : '이 와인의 스타일을 살펴보세요'}</h3><p>와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.</p></div><div class="tasting-panel">${tastingPanel(product, scores)}<p class="taste-note">향과 지표는 시안용 참고 정보이며 실제 상품 정보와 다를 수 있습니다.</p></div></section>
     <section class="detail-recommend"><p class="eyebrow">YOU MAY ALSO LIKE</p><h3>함께 구매하면 좋은 상품</h3><p>비슷한 취향의 서울와인 상품을 함께 살펴보세요.</p><div class="recommend-grid">${recommendations.map(p=>`<a href="${detail(p)}" data-product="${p.id}" class="recommend-card"><div><img src="assets/${p.img}" alt=""></div><span>${types[p.type]} · ${productOrigins[p.id] || "원산지 공식 정보 확인"}</span><strong>${p.name}</strong><small>${tastingNotes[p.id]?.[1] || "상품정보 확인"}</small><b>${won(p.price)}</b></a>`).join('')}</div></section>`;
   document.querySelector('#add-to-cart').onclick = () => {
     const quantity = cart[product.id] || 0;
