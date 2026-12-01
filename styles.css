@@ -323,3 +323,7 @@ footer h2{font-size:20px;font-weight:700}.phone{display:inline-block;font-size:3
 .recommend-card small{font-size:16px;color:#716863;line-height:1.5}
 .recommend-card strong{line-height:1.45;word-break:keep-all}
 @media(max-width:760px){.recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recommend-card small,.recommend-card strong,.recommend-card span,.recommend-card b{font-size:16px}}
+
+/* Give bestseller bottles more space inside their existing cards. */
+#popular .product-photo img{transform:scale(.84);transform-origin:center;transition:transform .25s}
+#popular .product:hover .product-photo img{transform:scale(.88)}

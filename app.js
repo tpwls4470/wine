@@ -9,10 +9,10 @@ const catalog=[
 {id:'1000002361',name:'바타시올로 모스카토 스푸만테',en:'Batasiolo, Moscato Spumante',price:31000,old:53000,type:'sparkling',purposes:['daily','party','wedding','gift'],img:'wine-5.png'},
 {id:'1000002408',name:'샤또 마고 2015',en:'Château Margaux 2015',price:3300000,type:'red',purposes:['premium','gift'],img:'premium-1.png',tag:'그랑 크뤼'},
 {id:'1000002425',name:'루이 로드레 크리스탈 로제 2004',en:'Louis Roederer, Cristal Rosé 2004',price:1780000,type:'sparkling',purposes:['premium','gift','wedding'],img:'premium-2.png',tag:'프레스티지 샴페인'},
-{id:'1000002420',name:'샤또 오브리옹 2019',en:'Château Haut-Brion 2019',price:1210000,type:'red',purposes:['premium','gift'],img:'premium-3.png',tag:'그랑 크뤼'},
-{id:'1000000932',name:'돔 페리뇽 X 무라카미 에디션',en:'Dom Pérignon X Murakami',price:490000,old:530000,type:'sparkling',purposes:['premium','wedding','gift'],img:'premium-4.png',tag:'프레스티지 샴페인'},
+{id:'1000002420',name:'샤또 오브리옹 2019',en:'Château Haut-Brion 2019',price:1210000,type:'red',purposes:['premium','gift'],img:'haut-brion-hd.png',tag:'그랑 크뤼'},
+{id:'1000000932',name:'돔 페리뇽 X 무라카미 에디션',en:'Dom Pérignon X Murakami',price:490000,old:530000,type:'sparkling',purposes:['premium','wedding','gift'],img:'dom-perignon-hd.png',tag:'프레스티지 샴페인'},
 {id:'1000000027',name:'글렌피딕 18년',en:'Glenfiddich 18 Years Old',price:175000,old:290000,type:'spirit',purposes:['premium','gift'],img:'spirit-1.png'},
-{id:'1000001782',name:'발베니 12년 더블우드',en:'Balvenie 12 Year Old DoubleWood',price:100000,old:200000,type:'spirit',purposes:['gift','premium'],img:'spirit-2.png'},
+{id:'1000001782',name:'발베니 12년 더블우드',en:'Balvenie 12 Year Old DoubleWood',price:100000,old:200000,type:'spirit',purposes:['gift','premium'],img:'balvenie-12-hd.png'},
 {id:'1000001597',name:'맥캘란 12년 셰리 오크',en:'The Macallan 12 Sherry Oak',price:135000,old:160000,type:'spirit',purposes:['gift','premium'],img:'spirit-3.png'},
 {id:'1000001940',name:'발렌타인 21년',en:'Ballantine’s 21 Years Old',price:185000,old:290000,type:'spirit',purposes:['gift','premium'],img:'spirit-4.png'}
 ];
