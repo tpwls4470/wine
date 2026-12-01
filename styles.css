@@ -313,3 +313,13 @@ footer h2{font-size:20px;font-weight:700}.phone{display:inline-block;font-size:3
 .hero-controls:is([data-theme=burgundy],[data-theme=charcoal],[data-theme=forest]) .circle{text-shadow:0 1px 2px #201617,0 0 5px #201617}
 .hero-dots{transition:none}
 @media(max-width:760px){.logo{font-size:20px}}
+
+/* Compact product images while preserving card dimensions */
+.premium .product-photo img,#spirits .product-photo img{transform:scale(.72);transform-origin:center;transition:transform .25s}
+.premium .product:hover .product-photo img,#spirits .product:hover .product-photo img{transform:scale(.76)}
+.recommend-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.recommend-card{min-width:0}.recommend-card>div{position:relative;aspect-ratio:1/1;overflow:hidden}
+.recommend-card img{position:absolute;inset:0;width:100%;height:100%;padding:15%;object-fit:contain}
+.recommend-card small{font-size:16px;color:#716863;line-height:1.5}
+.recommend-card strong{line-height:1.45;word-break:keep-all}
+@media(max-width:760px){.recommend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recommend-card small,.recommend-card strong,.recommend-card span,.recommend-card b{font-size:16px}}

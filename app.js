@@ -249,12 +249,18 @@ const verifiedProductFacts = {
   '1000001920': {volume:'750ml', alcohol:'13%', grape:'소비뇽 블랑'},
   '1000000932': {volume:'750ml', origin:'프랑스'}
 };
+const productOrigins = {
+ '1000000203':'뉴질랜드', '1000002138':'프랑스', '1000001920':'뉴질랜드',
+ '1000000705':'미국', '1000002361':'이탈리아',
+ '1000002408':'프랑스', '1000002425':'프랑스', '1000002420':'프랑스', '1000000932':'프랑스',
+ '1000000027':'스코틀랜드', '1000001782':'스코틀랜드', '1000001597':'스코틀랜드', '1000001940':'스코틀랜드'
+};
 function openProduct(product) {
   const [scores, flavor, pair] = tastingNotes[product.id];
   const facts = verifiedProductFacts[product.id] || {};
   const recommendations = catalog.filter(item => item.id !== product.id)
     .sort((a,b) => Number(b.type === product.type) - Number(a.type === product.type))
-    .slice(0,3);
+    .slice(0,4);
   const fact = (label, value) => `<div><dt>${label}</dt><dd>${value || '공식 상품정보 확인'}</dd></div>`;
   document.querySelector('#detail-content').innerHTML = `
     <div class="detail-overline">SEOUL WINE <span>·</span> PRODUCT SELECTION</div>
@@ -280,7 +286,7 @@ function openProduct(product) {
       </div>
     </div>
     <section class="detail-taste"><div><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미' : '이 와인의 취향을 살펴보세요'}</h3><p>와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.</p></div><div class="tasting-panel">${tastingPanel(product, scores)}<p class="taste-note">향과 지표는 시안용 참고 정보이며 실제 상품 정보와 다를 수 있습니다.</p></div></section>
-    <section class="detail-recommend"><p class="eyebrow">YOU MAY ALSO LIKE</p><h3>함께 구매하면 좋은 상품</h3><p>비슷한 취향의 서울와인 상품을 함께 살펴보세요.</p><div class="recommend-grid">${recommendations.map(p=>`<a href="${detail(p)}" data-product="${p.id}" class="recommend-card"><div><img src="assets/${p.img}" alt=""></div><span>${types[p.type]}</span><strong>${p.name}</strong><b>${won(p.price)}</b></a>`).join('')}</div></section>`;
+    <section class="detail-recommend"><p class="eyebrow">YOU MAY ALSO LIKE</p><h3>함께 구매하면 좋은 상품</h3><p>비슷한 취향의 서울와인 상품을 함께 살펴보세요.</p><div class="recommend-grid">${recommendations.map(p=>`<a href="${detail(p)}" data-product="${p.id}" class="recommend-card"><div><img src="assets/${p.img}" alt=""></div><span>${types[p.type]} · ${productOrigins[p.id] || "원산지 공식 정보 확인"}</span><strong>${p.name}</strong><small>${tastingNotes[p.id]?.[1] || "상품정보 확인"}</small><b>${won(p.price)}</b></a>`).join('')}</div></section>`;
   document.querySelector('#add-to-cart').onclick = () => {
     const quantity = cart[product.id] || 0;
     cart[product.id] = Math.min(99, quantity + 1);
