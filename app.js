@@ -53,12 +53,12 @@ function slideMarkup(slide, i, clone = false) {
   </div>`;
 }
 track.innerHTML=slideMarkup(slides[4],4,true)+slides.map((s,i)=>slideMarkup(s,i)).join('')+slideMarkup(slides[0],0,true);
-dots.innerHTML=`<svg class="gooey-visual" viewBox="0 0 170 40" aria-hidden="true" focusable="false"><defs><filter id="wine-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="3.4" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -9" result="goo"/><feComposite in="SourceGraphic" in2="goo" operator="atop"/></filter></defs><g filter="url(#wine-goo)"><g class="gooey-dots">${slides.map((s,i)=>`<circle cx="${17+i*34}" cy="20" r="5.5"/>`).join('')}</g><circle class="gooey-active" cx="17" cy="20" r="8.5"/></g></svg>` + slides.map((s,i)=>`<button type="button" aria-label="${i+1}번 배너 보기: ${s.label}" aria-current="${i===0}" data-index="${i+1}"></button>`).join('');
+dots.innerHTML=`<svg class="gooey-visual" viewBox="0 0 170 40" aria-hidden="true" focusable="false"><defs><filter id="wine-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="3.4" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -9" result="goo"/></filter></defs><g filter="url(#wine-goo)"><g class="gooey-dots">${slides.map((s,i)=>`<circle cx="${17+i*34}" cy="20" r="5.5"/>`).join('')}</g><g class="gooey-active"><circle class="gooey-stretch" cx="17" cy="20" r="8.5"/></g></g></svg>` + slides.map((s,i)=>`<button type="button" aria-label="${i+1}번 배너 보기: ${s.label}" aria-current="${i===0}" data-index="${i+1}"></button>`).join('');
 function current(){return(index-1+5)%5}
 function sync(){const n=current();document.getElementById('hero-count').textContent=`${n+1} / 5`;hero.dataset.current=String(n+1);hero.querySelector('.hero-controls').dataset.theme=slides[n].theme;dots.style.setProperty('--active-dot', n);[...dots.querySelectorAll('button')].forEach((d,i)=>d.setAttribute('aria-current',String(i===n)));[...track.children].forEach((s,i)=>{if(i>0&&i<6){s.inert=i!==index;s.setAttribute('aria-hidden',String(i!==index))}})}
 function start(){clearInterval(timer);if(!paused&&!hovered&&!focused&&!document.hidden)timer=setInterval(()=>move(1),5500)}
 function finish(){if(index===6)index=1;if(index===0)index=5;track.style.transition='none';track.style.transform=`translate3d(${-index*100}%,0,0)`;busy=false;sync()}
-function go(n,announce=false){if(busy||n===index)return;busy=true;index=n;track.style.transition=media.matches?'none':'transform 800ms cubic-bezier(.22,.61,.36,1)';track.style.transform=`translate3d(${-index*100}%,0,0)`;sync();if(announce)document.getElementById('hero-status').textContent=`${current()+1}번째 배너`;if(media.matches)finish();start()}
+function go(n,announce=false){if(busy||n===index)return;const drop=dots.querySelector('.gooey-stretch');if(!media.matches && drop?.animate)drop.animate([{transform:'scale(1,1)'},{transform:'scale(1.8,.76)',offset:.34},{transform:'scale(.82,1.12)',offset:.72},{transform:'scale(1.08,.96)',offset:.88},{transform:'scale(1,1)'}],{duration:800,easing:'cubic-bezier(.22,1.3,.36,1)'});busy=true;index=n;track.style.transition=media.matches?'none':'transform 800ms cubic-bezier(.22,.61,.36,1)';track.style.transform=`translate3d(${-index*100}%,0,0)`;sync();if(announce)document.getElementById('hero-status').textContent=`${current()+1}번째 배너`;if(media.matches)finish();start()}
 function move(n){go(index+n)}
 track.addEventListener('transitionend',e=>{if(e.target===track&&e.propertyName==='transform')finish()});
 document.getElementById('hero-next').onclick=()=>go(index+1,true);document.getElementById('hero-prev').onclick=()=>go(index-1,true);
@@ -245,37 +245,52 @@ function tastingPanel(product, scores) {
       `<span class="taste-bars" role="img" aria-label="${score}/5">${Array.from({length:5}, (_, n) => `<i class="${n < score ? 'filled' : ''}"></i>`).join('')}</span><span>${score}/5</span>`}</div>`;
   }).join('');
 }
+const verifiedProductFacts = {
+  '1000000203': {alcohol:'13%', grape:'소비뇽 블랑', origin:'뉴질랜드 · 말보로'},
+  '1000002138': {alcohol:'12.5%', grape:'샤르도네', origin:'프랑스 · 부르고뉴'},
+  '1000001920': {volume:'750ml', alcohol:'13%', grape:'소비뇽 블랑'},
+  '1000000932': {volume:'750ml', origin:'프랑스'}
+};
 function openProduct(product) {
   const [scores, flavor, pair] = tastingNotes[product.id];
+  const facts = verifiedProductFacts[product.id] || {};
+  const recommendations = catalog.filter(item => item.id !== product.id)
+    .sort((a,b) => Number(b.type === product.type) - Number(a.type === product.type))
+    .slice(0,3);
+  const fact = (label, value) => `<div><dt>${label}</dt><dd>${value || '공식 상품정보 확인'}</dd></div>`;
   document.querySelector('#detail-content').innerHTML = `
+    <div class="detail-overline">SEOUL WINE <span>·</span> PRODUCT SELECTION</div>
     <div class="detail-layout">
-      <aside class="tasting-panel">
-        ${tastingPanel(product, scores)}
-        <p class="taste-note">향과 지표는 상품 특성을 바탕으로 구성한 참고용 가이드입니다.</p>
-      </aside>
-      <div class="detail-image"><img src="assets/${product.img}" alt="${product.name}"></div>
+      <div class="detail-image"><span class="detail-image-label">${types[product.type]}</span><img src="assets/${product.img}" alt="${product.name}"></div>
       <div class="detail-info">
         <p class="eyebrow">${types[product.type]}</p>
         <h2 id="detail-title">${product.name}</h2>
-        <p class="sub">${product.en}</p>
-        <p class="detail-price">${won(product.price)}</p>
-        <dl class="detail-facts"><div><dt>향</dt><dd>${flavor}</dd></div><div><dt>추천 페어링</dt><dd>${pair}</dd></div></dl>
+        <p class="detail-en">${product.en}</p>
+        <div class="detail-price-block">${product.old ? `<del>${won(product.old)}</del><span class="detail-discount">${Math.round((1-product.price/product.old)*100)}%</span>` : ''}<p class="detail-price">${won(product.price)}</p></div>
+        <p class="detail-lead">${flavor}의 풍미를 만나보세요.<br>${pair}와 함께 즐기기 좋습니다.</p>
+        <dl class="detail-facts">
+          ${fact('용량',facts.volume)}${fact('알코올 도수',facts.alcohol)}${facts.grape ? fact('품종',facts.grape) : ''}${facts.origin ? fact('원산지',facts.origin) : ''}
+          ${fact('향',flavor)}${fact('추천 페어링',pair)}
+        </dl>
         <div class="detail-actions">
           <button class="btn outline" type="button" id="add-to-cart">장바구니 담기</button>
           <a class="btn" href="${detail(product)}" target="_blank" rel="noopener">구매하기 ↗</a>
         </div>
         <p id="cart-notice" role="status"></p>
-        <a class="detail-official" href="${detail(product)}" target="_blank" rel="noopener">서울와인 공식 상품 정보 ↗</a>
+        <p class="detail-pickup">주류는 서울와인 매장 방문 수령으로 안내됩니다.</p>
+        <a class="detail-official" href="${detail(product)}" target="_blank" rel="noopener">공식 상품정보 및 재고 확인 ↗</a>
       </div>
-    </div>`;
+    </div>
+    <section class="detail-taste"><div><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미' : '이 와인의 취향을 살펴보세요'}</h3><p>와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.</p></div><div class="tasting-panel">${tastingPanel(product, scores)}<p class="taste-note">향과 지표는 시안용 참고 정보이며 실제 상품 정보와 다를 수 있습니다.</p></div></section>
+    <section class="detail-recommend"><p class="eyebrow">YOU MAY ALSO LIKE</p><h3>함께 구매하면 좋은 상품</h3><p>비슷한 취향의 서울와인 상품을 함께 살펴보세요.</p><div class="recommend-grid">${recommendations.map(p=>`<a href="${detail(p)}" data-product="${p.id}" class="recommend-card"><div><img src="assets/${p.img}" alt=""></div><span>${types[p.type]}</span><strong>${p.name}</strong><b>${won(p.price)}</b></a>`).join('')}</div></section>`;
   document.querySelector('#add-to-cart').onclick = () => {
     const quantity = cart[product.id] || 0;
     cart[product.id] = Math.min(99, quantity + 1);
     updateCart();
-    document.querySelector('#cart-notice').textContent =
-      quantity === 99 ? '최대 수량에 도달했습니다.' : '장바구니에 담았어요.';
+    document.querySelector('#cart-notice').textContent = quantity === 99 ? '최대 수량에 도달했습니다.' : '장바구니에 담았어요.';
   };
-  detailDialog.showModal();
+  if (!detailDialog.open) detailDialog.showModal();
+  else { detailDialog.scrollTop = 0; detailDialog.querySelector('[data-dismiss]').focus(); }
 }
 function renderCart() {
   const items = catalog.filter(product => cart[product.id]);
