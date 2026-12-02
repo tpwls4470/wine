@@ -563,3 +563,10 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .purpose img.purpose-main,.purpose:has(input:checked) img.purpose-main {left:38%}
 .purpose img.purpose-companion,.purpose:has(input:checked) img.purpose-companion {left:65%}
 @media(max-width:760px){.purpose img.purpose-main,.purpose img.purpose-companion,.purpose:has(input:checked) img.purpose-main,.purpose:has(input:checked) img.purpose-companion{width:42%;height:55%;bottom:24px}}
+
+/* 선택한 폴더를 은은하게 눌린 상태로 표시 */
+.purpose:has(input:checked)::after {content:none}
+.purpose:has(input:checked) {background:#f4eeeb;box-shadow:inset 0 2px 6px rgba(75,48,52,.13)}
+.purpose:has(input:checked)::before {background:#e9dcdd;box-shadow:inset 0 2px 7px rgba(75,48,52,.16)}
+.purpose:has(input:checked) strong {background:#e9dcdd;color:#702a3b}
+.purpose:hover:not(:has(input:checked))::before {background:#eae5df}
