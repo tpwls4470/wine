@@ -148,7 +148,7 @@ function menuLinks(entries) {
 document.querySelector('.main-nav').innerHTML = menuGroups.map(([name, url, entries], index) => `
   <div class="nav-item">
     <a class="nav-trigger ${index === 4 ? 'accent' : ''}" href="${url}" aria-expanded="false" aria-controls="submenu-${index}">${name}</a>
-    <ul id="submenu-${index}" class="submenu" hidden>${menuLinks(entries)}</ul>
+    <ul id="submenu-${index}" class="submenu" inert>${menuLinks(entries)}</ul>
   </div>`).join('');
 document.querySelector('#mobile-nav').innerHTML = menuGroups.map(([name, url, entries]) => `
   <details><summary>${name}</summary><ul><li><a href="${url}">${name} 전체 보기</a></li>${menuLinks(entries)}</ul></details>`).join('') +
@@ -160,7 +160,9 @@ document.querySelectorAll('#mobile-nav a').forEach(link => link.addEventListener
 const navItems = [...document.querySelectorAll('.nav-item')];
 function setMenu(item, open) {
   item.querySelector('.nav-trigger').setAttribute('aria-expanded', String(open));
-  item.querySelector('.submenu').hidden = !open;
+  const submenu = item.querySelector('.submenu');
+  submenu.inert = !open;
+  item.classList.toggle('menu-open', open);
 }
 function openMenu(item) {
   navItems.forEach(other => setMenu(other, item === other));
