@@ -22,18 +22,20 @@ jobs:
           definitions=source.split("for code in CODES:")[0]
           env={"__file__":str(pathlib.Path("scripts/import_catalog.py").resolve())}
           exec(compile(definitions,"catalog-sample","exec"),env)
-          start=time.monotonic()
-          env["category"]("001002005")
-          print("SAMPLE_CATEGORY_SECONDS",round(time.monotonic()-start,2),flush=True)
-          print("SAMPLE_CATEGORY_COUNT",len(env["products"]),flush=True)
-          for p in list(env["products"].values())[:3]:
-           start=time.monotonic()
-           result=env["photo"](p)
-           print("SAMPLE_PRODUCT",json.dumps(result,ensure_ascii=False),flush=True)
-           if not result["img"].startswith("http"):
-            from PIL import Image
-            im=Image.open(env["ASSETS"]/pathlib.Path(result["img"]).name).convert("RGBA")
-            print("SAMPLE_ALPHA_RANGE",im.getchannel("A").getextrema(),flush=True)
-           print("SAMPLE_PHOTO_SECONDS",round(time.monotonic()-start,2),flush=True)
-          print("SAMPLE_ERRORS",json.dumps(env["errors"],ensure_ascii=False),flush=True)
+          from bs4 import BeautifulSoup
+          from urllib.parse import urljoin
+          import requests,io
+          from PIL import Image
+          soup=env["get"]("https://seoulwines.com/goods/goods_list.php?cateCd=001002005&pageNum=100")
+          for container in soup.select(".goods_list_cont"):
+           print("CONTAINER",container.get("class"),"items",len(container.select(".item_cont")),"parent",container.parent.get("class"),flush=True)
+          root=soup.select(".goods_list_cont")[-1] if soup.select(".goods_list_cont") else soup
+          box=root.select_one(".item_cont")
+          print("FIRST_CARD_HTML",str(box)[:12000],flush=True)
+          for im in root.select(".item_photo_box img")[:1]:
+           url=urljoin(env["BASE"],im.get("data-src") or im.get("src"))
+           candidate=url.replace("/main/","/magnify/").replace("_main_","_magnify_")
+           r=requests.get(candidate,timeout=20)
+           print("MAGNIFY_CANDIDATE",candidate,"STATUS",r.status_code,flush=True)
+           if r.status_code==200:print("MAGNIFY_SIZE",Image.open(io.BytesIO(r.content)).size,flush=True)
           PY
