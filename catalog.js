@@ -38,9 +38,37 @@ function importedPurposes(item){
  if(wine && item.price>0 && item.price<=100000){result.add('party');result.add('wedding')}
  return [...result];
 }
-const knownIds=new Set(catalog.map(p=>p.id));
-for(const raw of (window.importedCatalog || [])) {
- const item={...raw,type:importedType(raw)};item.purposes=importedPurposes(item);
- if(!knownIds.has(item.id)){catalog.push(item);knownIds.add(item.id)}
- else {const existing=catalog.find(p=>p.id===item.id);existing.categories=item.categories;existing.facts=item.facts;}
+
+const sourceProductIds={
+ '1000000203':'1000000202','1000002138':'1000002137','1000001920':'1000001917',
+ '1000000705':'1000000704','1000002361':'1000002360','1000002408':'1000002407',
+ '1000002425':'1000002424','1000002420':'1000002419','1000001782':'1000001700',
+ '1000001597':'1000001596','1000001940':'1000001939'
+};
+const displayIdsBySource=new Map(Object.entries(sourceProductIds).map(([display,source])=>[source,display]));
+function resolveProductId(id){return displayIdsBySource.get(id)||id}
+for(const product of catalog) product.sourceId=sourceProductIds[product.id]||product.id;
+const customEdition=catalog.find(p=>p.id==='1000000932');
+customEdition.sourceId=null;customEdition.searchTerm='돔 페리뇽 무라카미';
+const existingBySource=new Map(catalog.filter(p=>p.sourceId).map(p=>[p.sourceId,p]));
+const imported=window.importedCatalog || [];
+const photosBySource=new Map();
+const typesByPhoto=new Map();
+for(const raw of imported){
+ const type=importedType(raw);
+ if(raw.imageSource && type!=='other')typesByPhoto.set(raw.imageSource.split('/').pop(),type);
+ const existing=existingBySource.get(raw.id);
+ if(existing && raw.imageSource)photosBySource.set(raw.imageSource.split('/').pop(),existing.img);
+}
+for(const raw of imported) {
+ const item={...raw,type:importedType(raw)};
+ const imageKey=raw.imageSource?.split('/').pop();
+ if(item.type==='other' && typesByPhoto.has(imageKey))item.type=typesByPhoto.get(imageKey);
+ if(photosBySource.has(imageKey))item.img=photosBySource.get(imageKey);
+ item.purposes=importedPurposes(item);
+ const existing=existingBySource.get(item.id);
+ if(existing){
+  existing.categories=item.categories;existing.facts=item.facts;
+  existing.price=item.price;existing.old=item.old;
+ }else catalog.push(item);
 }

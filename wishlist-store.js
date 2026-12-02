@@ -1,7 +1,7 @@
 function productText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 const wishlistKey = 'seoul-wine-wishlist';
 let wishlist = [];
-try { const stored = JSON.parse(localStorage.getItem(wishlistKey) || '[]'); if (Array.isArray(stored)) wishlist = stored.filter(id => catalog.some(p => p.id === id)); } catch {}
+try { const stored = JSON.parse(localStorage.getItem(wishlistKey) || '[]'); if (Array.isArray(stored)) wishlist = [...new Set(stored.map(resolveProductId))].filter(id => catalog.some(p => p.id === id)); } catch {}
 function heartButton(p, extra = '') {
   const active = wishlist.includes(p.id);
   return `<button class="heart-button ${extra}" type="button" data-wishlist="${p.id}" aria-pressed="${active}" aria-label="${productText(p.name)} ${active ? '찜 해제' : '찜하기'}" title="${active ? '찜 해제' : '찜하기'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.9a5.5 5.5 0 0 0-7.8 0L12 5.9l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.3a5.5 5.5 0 0 0 0-7.8z"/></svg></button>`;
@@ -26,7 +26,7 @@ document.addEventListener('click', event => {
 });
 window.addEventListener('storage', event => {
  if (event.key !== wishlistKey) return;
- try { const saved = JSON.parse(event.newValue || '[]'); wishlist = Array.isArray(saved) ? saved : []; } catch { wishlist = []; }
+ try { const saved = JSON.parse(event.newValue || '[]'); wishlist = Array.isArray(saved) ? [...new Set(saved.map(resolveProductId))] : []; } catch { wishlist = []; }
  updateHeartButtons();
  document.dispatchEvent(new CustomEvent('wishlistchange'));
 });
