@@ -530,3 +530,23 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 @media(max-width:1050px){.purpose{height:225px}.purpose strong{font-size:14px;padding:0 6px}.purpose small{font-size:12px}.purpose-copy{gap:4px;padding:0 6px}}
 @media(max-width:760px){.purpose-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.purpose,.purpose:last-child{grid-column:auto;height:210px}.purpose:last-child{grid-column:1/-1}.purpose strong{font-size:14px}.purpose small{font-size:12px}.purpose img,.purpose:last-child img{width:70%;height:70%;left:50%;right:auto;bottom:15px}.taste-intro,.food-feature{text-align:left}.taste-profile-card,.food-grid{margin-left:0;margin-right:0}}
 @media(prefers-reduced-motion:reduce){.purpose,.purpose::before,.purpose strong,.purpose img{transition:none}}
+
+/* 목적 카드 간격과 음식 사진 */
+.purpose {height:275px;background:#f8f6f3}
+.purpose::before {top:47px;right:10px;bottom:10px;left:10px;background:#efeae4}
+.purpose-copy {height:48px;gap:12px;padding:0 10px;align-items:center}
+.purpose strong {font-size:clamp(14px,.9vw,17px);font-weight:600;padding:0 9px;letter-spacing:-.04em}
+.purpose small {font-size:clamp(12px,.78vw,15px);font-weight:400;letter-spacing:-.04em}
+.purpose img,.purpose:last-child img {width:68%;height:61%;bottom:24px}
+.purpose:hover {background:#f8f6f3;transform:none;box-shadow:0 4px 14px #30252a14}
+.purpose:hover::before {background:#ebe5de}
+.purpose:has(input:checked) {background:#f8f6f3;box-shadow:0 0 0 1px #b3a299,0 5px 14px #30252a12}
+.purpose:has(input:checked)::before {background:#ebe5de;box-shadow:inset 0 0 0 1px #c5b9ae}
+.purpose:has(input:checked) strong {background:#ebe5de;color:#332d2a}
+.purpose:has(input:checked) img {transform:translateX(-50%)}
+.food-grid {max-width:420px;gap:14px}
+.food-tile {position:relative;overflow:hidden;border-radius:4px}
+.food-tile figcaption {position:absolute;z-index:1;right:8px;top:8px;max-width:calc(100% - 16px);margin:0;padding:4px 8px;border-radius:3px;background:rgba(35,27,27,.7);color:#fff;font-size:15px;line-height:1.4;text-align:right}
+.food-tile-photo {width:100%;aspect-ratio:1}
+@media(max-width:1050px){.purpose{height:235px}.purpose-copy{gap:8px}.purpose strong{font-size:14px}.purpose small{font-size:12px}}
+@media(max-width:760px){.purpose,.purpose:last-child{height:220px}.purpose-copy{gap:9px}.purpose img,.purpose:last-child img{width:65%;height:60%;bottom:22px}.food-grid{max-width:420px}.food-tile figcaption{font-size:14px}}
