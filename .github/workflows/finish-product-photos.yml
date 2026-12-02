@@ -1,0 +1,40 @@
+name: Finish missing product photos
+on:
+  workflow_run:
+    workflows: ['Refine photographic backgrounds']
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  repair:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install "rembg[cpu]" requests pillow numpy
+      - env:
+          OMP_NUM_THREADS: '1'
+        run: python scripts/finish_product_photos.py
+      - name: Save individual repairs
+        run: |
+          git config user.name "Wine Photo Bot"
+          git config user.email "wine-photo@users.noreply.github.com"
+          git add assets/cutouts assets/photo-review photo-processing-report.json photo-overrides.js index.html
+          git diff --cached --quiet || git commit -m "Repair flagged masks and replace selected photos with matching original packshots"
+          git pull --rebase origin main
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - uses: actions/deploy-pages@v4
