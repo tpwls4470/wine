@@ -3,7 +3,7 @@ const SITE='https://seoulwines.com';
 const goods=(id)=>`${SITE}/goods/goods_view.php?goodsNo=${id}`;
 const won=n=>n.toLocaleString('ko-KR')+'원';
 function detail(p){return p.id?goods(p.id):`${SITE}/goods/goods_search.php?keyword=${encodeURIComponent(p.name)}`}
-function card(p){const discount=p.old?Math.round((1-p.price/p.old)*100):null;return `<article class="product"><a class="product-photo" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener" aria-label="${p.name} 상품 상세 보기"><img src="assets/${p.img}" alt="${p.name}" loading="lazy" width="400" height="500"></a><a class="product-name" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener">${p.name}<span class="product-en">${p.en}</span></a><p class="price-line">${discount?`<span class="discount">${discount}%</span>`:''}<strong>${won(p.price)}</strong>${p.old?`<del>${won(p.old)}</del>`:''}</p>${p.tag?`<p class="tag">${p.tag}</p>`:''}</article>`}
+function card(p){const discount=p.old?Math.round((1-p.price/p.old)*100):null;return `<article class="product">${heartButton(p)}<a class="product-photo" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener" aria-label="${p.name} 상품 상세 보기"><img src="assets/${p.img}" alt="${p.name}" loading="lazy" width="400" height="500"></a><a class="product-name" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener">${p.name}<span class="product-en">${p.en}</span></a><p class="price-line">${discount?`<span class="discount">${discount}%</span>`:''}<strong>${won(p.price)}</strong>${p.old?`<del>${won(p.old)}</del>`:''}</p>${p.tag?`<p class="tag">${p.tag}</p>`:''}</article>`}
 function render(id,items){document.getElementById(id).innerHTML=items.map(card).join('')}
 render('popular-grid',catalog.slice(0,5));render('premium-grid',catalog.slice(5,9));render('spirit-grid',catalog.slice(9));
 
@@ -268,7 +268,7 @@ function openProduct(product) {
   document.querySelector('#detail-content').innerHTML = `
     <div class="detail-overline">SEOUL WINE <span>·</span> PRODUCT SELECTION</div>
     <div class="detail-layout">
-      <div class="detail-image"><span class="detail-image-label">${types[product.type]}</span><img src="assets/${product.img}" alt="${product.name}"></div>
+      <div class="detail-image">${heartButton(product, "detail-heart")}<span class="detail-image-label">${types[product.type]}</span><img src="assets/${product.img}" alt="${product.name}"></div>
       <div class="detail-info">
         <p class="eyebrow">${types[product.type]}</p>
         <h2 id="detail-title">${product.name}</h2>
@@ -288,7 +288,7 @@ function openProduct(product) {
       </div>
     </div>
     <section class="detail-taste"><div class="taste-intro"><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미를 살펴보세요' : '이 와인의 스타일을 살펴보세요'}</h3><p>${product.type === 'spirit' ? '위스키를 고를 때 참고할 수 있는 테이스팅 가이드입니다.' : '와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.'}</p><div class="taste-profile-card">${tastingPanel(product, scores)}<p class="taste-note">향과 지표는 주관적인 시안용 참고 정보로, 개인에 따라 차이가 있을 수 있습니다.</p></div></div><div class="food-feature"><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3><p class="food-description">${flavor}의 풍미를 ${pair}와 함께 즐겨보세요.</p></div><div class="food-photo food-photo-${catalog.findIndex(item=>item.id === product.id)}" role="img" aria-label="${pair} 예시 사진"></div></div></section>
-    <section class="detail-recommend"><p class="eyebrow">YOU MAY ALSO LIKE</p><h3>함께 구매하면 좋은 상품</h3><p>비슷한 취향의 서울와인 상품을 함께 살펴보세요.</p><div class="recommend-grid">${recommendations.map(p=>`<a href="${detail(p)}" data-product="${p.id}" class="recommend-card"><div><img src="assets/${p.img}" alt=""></div><span>${types[p.type]} · ${productOrigins[p.id] || "원산지 공식 정보 확인"}</span><strong>${p.name}</strong><small>${tastingNotes[p.id]?.[1] || "상품정보 확인"}</small><b>${won(p.price)}</b></a>`).join('')}</div></section>`;
+    <section class="detail-recommend"><p class="eyebrow">YOU MAY ALSO LIKE</p><h3>함께 구매하면 좋은 상품</h3><p>비슷한 취향의 서울와인 상품을 함께 살펴보세요.</p><div class="recommend-grid">${recommendations.map(p=>`<article class="recommend-item">${heartButton(p)}<a href="${detail(p)}" data-product="${p.id}" class="recommend-card"><div><img src="assets/${p.img}" alt=""></div><span>${types[p.type]} · ${productOrigins[p.id] || "원산지 공식 정보 확인"}</span><strong>${p.name}</strong><small>${tastingNotes[p.id]?.[1] || "상품정보 확인"}</small><b>${won(p.price)}</b></a></article>`).join('')}</div></section>`;
   document.querySelector('#add-to-cart').onclick = () => {
     const quantity = cart[product.id] || 0;
     cart[product.id] = Math.min(99, quantity + 1);

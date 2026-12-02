@@ -466,3 +466,15 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 @media(max-width:760px){.floating .recent-shortcut{width:46px;height:46px}.recent-page{padding:48px 0 70px}.recent-head{align-items:start;flex-direction:column}.recent-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
 
 .floating .recent-shortcut svg {width:24px;height:24px}
+
+/* 찜하기 버튼 */
+.product,.recommend-item,.detail-image {position:relative}
+.heart-button {position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;display:grid;place-items:center;padding:0;border:1px solid #e3d8d2;border-radius:50%;background:#fff;color:#786d69;box-shadow:0 2px 8px #30252a16;cursor:pointer}
+.heart-button svg {width:21px;height:21px;display:block}
+.heart-button[aria-pressed="true"] {color:#8b2b43;border-color:#e7bdc7;background:#fff7f8}
+.heart-button[aria-pressed="true"] svg {fill:#8b2b43}
+.heart-button:hover {color:#8b2b43;transform:scale(1.04)}
+.detail-image .detail-heart {top:16px;right:16px}
+.recommend-item {min-width:0}
+
+.wishlist-view {display:inline-flex;justify-content:center;padding:10px;border:1px solid #8b2b43;color:#8b2b43;border-radius:3px;font-size:16px;font-weight:600;margin-top:15px}.wishlist-view:hover{background:#8b2b43;color:white}
