@@ -443,3 +443,12 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .food-photo {position:static;width:100%;max-width:420px;aspect-ratio:1; height:auto;border-radius:5px;margin-top:24px}
 .food-photo-caption {font-size:16px;font-weight:600;color:#514541;margin-top:10px}
 @media(max-width:760px){.detail-taste{grid-template-columns:1fr;gap:28px}.taste-intro{padding-right:0}.food-feature{border-left:0;border-top:1px solid #d8cdc4;padding:28px 0 0}.food-photo{max-width:none;aspect-ratio:1}}
+
+/* 음식 사진 및 구매혜택 */
+.food-photo {width:min(100%,320px);max-width:320px}
+.food-feature-copy .food-label {text-shadow:none}
+.benefit-row dd {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.mileage-icon {display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#8b2b43;color:white;font-size:13px;font-weight:700}
+.benefit-hint {color:#716863;font-size:14px}
+.benefit-link {color:#8b2b43;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.food-photo{width:min(100%,320px);max-width:320px}}
