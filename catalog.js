@@ -13,8 +13,34 @@ const catalog=[
 {id:'1000001597',name:'맥캘란 12년 셰리 오크',en:'The Macallan 12 Sherry Oak',price:135000,old:160000,type:'spirit',purposes:['gift','premium'],img:'spirit-3.png'},
 {id:'1000001940',name:'발렌타인 21년',en:'Ballantine’s 21 Years Old',price:185000,old:290000,type:'spirit',purposes:['gift','premium'],img:'spirit-4.png'}
 ];
+
+function importedType(item){
+ const codes=item.categories || [];
+ if(codes.some(c=>c.startsWith('001002')))return 'red';
+ if(codes.some(c=>c.startsWith('001004')))return 'white';
+ if(codes.some(c=>c.startsWith('001005')||c==='003'))return 'sparkling';
+ if(codes.includes('001006'))return 'rose';
+ if(codes.includes('001007'))return 'fortified';
+ if(codes.includes('001008'))return 'nonalcohol';
+ if(codes.includes('002'))return 'spirit';
+ if(codes.includes('009'))return 'cognac';
+ if(codes.includes('004002'))return 'sake';
+ if(codes.includes('004001'))return 'liqueur';
+ if(codes.includes('007'))return 'olive';
+ return 'other';
+}
+function importedPurposes(item){
+ const result=new Set(item.purposes || []);
+ const wine=['red','white','sparkling','rose','fortified','nonalcohol'].includes(item.type);
+ if(item.categories?.includes('005')) result.add('gift');
+ if(item.price>=100000){result.add('premium');result.add('gift')}
+ if(wine && item.price>0 && item.price<=50000)result.add('daily');
+ if(wine && item.price>0 && item.price<=100000){result.add('party');result.add('wedding')}
+ return [...result];
+}
 const knownIds=new Set(catalog.map(p=>p.id));
-for(const item of (window.importedCatalog || [])) {
+for(const raw of (window.importedCatalog || [])) {
+ const item={...raw,type:importedType(raw)};item.purposes=importedPurposes(item);
  if(!knownIds.has(item.id)){catalog.push(item);knownIds.add(item.id)}
- else { const existing=catalog.find(p=>p.id===item.id);existing.categories=item.categories; }
+ else {const existing=catalog.find(p=>p.id===item.id);existing.categories=item.categories;existing.facts=item.facts;}
 }
