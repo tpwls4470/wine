@@ -294,7 +294,7 @@ function openProduct(product) {
         <p id="cart-notice" role="status"></p>
       </div>
     </div>
-    <section class="detail-taste"><div><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미' : '이 와인의 스타일을 살펴보세요'}</h3><p>와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.</p></div><div class="tasting-panel">${tastingPanel(product, scores)}<p class="taste-note">향과 지표는 시안용 참고 정보이며 실제 상품 정보와 다를 수 있습니다.</p></div></section>
+    <section class="detail-taste"><div><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미' : '이 와인의 스타일을 살펴보세요'}</h3><p>와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.</p></div><div class="tasting-panel"><div class="tasting-columns"><div class="tasting-profile">${tastingPanel(product, scores)}</div><div class="food-pairing"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3><p class="food-name">${pair}</p><p class="food-description">${flavor}의 풍미를 ${pair}와 함께 즐겨보세요.</p></div></div><p class="taste-note">향과 지표는 시안용 참고 정보이며 실제 상품 정보와 다를 수 있습니다.</p></div></section>
     <section class="detail-recommend"><p class="eyebrow">YOU MAY ALSO LIKE</p><h3>함께 구매하면 좋은 상품</h3><p>비슷한 취향의 서울와인 상품을 함께 살펴보세요.</p><div class="recommend-grid">${recommendations.map(p=>`<a href="${detail(p)}" data-product="${p.id}" class="recommend-card"><div><img src="assets/${p.img}" alt=""></div><span>${types[p.type]} · ${productOrigins[p.id] || "원산지 공식 정보 확인"}</span><strong>${p.name}</strong><small>${tastingNotes[p.id]?.[1] || "상품정보 확인"}</small><b>${won(p.price)}</b></a>`).join('')}</div></section>`;
   document.querySelector('#add-to-cart').onclick = () => {
     const quantity = cart[product.id] || 0;

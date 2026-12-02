@@ -361,3 +361,16 @@ footer .partners {margin-top:34px}
 .taste-bars i {flex:0 0 12px;width:12px;height:12px;border-radius:50%;background:#ffffff38}
 .taste-bars i.filled {background:#e5b681}
 .taste-row {grid-template-columns:40px auto;justify-content:start;column-gap:18px}
+
+/* 고객센터와 테이스팅 패널 */
+.customer-panel {padding:23px 24px 20px}
+.customer-panel p {margin-bottom:0}
+.tasting-columns {display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.tasting-profile {min-width:0}
+.food-pairing {min-width:0;border-left:1px solid #ffffff2b;padding-left:28px}
+.food-pairing .food-label {font-size:16px;letter-spacing:.08em;color:#e5b681;font-weight:700;margin:0 0 8px}
+.food-pairing h3 {margin:0 0 15px;color:#fff8f0}
+.food-pairing .food-name {font-size:18px;font-weight:700;color:#e5b681;margin:0 0 8px}
+.food-pairing .food-description {font-size:16px;line-height:1.65;color:#ded3d0;margin:0;word-break:keep-all}
+.tasting-panel .taste-note {margin-top:18px}
+@media(max-width:1050px){.tasting-columns{grid-template-columns:1fr}.food-pairing{border-left:0;border-top:1px solid #ffffff2b;padding:20px 0 0}}
