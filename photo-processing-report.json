@@ -1,22 +1,30 @@
 {
   "processed": 2049,
-  "ready": 2049,
-  "review": [],
+  "ready": 2048,
+  "review": [
+    {
+      "id": "1000003402",
+      "name": "[2022] 안티노리 티냐넬로 2022 Antinori Tignanello",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003402/image/main/1000003402_main_075.jpg",
+      "status": "review",
+      "error": "HTTPSConnectionPool(host='www.antinori.it', port=443): Max retries exceeded with url: /wp-content/uploads/2014/01/Tignanello_Ver2.jpg (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.antinori.it', port=443) at 0x71e4bb27cdd0>, 'Connection to www.antinori.it timed out. (connect timeout=25)'))"
+    }
+  ],
   "sources": [
     {
       "id": "1000003438",
       "name": "단젤로, 알리아니코 델 불뚜레 D'Angelo, Aglianico del Vulture",
-      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003438/image/main/1000003438_main_040.jpg",
-      "foregroundRatio": 0.1128,
+      "source": "https://www.dangelowine.com/wp-content/uploads/2017/02/aglianico-del-vulture-dangelo-800x1200-2.webp",
+      "foregroundRatio": 0.1732,
       "inputSize": [
-        600,
-        600
+        800,
+        1200
       ],
       "bounds": [
-        244,
-        85,
-        360,
-        525
+        148,
+        36,
+        653,
+        1144
       ],
       "status": "ready"
     },
@@ -8710,17 +8718,17 @@
     {
       "id": "1000003447",
       "name": "반피 로사 리갈 브라케토 다퀴 Banfi ROSA REGALE Brachettod’Acqui",
-      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003447/image/main/1000003447_main_015.jpg",
-      "foregroundRatio": 0.071,
+      "source": "https://banfiusa.com/wp-content/uploads/2022/06/Rosa-Regale_Red_750ml-scaled.png",
+      "foregroundRatio": 0.3891,
       "inputSize": [
-        600,
-        600
+        781,
+        1900
       ],
       "bounds": [
-        249,
-        126,
-        362,
-        497
+        102,
+        86,
+        636,
+        1829
       ],
       "status": "ready"
     },
@@ -13148,16 +13156,16 @@
       "id": "1000003325",
       "name": "[2020] [일시품절] 바르바네라 고베르노 Barbanera Governo",
       "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003325/image/main/1000003325_main_036.jpg",
-      "foregroundRatio": 0.1471,
+      "foregroundRatio": 0.1442,
       "inputSize": [
         600,
         600
       ],
       "bounds": [
-        238,
-        87,
-        359,
-        530
+        240,
+        89,
+        358,
+        529
       ],
       "status": "ready"
     },
@@ -26152,19 +26160,9 @@
     {
       "id": "1000003402",
       "name": "[2022] 안티노리 티냐넬로 2022 Antinori Tignanello",
-      "source": "https://www.antinori.it/wp-content/uploads/2014/01/Tignanello_Ver2.jpg",
-      "foregroundRatio": 0.5162,
-      "inputSize": [
-        665,
-        1900
-      ],
-      "bounds": [
-        113,
-        47,
-        567,
-        1856
-      ],
-      "status": "ready"
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003402/image/main/1000003402_main_075.jpg",
+      "status": "review",
+      "error": "HTTPSConnectionPool(host='www.antinori.it', port=443): Max retries exceeded with url: /wp-content/uploads/2014/01/Tignanello_Ver2.jpg (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.antinori.it', port=443) at 0x71e4bb27cdd0>, 'Connection to www.antinori.it timed out. (connect timeout=25)'))"
     },
     {
       "id": "1000003382",
@@ -26203,17 +26201,17 @@
     {
       "id": "1000003335",
       "name": "[2018] 티케 토스카나 로쏘Tìcche Rosso Toscana IGT",
-      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003335/image/main/1000003335_main_037.jpg",
-      "foregroundRatio": 0.2484,
+      "source": "https://resources.vino.com/data/offertaFileFile/offertaFileFile-209704.jpg",
+      "foregroundRatio": 0.2436,
       "inputSize": [
-        600,
-        600
+        1400,
+        1782
       ],
       "bounds": [
-        200,
-        84,
-        403,
-        525
+        476,
+        31,
+        924,
+        1753
       ],
       "status": "ready"
     },
@@ -34833,6 +34831,83 @@
         77,
         469,
         490
+      ],
+      "status": "ready"
+    }
+  ],
+  "individualRepairs": [
+    {
+      "id": "1000003447",
+      "name": "반피 로사 리갈 브라케토 다퀴 Banfi ROSA REGALE Brachettod’Acqui",
+      "source": "https://banfiusa.com/wp-content/uploads/2022/06/Rosa-Regale_Red_750ml-scaled.png",
+      "foregroundRatio": 0.3891,
+      "inputSize": [
+        781,
+        1900
+      ],
+      "bounds": [
+        102,
+        86,
+        636,
+        1829
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003438",
+      "name": "단젤로, 알리아니코 델 불뚜레 D'Angelo, Aglianico del Vulture",
+      "source": "https://www.dangelowine.com/wp-content/uploads/2017/02/aglianico-del-vulture-dangelo-800x1200-2.webp",
+      "foregroundRatio": 0.1732,
+      "inputSize": [
+        800,
+        1200
+      ],
+      "bounds": [
+        148,
+        36,
+        653,
+        1144
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003402",
+      "name": "[2022] 안티노리 티냐넬로 2022 Antinori Tignanello",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003402/image/main/1000003402_main_075.jpg",
+      "status": "review",
+      "error": "HTTPSConnectionPool(host='www.antinori.it', port=443): Max retries exceeded with url: /wp-content/uploads/2014/01/Tignanello_Ver2.jpg (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.antinori.it', port=443) at 0x71e4bb27cdd0>, 'Connection to www.antinori.it timed out. (connect timeout=25)'))"
+    },
+    {
+      "id": "1000003335",
+      "name": "[2018] 티케 토스카나 로쏘Tìcche Rosso Toscana IGT",
+      "source": "https://resources.vino.com/data/offertaFileFile/offertaFileFile-209704.jpg",
+      "foregroundRatio": 0.2436,
+      "inputSize": [
+        1400,
+        1782
+      ],
+      "bounds": [
+        476,
+        31,
+        924,
+        1753
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003325",
+      "name": "[2020] [일시품절] 바르바네라 고베르노 Barbanera Governo",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003325/image/main/1000003325_main_036.jpg",
+      "foregroundRatio": 0.1442,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        89,
+        358,
+        529
       ],
       "status": "ready"
     }
