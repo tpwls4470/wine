@@ -250,6 +250,7 @@ const tastingNotes = {
   '1000001597': [null, '말린 과일 · 스파이스', '다크 초콜릿, 견과류'],
   '1000001940': [null, '꿀 · 과일 · 오크', '견과류, 치즈']
 };
+tastingNotes['1000003929']=[null,'바닐라 · 오크 · 달콤한 과실','견과류, 다크 초콜릿'];
 const types = {red:'레드 와인', white:'화이트 와인', sparkling:'샴페인 · 스파클링', spirit:'위스키', cognac:'꼬냑', sake:'사케', liqueur:'리큐르', rose:'로제 와인', fortified:'주정강화 와인', nonalcohol:'논알콜 · 무알콜', olive:'올리브오일', other:'주류'};
 const detailDialog = document.querySelector('#product-detail');
 const cartDialog = document.querySelector('#cart-dialog');

@@ -625,3 +625,5 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .premium-collection-page .collection-pages button{border-color:#655058}
 .premium-collection-page .collection-pages button[aria-current=page]{background:#d4b185;color:#2c2123}
 .premium-collection-page .page-ellipsis{color:#c4b8b3}
+
+.premium-collection-page header,.premium-collection-page footer{color:#242121}
