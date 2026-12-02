@@ -430,3 +430,16 @@ footer .wrap>.social a {display:flex;align-items:center;justify-content:center;w
 footer .wrap>.social svg {display:block;width:36px;height:36px}
 footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 @media(max-width:760px){.floating #customer-toggle,.floating #back-top{width:46px;height:46px}.floating>a{width:46px;height:46px}.floating>a svg{width:46px;height:46px}footer .wrap>.social{position:static;margin:24px 0 0}footer .footer-links{padding-right:0;min-height:0}}
+
+/* 테이스팅 및 음식 페어링을 같은 구조로 정렬 */
+.detail-taste {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch}
+.taste-intro {padding-right:36px;min-width:0}
+.food-feature {width:100%;max-width:none;aspect-ratio:auto;justify-self:stretch;position:static;overflow:visible;background:transparent;color:#242121;border-radius:0;border-left:1px solid #d8cdc4;padding-left:36px;display:block}
+.food-feature::after {display:none}
+.food-feature-copy {position:static;padding:0;color:#242121}
+.food-feature-copy .food-label {color:#8b2b43;font-size:16px;letter-spacing:.1em;margin:0 0 15px;font-weight:700}
+.food-feature-copy h3 {color:#242121;text-shadow:none;font-size:25px;margin:0}
+.food-feature-copy .food-description {color:#716863;text-shadow:none;margin:10px 0 0;font-size:16px;line-height:1.55}
+.food-photo {position:static;width:100%;max-width:420px;aspect-ratio:1; height:auto;border-radius:5px;margin-top:24px}
+.food-photo-caption {font-size:16px;font-weight:600;color:#514541;margin-top:10px}
+@media(max-width:760px){.detail-taste{grid-template-columns:1fr;gap:28px}.taste-intro{padding-right:0}.food-feature{border-left:0;border-top:1px solid #d8cdc4;padding:28px 0 0}.food-photo{max-width:none;aspect-ratio:1}}
