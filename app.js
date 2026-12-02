@@ -349,3 +349,11 @@ document.addEventListener('click', event => {
 });
 updateCart();
 
+
+// Floating customer service information
+const customerToggle=document.getElementById('customer-toggle'),customerPanel=document.getElementById('customer-panel');
+function setCustomerPanel(open){customerPanel.hidden=!open;customerToggle.setAttribute('aria-expanded',String(open));}
+customerToggle.addEventListener('click',()=>setCustomerPanel(customerPanel.hidden));
+document.getElementById('customer-close').addEventListener('click',()=>{setCustomerPanel(false);customerToggle.focus()});
+document.addEventListener('click',event=>{if(!event.target.closest('.phone-float'))setCustomerPanel(false)});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!customerPanel.hidden){setCustomerPanel(false);customerToggle.focus()}});
