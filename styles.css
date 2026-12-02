@@ -478,3 +478,29 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .recommend-item {min-width:0}
 
 .wishlist-view {display:inline-flex;justify-content:center;padding:10px;border:1px solid #8b2b43;color:#8b2b43;border-radius:3px;font-size:16px;font-weight:600;margin-top:15px}.wishlist-view:hover{background:#8b2b43;color:white}
+
+/* 음식별 페어링 카드 */
+.food-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;max-width:320px;margin-top:24px}
+.food-tile {margin:0;min-width:0}
+.food-tile figcaption {font-size:16px;font-weight:600;color:#514541;margin-bottom:7px}
+.food-tile-photo {width:100%;aspect-ratio:1;background-image:url('assets/pairing-food-grid.png');background-repeat:no-repeat;background-size:400% 400%;border-radius:4px}
+.food-tile-0 {background-position:0% 0%}
+.food-tile-1 {background-position:33.333333333333336% 0%}
+.food-tile-2 {background-position:66.66666666666667% 0%}
+.food-tile-3 {background-position:100% 0%}
+.food-tile-4 {background-position:0% 33.333333333333336%}
+.food-tile-5 {background-position:33.333333333333336% 33.333333333333336%}
+.food-tile-6 {background-position:66.66666666666667% 33.333333333333336%}
+.food-tile-7 {background-position:100% 33.333333333333336%}
+.food-tile-8 {background-position:0% 66.66666666666667%}
+.food-tile-9 {background-position:33.333333333333336% 66.66666666666667%}
+.food-tile-10 {background-position:66.66666666666667% 66.66666666666667%}
+.food-tile-11 {background-position:100% 66.66666666666667%}
+.food-tile-12 {background-position:0% 100%}
+.food-tile-13 {background-position:33.333333333333336% 100%}
+.food-tile-14 {background-position:66.66666666666667% 100%}
+.food-tile-15 {background-position:100% 100%}
+.heart-button {width:36px;height:36px;background:rgba(255,255,255,.72);border-color:rgba(225,216,212,.65);box-shadow:none;color:#6b6260}
+.heart-button svg {width:19px;height:19px}
+.heart-button[aria-pressed="true"] {background:rgba(255,255,255,.78);border-color:rgba(225,216,212,.65);color:#8b2b43}
+@media(max-width:760px){.food-grid{max-width:320px}}

@@ -223,7 +223,7 @@ function tastingPanel(product, scores) {
     <h3>위스키 테이스팅</h3>
     <p>향과 함께 즐기기 좋은 음식을 확인해 보세요.</p>
     <p>상품의 향과 풍미를 살펴보세요.</p>`;
-  return '<h3>테이스팅 프로필</h3>' + ['당도','산도','바디','탄닌'].map((label, i) => {
+  return '<h3>와인 프로필</h3>' + ['당도','산도','바디','탄닌'].map((label, i) => {
     const score = scores[i];
     return `<div class="taste-row"><span>${label}</span>${score === null ?
       '<span class="taste-na">미표기</span>' :
@@ -252,6 +252,18 @@ const productOrigins = {
  '1000002408':'프랑스', '1000002425':'프랑스', '1000002420':'프랑스', '1000000932':'프랑스',
  '1000000027':'스코틀랜드', '1000001782':'스코틀랜드', '1000001597':'스코틀랜드', '1000001940':'스코틀랜드'
 };
+const pairingChoices = {
+ '1000000203': [0,1,2,3], '1000002138': [4,5,2,10], '1000001920': [2,1,0,3],
+ '1000000705': [6,7,10,12], '1000002361': [8,9,10,3], '1000002408': [6,12,7,10],
+ '1000002425': [11,10,13,15], '1000002420': [6,10,12,7], '1000000932': [15,0,4,11],
+ '1000000027': [13,10,14,8], '1000001782': [13,14,10,8], '1000001597': [14,13,10,8],
+ '1000001940': [13,10,14,8]
+};
+const pairingFoods = ['구운 새우','그린 샐러드','흰살생선 구이','초밥','구운 닭고기','크림 파스타','스테이크','구운 버섯','제철 과일','과일 타르트','숙성 치즈','훈제 연어','양고기 구이','견과류','다크 초콜릿','굴'];
+function pairingGrid(product) {
+ const indexes = pairingChoices[product.id] || [0,1,2,3];
+ return '<div class="food-grid">' + indexes.map(i => `<figure class="food-tile"><figcaption>${pairingFoods[i]}</figcaption><div class="food-tile-photo food-tile-${i}" role="img" aria-label="${pairingFoods[i]} 예시 이미지"></div></figure>`).join('') + '</div>';
+}
 function openProduct(product) {
   try {
     const key = 'seoul-wine-recent-products';
@@ -287,7 +299,7 @@ function openProduct(product) {
         <p id="cart-notice" role="status"></p>
       </div>
     </div>
-    <section class="detail-taste"><div class="taste-intro"><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미를 살펴보세요' : '이 와인의 스타일을 살펴보세요'}</h3><p>${product.type === 'spirit' ? '위스키를 고를 때 참고할 수 있는 테이스팅 가이드입니다.' : '와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.'}</p><div class="taste-profile-card">${tastingPanel(product, scores)}<p class="taste-note">향과 지표는 주관적인 시안용 참고 정보로, 개인에 따라 차이가 있을 수 있습니다.</p></div></div><div class="food-feature"><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3><p class="food-description">${flavor}의 풍미를 ${pair}와 함께 즐겨보세요.</p></div><div class="food-photo food-photo-${catalog.findIndex(item=>item.id === product.id)}" role="img" aria-label="${pair} 예시 사진"></div></div></section>
+    <section class="detail-taste"><div class="taste-intro"><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미를 살펴보세요' : '이 와인의 스타일을 살펴보세요'}</h3><p>${product.type === 'spirit' ? '위스키를 고를 때 참고할 수 있는 테이스팅 가이드입니다.' : '와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.'}</p><div class="taste-profile-card">${tastingPanel(product, scores)}<p class="taste-note">향과 지표는 참고 정보로, 개인에 따라 차이가 있을 수 있습니다.</p></div></div><div class="food-feature"><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3><p class="food-description">${flavor}의 풍미를 ${pair}와 함께 즐겨보세요.</p></div>${pairingGrid(product)}</div></section>
     <section class="detail-recommend"><p class="eyebrow">YOU MAY ALSO LIKE</p><h3>함께 구매하면 좋은 상품</h3><p>비슷한 취향의 서울와인 상품을 함께 살펴보세요.</p><div class="recommend-grid">${recommendations.map(p=>`<article class="recommend-item">${heartButton(p)}<a href="${detail(p)}" data-product="${p.id}" class="recommend-card"><div><img src="assets/${p.img}" alt=""></div><span>${types[p.type]} · ${productOrigins[p.id] || "원산지 공식 정보 확인"}</span><strong>${p.name}</strong><small>${tastingNotes[p.id]?.[1] || "상품정보 확인"}</small><b>${won(p.price)}</b></a></article>`).join('')}</div></section>`;
   document.querySelector('#add-to-cart').onclick = () => {
     const quantity = cart[product.id] || 0;
