@@ -418,3 +418,15 @@ footer .escrow .social svg {display:block;width:36px;height:36px}
 .food-feature-copy .food-description {color:#fff;text-shadow:0 1px 4px #000b}
 @media(max-width:760px){.food-feature{width:min(100%,360px);justify-self:start}.food-photo{aspect-ratio:auto}.food-feature-copy{padding:22px}}
 @media(prefers-reduced-motion:reduce){.nav-item .submenu,.nav-item.menu-open .submenu{transition:none}}
+
+/* 상품 정보, 페어링과 푸터 정렬 */
+.food-feature::after {background:linear-gradient(180deg,rgba(30,21,24,.46),rgba(30,21,24,.15) 55%,rgba(30,21,24,.03))}
+.food-feature-copy h3,.food-feature-copy .food-description,.food-feature-copy .food-label,.food-feature-copy .food-name {text-shadow:0 1px 5px #000,0 1px 10px #000b}
+.taste-profile-card .taste-note {font-size:14px;line-height:1.55}
+.floating #customer-toggle,.floating #back-top {width:48px;height:48px}
+footer .wrap {position:relative}
+footer .wrap>.social {position:absolute;top:0;right:0;display:flex;align-items:center;gap:10px}
+footer .wrap>.social a {display:flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;background:transparent!important}
+footer .wrap>.social svg {display:block;width:36px;height:36px}
+footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
+@media(max-width:760px){.floating #customer-toggle,.floating #back-top{width:46px;height:46px}.floating>a{width:46px;height:46px}.floating>a svg{width:46px;height:46px}footer .wrap>.social{position:static;margin:24px 0 0}footer .footer-links{padding-right:0;min-height:0}}

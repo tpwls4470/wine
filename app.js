@@ -249,17 +249,17 @@ function tastingPanel(product, scores) {
 const verifiedProductFacts = {
  '1000000203': {volume:'750ml',alcohol:'13%',grape:'소비뇽 블랑',origin:'뉴질랜드 · 말보로'},
  '1000002138': {volume:'750ml',alcohol:'12.5%',grape:'샤르도네',origin:'프랑스 · 부르고뉴'},
- '1000001920': {volume:'750ml',alcohol:'13%',grape:'소비뇽 블랑'},
- '1000000705': {volume:'750ml',alcohol:'15.2%'},
- '1000002361': {volume:'750ml',alcohol:'6.5%'},
- '1000002408': {volume:'750ml',alcohol:'13.5%'},
- '1000002425': {volume:'750ml',alcohol:'12%'},
- '1000002420': {volume:'750ml',alcohol:'14.5%'},
- '1000000932': {volume:'750ml',alcohol:'12.5%',origin:'프랑스'},
- '1000000027': {volume:'700ml',alcohol:'40%'},
- '1000001782': {volume:'700ml',alcohol:'40%'},
- '1000001597': {volume:'700ml',alcohol:'40%'},
- '1000001940': {volume:'700ml',alcohol:'40%'}
+ '1000001920': {volume:'750ml',alcohol:'13%',grape:'소비뇽 블랑',origin:'뉴질랜드 · 말보로'},
+ '1000000705': {volume:'750ml',alcohol:'15.2%',grape:'카베르네 소비뇽 중심',origin:'미국 · 나파 밸리'},
+ '1000002361': {volume:'750ml',alcohol:'6.5%',grape:'모스카토 비앙코',origin:'이탈리아 · 피에몬테'},
+ '1000002408': {volume:'750ml',alcohol:'13.5%',grape:'카베르네 소비뇽 · 메를로 · 카베르네 프랑 · 프티 베르도',origin:'프랑스 · 보르도 마고'},
+ '1000002425': {volume:'750ml',alcohol:'12%',grape:'피노 누아 · 샤르도네',origin:'프랑스 · 샹파뉴'},
+ '1000002420': {volume:'750ml',alcohol:'14.5%',grape:'메를로 · 카베르네 소비뇽 · 카베르네 프랑',origin:'프랑스 · 보르도 페삭 레오냥'},
+ '1000000932': {volume:'750ml',alcohol:'12.5%',grape:'피노 누아 · 샤르도네',origin:'프랑스 · 샹파뉴'},
+ '1000000027': {volume:'700ml',alcohol:'40%',grape:'몰트 위스키',origin:'스코틀랜드 · 스페이사이드'},
+ '1000001782': {volume:'700ml',alcohol:'40%',grape:'몰트 위스키',origin:'스코틀랜드 · 스페이사이드'},
+ '1000001597': {volume:'700ml',alcohol:'40%',grape:'몰트 위스키',origin:'스코틀랜드 · 스페이사이드'},
+ '1000001940': {volume:'700ml',alcohol:'40%',grape:'블렌디드 위스키',origin:'스코틀랜드'}
 };
 const productOrigins = {
  '1000000203':'뉴질랜드', '1000002138':'프랑스', '1000001920':'뉴질랜드',
@@ -285,10 +285,9 @@ function openProduct(product) {
         <div class="detail-price-block">${product.old ? `<del>${won(product.old)}</del><span class="detail-discount">${Math.round((1-product.price/product.old)*100)}%</span>` : ''}<p class="detail-price">${won(product.price)}</p></div>
         <p class="detail-lead">${flavor}의 풍미를 만나보세요.<br>${pair}와 함께 즐기기 좋습니다.</p>
         <dl class="detail-facts">
-          ${fact('용량',facts.volume)}${fact('알코올 도수',facts.alcohol)}${facts.grape ? fact('품종',facts.grape) : ''}${facts.origin ? fact('원산지',facts.origin) : ''}
-          ${fact('향',flavor)}${fact('추천 페어링',pair)}
+          ${fact('지역',facts.origin)}${fact(product.type === 'spirit' ? '종류' : '품종',facts.grape)}${fact('용량',facts.volume)}${fact('알코올 도수',facts.alcohol)}
         </dl>
-        <p class="fact-note">용량과 도수는 유통 사양에 따라 달라질 수 있습니다.</p>
+        <p class="fact-note">알코올 도수는 빈티지에 따라 편차가 있을 수 있습니다.</p>
         <div class="detail-actions">
           <button class="btn outline" type="button" id="add-to-cart">장바구니 담기</button>
           <a class="btn" href="${detail(product)}" target="_blank" rel="noopener">구매하기 ↗</a>
@@ -296,7 +295,7 @@ function openProduct(product) {
         <p id="cart-notice" role="status"></p>
       </div>
     </div>
-    <section class="detail-taste"><div class="taste-intro"><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미를 살펴보세요' : '이 와인의 스타일을 살펴보세요'}</h3><p>${product.type === 'spirit' ? '위스키를 고를 때 참고할 수 있는 테이스팅 가이드입니다.' : '와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.'}</p><div class="taste-profile-card">${tastingPanel(product, scores)}<p class="taste-note">향과 지표는 시안용 참고 정보이며 실제 상품 정보와 다를 수 있습니다.</p></div></div><div class="food-feature"><div class="food-photo food-photo-${catalog.findIndex(item=>item.id === product.id)}" role="img" aria-label="${pair} 예시 사진"></div><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3><p class="food-name">${pair}</p><p class="food-description">${flavor}의 풍미를 ${pair}와 함께 즐겨보세요.</p></div></div></section>
+    <section class="detail-taste"><div class="taste-intro"><p class="eyebrow">TASTING NOTES</p><h3>${product.type === 'spirit' ? '위스키의 풍미를 살펴보세요' : '이 와인의 스타일을 살펴보세요'}</h3><p>${product.type === 'spirit' ? '위스키를 고를 때 참고할 수 있는 테이스팅 가이드입니다.' : '와인을 고를 때 참고할 수 있는 테이스팅 가이드입니다.'}</p><div class="taste-profile-card">${tastingPanel(product, scores)}<p class="taste-note">향과 지표는 주관적인 시안용 참고 정보로, 개인에 따라 차이가 있을 수 있습니다.</p></div></div><div class="food-feature"><div class="food-photo food-photo-${catalog.findIndex(item=>item.id === product.id)}" role="img" aria-label="${pair} 예시 사진"></div><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3><p class="food-name">${pair}</p><p class="food-description">${flavor}의 풍미를 ${pair}와 함께 즐겨보세요.</p></div></div></section>
     <section class="detail-recommend"><p class="eyebrow">YOU MAY ALSO LIKE</p><h3>함께 구매하면 좋은 상품</h3><p>비슷한 취향의 서울와인 상품을 함께 살펴보세요.</p><div class="recommend-grid">${recommendations.map(p=>`<a href="${detail(p)}" data-product="${p.id}" class="recommend-card"><div><img src="assets/${p.img}" alt=""></div><span>${types[p.type]} · ${productOrigins[p.id] || "원산지 공식 정보 확인"}</span><strong>${p.name}</strong><small>${tastingNotes[p.id]?.[1] || "상품정보 확인"}</small><b>${won(p.price)}</b></a>`).join('')}</div></section>`;
   document.querySelector('#add-to-cart').onclick = () => {
     const quantity = cart[product.id] || 0;
