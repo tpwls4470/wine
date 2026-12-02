@@ -35,3 +35,19 @@ ids=[p["id"] for p in by_id.values() if p["status"]=="ready"]
 (root/"photo-overrides.js").write_text("const verifiedCutouts="+json.dumps(ids)+";\nfor(const p of catalog){const id=p.sourceId||p.id;if(verifiedCutouts.includes(id)&&p.img.startsWith('imported/'))p.img='cutouts/'+id+'.webp'}\n")
 print("REPAIRED",len(results),"REMAINING",len(report["review"]),flush=True)
 for p in results:print(json.dumps(p,ensure_ascii=False),flush=True)
+
+# Whole-catalog proof sheets: every accepted cutout on both site backgrounds.
+all_paths=sorted((root/"assets/cutouts").glob("*.webp"))
+from PIL import ImageDraw
+for start in range(0,len(all_paths),100):
+ selected=all_paths[start:start+100]
+ sheet=Image.new("RGB",(1600,210*math.ceil(len(selected)/10)),"white")
+ draw=ImageDraw.Draw(sheet)
+ for i,path in enumerate(selected):
+  x=(i%10)*160;y=(i//10)*210
+  draw.rectangle((x,y,x+79,y+189),fill="#f2eee8")
+  draw.rectangle((x+80,y,x+159,y+189),fill="#3e2f33")
+  im=Image.open(path).convert("RGBA");im.thumbnail((68,175))
+  for offset in [0,80]:sheet.paste(im,(x+offset+(80-im.width)//2,y+(188-im.height)//2),im)
+  draw.text((x+3,y+193),path.stem[-6:],fill="#33272c")
+ sheet.save(root/"assets/photo-review"/("overview-"+str(start//100).zfill(2)+".jpg"),quality=90)
