@@ -1,11 +1,33 @@
+
+function animateCart(source) {
+ const target = document.querySelector('#cart-open')?.getBoundingClientRect();
+ const origin = source.getBoundingClientRect();
+ if (!target || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+   document.getElementById('cart-open')?.animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:400});return;
+ }
+ const flyer = document.createElement('div');
+ flyer.className='cart-flyer';
+ flyer.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2h4v5l2 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10l2-3z"/><path d="M10 4h4M8 13h8"/></svg>';
+ // The detail dialog is in the top layer; animate inside it so the flyer stays visible.
+ const host=document.body;
+ flyer.setAttribute('popover','manual');
+ host.append(flyer);
+ flyer.showPopover?.();
+ const hostRect=host.tagName==='DIALOG'?host.getBoundingClientRect():{left:0,top:0};
+ flyer.style.left=(origin.left+origin.width/2-hostRect.left-18)+'px';
+ flyer.style.top=(origin.top+origin.height/2-hostRect.top+(host.scrollTop||0)-18)+'px';
+ const dx=target.left+target.width/2-(origin.left+origin.width/2),dy=target.top+target.height/2-(origin.top+origin.height/2);
+ const flight=flyer.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${dx*.45}px,${dy*.7-50}px) scale(.95)`,opacity:1,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.2)`,opacity:0}],{duration:850,easing:'cubic-bezier(.3,.1,.4,1)'});
+ flight.finished.finally(()=>{flyer.remove();document.getElementById('cart-open')?.animate([{transform:'scale(1)'},{transform:'scale(1.17)'},{transform:'scale(1)'}],{duration:380})});
+}
 /* Product photography is sourced from Seoul Wine and cropped to transparent backgrounds. */
 const SITE='https://seoulwines.com';
 const goods=(id)=>`${SITE}/goods/goods_view.php?goodsNo=${id}`;
 const won=n=>n.toLocaleString('ko-KR')+'원';
 function detail(p){return p.id?goods(p.id):`${SITE}/goods/goods_search.php?keyword=${encodeURIComponent(p.name)}`}
-function card(p){const discount=p.old?Math.round((1-p.price/p.old)*100):null;return `<article class="product">${heartButton(p)}<a class="product-photo" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener" aria-label="${p.name} 상품 상세 보기"><img src="assets/${p.img}" alt="${p.name}" loading="lazy" width="400" height="500"></a><a class="product-name" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener">${p.name}<span class="product-en">${p.en}</span></a><p class="price-line">${discount?`<span class="discount">${discount}%</span>`:''}<strong>${won(p.price)}</strong>${p.old?`<del>${won(p.old)}</del>`:''}</p>${p.tag?`<p class="tag">${p.tag}</p>`:''}</article>`}
+function card(p){const discount=p.old?Math.round((1-p.price/p.old)*100):null;return `<article class="product">${heartButton(p)}<a class="product-photo" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener" aria-label="${p.name} 상품 상세 보기"><img src="${/^(https?:)?\/\//.test(p.img) ? p.img : 'assets/' + p.img}" alt="${p.name}" loading="lazy" width="400" height="500"></a><a class="product-name" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener">${p.name}<span class="product-en">${p.en}</span></a><p class="price-line">${discount?`<span class="discount">${discount}%</span>`:''}<strong>${won(p.price)}</strong>${p.old?`<del>${won(p.old)}</del>`:''}</p>${p.tag?`<p class="tag">${p.tag}</p>`:''}</article>`}
 function render(id,items){document.getElementById(id).innerHTML=items.map(card).join('')}
-render('popular-grid',catalog.slice(0,5));render('premium-grid',catalog.slice(5,9));render('spirit-grid',catalog.slice(9));
+render('popular-grid',catalog.slice(0,5));render('premium-grid',catalog.slice(5,9));render('spirit-grid',catalog.slice(9,13));
 
 // Clone both ends. Crossing 5 -> clone(1) is animated exactly like 1 -> 2;
 // transitionend resets to the identical real first frame without any animation.
@@ -84,10 +106,10 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 const dialog=document.getElementById('search-dialog');document.getElementById('search-open').onclick=()=>dialog.showModal();document.querySelector('.close-dialog').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});document.getElementById('search-form').onsubmit=e=>{e.preventDefault();const q=document.getElementById('query').value.trim();if(!q)return;dialog.close();showResults(catalog.filter(p=>(p.name+' '+p.en).toLowerCase().includes(q.toLowerCase())),`“${q}” 검색`)};
 document.querySelector('.mobile-menu').onclick=e=>{const b=e.currentTarget,menu=document.getElementById('mobile-nav');menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',String(!menu.hidden))};document.querySelectorAll('#mobile-nav a').forEach(a=>a.onclick=()=>{document.getElementById('mobile-nav').hidden=true;document.querySelector('.mobile-menu').setAttribute('aria-expanded','false')});document.getElementById('back-top').onclick=()=>window.scrollTo({top:0,behavior:media.matches?'instant':'smooth'});
 
-const category = code => SITE + '/goods/goods_list.php?cateCd=' + code;
-const board = name => SITE + '/board/list.php?bdId=' + name;
+const category = code => 'index.html?category=' + code;
+const board = name => 'index.html?page=' + name;
 const menuGroups = [
-  ['와인', '#popular', [
+  ['와인', 'index.html?category=001', [
     ['레드 와인', category('001002'), [
       ['프랑스','001002001'], ['이탈리아','001002002'], ['미국','001002003'],
       ['칠레','001002005'], ['스페인','001002004'], ['호주','001002006'],
@@ -101,22 +123,22 @@ const menuGroups = [
     ['논알콜 / 무알콜', category('001008')], ['주정강화 와인', category('001007')],
     ['미니와인', category('001009')]
   ]],
-  ['스피릿', '#spirits', [
+  ['스피릿', 'index.html?category=002', [
     ['위스키', category('002')], ['꼬냑', category('009')], ['기타주류', category('004')],
     ['리큐르', category('004001')], ['중국 · 한국 주류', category('004004')],
     ['사케', category('004002')], ['미니어처', category('004003')]
   ]],
-  ['선물 · 행사', '#finder', [
+  ['선물 · 행사', 'index.html?category=005', [
     ['와인 선물세트', category('005')], ['특가 세일 상품', category('006')],
     ['행사 이벤트', board('event')], ['올리브오일', category('007')]
   ]],
-  ['프리미엄', '#premium', [
-    ['프리미엄 컬렉션', '#premium'], ['샴페인', category('003')]
+  ['프리미엄', 'index.html?category=premium', [
+    ['프리미엄 컬렉션', 'index.html?category=premium'], ['샴페인', category('003')]
   ]],
-  ['기업 · 대량구매', '#business', [
+  ['기업 · 대량구매', 'index.html?page=business', [
     ['대량구매 상담', category('008')], ['1:1 문의', board('qa')]
   ]],
-  ['커뮤니티', '#contact', [
+  ['커뮤니티', 'index.html?page=notice', [
     ['오시는 길', SITE + '/main/html.php?htmid=service/company2.html'],
     ['회사소개', SITE + '/main/html.php?htmid=service/company.html'],
     ['공지사항', board('notice')], ['Q&A', board('goodsqa')],
@@ -271,8 +293,8 @@ function openProduct(product) {
     const ids = Array.isArray(saved) ? saved.filter(id => id !== product.id && catalog.some(item => item.id === id)) : [];
     localStorage.setItem(key, JSON.stringify([product.id, ...ids]));
   } catch { /* Browsing remains available if storage is disabled. */ }
-  const [scores, flavor, pair] = tastingNotes[product.id];
-  const facts = verifiedProductFacts[product.id] || {};
+  const [scores, flavor, pair] = tastingNotes[product.id] || [[null,null,null,null], '상품별 풍미', '취향에 맞는 음식'];
+  const facts = verifiedProductFacts[product.id] || product.facts || {};
   const recommendations = catalog.filter(item => item.id !== product.id)
     .sort((a,b) => Number(b.type === product.type) - Number(a.type === product.type))
     .slice(0,4);
@@ -280,7 +302,7 @@ function openProduct(product) {
   document.querySelector('#detail-content').innerHTML = `
     <div class="detail-overline">SEOUL WINE <span>·</span> PRODUCT SELECTION</div>
     <div class="detail-layout">
-      <div class="detail-image">${heartButton(product, "detail-heart")}<span class="detail-image-label">${types[product.type]}</span><img src="assets/${product.img}" alt="${product.name}"></div>
+      <div class="detail-image">${heartButton(product, "detail-heart")}<span class="detail-image-label">${types[product.type]}</span><img src="${/^(https?:)?\/\//.test(product.img) ? product.img : 'assets/' + product.img}" alt="${product.name}"></div>
       <div class="detail-info">
         <p class="eyebrow">${types[product.type]}</p>
         <h2 id="detail-title">${product.name}</h2>
@@ -305,7 +327,7 @@ function openProduct(product) {
     const quantity = cart[product.id] || 0;
     cart[product.id] = Math.min(99, quantity + 1);
     updateCart();
-    document.querySelector('#cart-notice').textContent = quantity === 99 ? '최대 수량에 도달했습니다.' : '장바구니에 담았어요.';
+    if(quantity < 99) animateCart(document.querySelector('#add-to-cart'));
   };
   if (!detailDialog.open) detailDialog.showModal();
   else { detailDialog.scrollTop = 0; detailDialog.querySelector('[data-dismiss]').focus(); }
@@ -369,3 +391,90 @@ if (requestedProduct) {
   if (product) openProduct(product);
   history.replaceState(null, '', location.pathname + location.hash);
 }
+
+
+const categoryNames = {"001":"와인","001002":"레드 와인","001002001":"프랑스 레드 와인","001002002":"이탈리아 레드 와인","001002003":"미국 레드 와인","001002004":"스페인 레드 와인","001002005":"칠레 레드 와인","001002006":"호주 레드 와인","001002007":"기타 국가 레드 와인","001002008":"아르헨티나 레드 와인","001004":"화이트 와인","001004001":"프랑스 화이트 와인","001004002":"이탈리아 화이트 와인","001004003":"미국 화이트 와인","001004004":"뉴질랜드 화이트 와인","001004005":"스페인 화이트 와인","001004006":"기타 국가 화이트 와인","001004007":"칠레 화이트 와인","001005":"샴페인 · 스파클링","001006":"로제 와인","001007":"주정강화 와인","001008":"논알콜 · 무알콜","001009":"미니 와인","002":"위스키","003":"샴페인","004":"기타 주류","004001":"리큐르","004002":"사케","004003":"미니어처","004004":"중국 · 한국 주류","005":"와인 선물세트","006":"특가 세일 상품","007":"올리브오일","008":"기업 · 대량구매 상담","009":"꼬냑","premium":"프리미엄 컬렉션"};
+const baseCategories = {
+'1000000203':['001004004'],'1000002138':['001004001'],'1000001920':['001004004'],
+'1000000705':['001002003'],'1000002361':['001005'],'1000002408':['001002001'],
+'1000002425':['003','001005'],'1000002420':['001002001'],'1000000932':['003','001005'],
+'1000000027':['002'],'1000001782':['002'],'1000001597':['002'],'1000001940':['002']
+};
+const viewParams = new URLSearchParams(location.search);
+const viewCategory = viewParams.get('category');
+const viewPage = viewParams.get('page');
+const screen = document.getElementById('site-screen');
+const escapeText = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function activateScreen() {
+ document.getElementById('homepage').hidden = true;
+ screen.hidden=false;
+ document.querySelector('.logo').onclick=()=>{location.href='index.html'};
+}
+function pageHeader(kicker,title,description='') {
+ return `<div class="screen-heading"><a href="index.html" class="screen-breadcrumb">홈</a><p class="eyebrow">${kicker}</p><h1>${escapeText(title)}</h1>${description?'<p class="sub">'+escapeText(description)+'</p>':''}</div>`;
+}
+function categoryItems(code) {
+ return catalog.filter(p=>{
+ const codes=p.categories || baseCategories[p.id] || [];
+ if(code==='premium')return p.purposes?.includes('premium');
+ if(code==='006')return p.old>p.price || codes.includes('006');
+ if(code==='005')return codes.includes('005');
+ return codes.some(c=>c.startsWith(code));
+ });
+}
+function catalogScreen(code) {
+ activateScreen();
+ const title=categoryNames[code] || '상품 전체';
+ document.title=title+' | 서울와인';
+ const roots=['001','001002','001004','001005','002','003','005','premium'];
+ const countryLinks=Object.entries(categoryNames).filter(([key])=>key.length===9 && key.startsWith(code.slice(0,6)));
+ screen.innerHTML=pageHeader('SEOUL WINE COLLECTION',title,'취향에 맞는 한 병을 찾아보세요.')+
+ `<nav class="collection-tabs" aria-label="주류 분류">${roots.map(key=>`<a class="${key===code?'active':''}" href="index.html?category=${key}">${categoryNames[key]}</a>`).join('')}</nav>`+
+ (code.startsWith('001002')||code.startsWith('001004')?`<nav class="country-tabs" aria-label="국가 분류">${countryLinks.map(([key,name])=>`<a href="index.html?category=${key}" class="${code===key?'active':''}">${name.replace(' 레드 와인','').replace(' 화이트 와인','')}</a>`).join('')}</nav>`:'')+
+ '<div class="collection-toolbar"><p id="collection-count" role="status"></p><div><input id="collection-search" type="search" aria-label="상품 검색" placeholder="상품명으로 검색"><select id="collection-sort" aria-label="상품 정렬"><option value="default">기본순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select></div></div><div id="collection-grid" class="product-grid five"></div><nav id="collection-pages" class="collection-pages" aria-label="상품 페이지"></nav>';
+ let page=1;
+ const search=document.getElementById('collection-search'),sort=document.getElementById('collection-sort');
+ function draw(){
+ let items=categoryItems(code).filter(p=>(p.name+' '+p.en).toLowerCase().includes(search.value.trim().toLowerCase()));
+ if(sort.value==='low')items.sort((a,b)=>a.price-b.price);
+ if(sort.value==='high')items.sort((a,b)=>b.price-a.price);
+ if(sort.value==='name')items.sort((a,b)=>a.name.localeCompare(b.name,'ko'));
+ const total=Math.ceil(items.length/25);page=Math.min(page,total||1);
+ document.getElementById('collection-count').textContent=items.length.toLocaleString()+'개 상품';
+ document.getElementById('collection-grid').innerHTML=items.length?items.slice((page-1)*25,page*25).map(card).join(''):'<div class="empty"><p>현재 불러온 상품이 없습니다.</p><p>원본 상품 수집 상태를 확인 중입니다.</p><a class="btn outline" href="'+SITE+'/goods/goods_list.php?cateCd='+encodeURIComponent(code)+'" target="_blank" rel="noopener">서울와인 상품 보기</a></div>';
+ document.getElementById('collection-pages').innerHTML=Array.from({length:total},(_,i)=>i+1).filter(n=>n===1||n===total||Math.abs(n-page)<3).map(n=>'<button type="button" data-page="'+n+'" aria-current="'+(page===n?'page':'false')+'">'+n+'</button>').join('');
+ }
+ search.addEventListener('input',()=>{page=1;draw()});sort.addEventListener('change',()=>{page=1;draw()});
+ document.getElementById('collection-pages').onclick=e=>{const b=e.target.closest('[data-page]');if(b){page=+b.dataset.page;draw();screen.scrollIntoView({behavior:'smooth'})}};
+ draw();
+}
+const pageNames={company:'서울와인 소개',store:'매장 안내',notice:'공지사항',goodsqa:'상품 Q&A',qa:'1:1 문의',faq:'자주 묻는 질문',event:'행사 · 이벤트',business:'기업 · 대량구매',agreement:'이용약관',private:'개인정보처리방침',guide:'이용안내'};
+function infoScreen(key) {
+ activateScreen();document.title=(pageNames[key]||'서울와인 안내')+' | 서울와인';
+ let body='';
+ if(key==='company')body='<div class="info-feature"><h2>일상의 한 잔부터 특별한 자리까지</h2><p>와인과 위스키, 선물용 주류를 서울와인에서 만나보세요. 취향과 용도, 예산에 맞는 상품은 매장 상담을 통해 안내받을 수 있습니다.</p><a class="btn" href="index.html?category=001">와인 둘러보기</a></div>';
+ if(key==='store')body='<div class="info-columns"><section class="info-card"><h2>압구정 매장</h2><p>서울특별시 강남구 압구정로 132 (신사동)</p><a href="https://map.naver.com/p/search/'+encodeURIComponent('서울와인 압구정로 132')+'" target="_blank" rel="noopener" class="btn outline">지도에서 보기</a></section><section class="info-card"><h2>고객센터 02-511-3009</h2><p>평일 10:00–21:00<br>토요일 11:00–20:00<br>일요일 12:00–20:00</p><a class="btn" href="tel:025113009">매장 전화</a></section></div>';
+ if(key==='business')body='<div class="info-feature"><h2>행사에 맞는 와인을 함께 고릅니다</h2><p>행사의 목적, 필요한 수량과 예산, 희망 일정을 알려주세요.</p><ol class="consult-steps"><li><strong>용도 · 수량 · 예산</strong><span>기업 선물, 웨딩, 행사에 필요한 조건을 정리해 주세요.</span></li><li><strong>상품 구성 · 견적</strong><span>매장 담당자와 추천 상품 및 포장을 협의합니다.</span></li><li><strong>일정 · 수령 안내</strong><span>상담을 통해 주문과 수령 방법을 확인합니다.</span></li></ol><a class="btn" href="tel:025113009">견적 전화 상담</a><a class="btn outline" href="http://pf.kakao.com/_fWxkzG" target="_blank" rel="noopener">카카오톡 상담</a></div>';
+ if(key==='qa'||key==='goodsqa')body='<section class="info-card"><h2>궁금한 상품을 알려주세요</h2><p>상품명과 문의 내용을 함께 보내주시면 매장에서 안내합니다.</p><a class="btn" href="http://pf.kakao.com/_fWxkzG" target="_blank" rel="noopener">카카오톡으로 문의</a><a class="btn outline" href="mailto:iikaja@naver.com">이메일 문의</a></section>';
+ if(key==='faq'||key==='guide')body='<div class="faq-list">'+[['상품은 어떻게 구매하나요?','상품 상세의 구매하기를 누르면 서울와인의 공식 상품 페이지로 연결됩니다.'],['매장 운영시간이 궁금해요.','평일 10시~21시, 토요일 11시~20시, 일요일 12시~20시입니다.'],['기업 행사와 선물도 상담할 수 있나요?','02-511-3009 또는 카카오톡으로 용도, 수량, 예산을 알려주세요.'],['찜과 장바구니는 어디에 저장되나요?','이 디자인 미리보기의 찜과 장바구니는 현재 브라우저에 저장되며 실제 주문은 공식 사이트에서 진행됩니다.']].map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'</div>';
+ if(key==='event')body='<div class="info-columns"><a class="info-card" href="index.html?category=006"><p class="eyebrow">SPECIAL PRICE</p><h2>특가 상품 모아보기</h2><p>현재 등록된 할인 상품을 확인해 보세요.</p></a><a class="info-card" href="index.html?category=005"><p class="eyebrow">GIFT SELECTION</p><h2>마음을 전하는 와인 선물</h2><p>선물용 상품을 둘러보세요.</p></a></div>';
+ if(key==='notice')body='<section class="info-card"><h2>서울와인 소식</h2><p>실제 공지사항은 공식 사이트에서 확인할 수 있습니다.</p><a class="btn outline" href="'+SITE+'/board/list.php?bdId=notice" target="_blank" rel="noopener">공식 공지사항</a></section>';
+ if(key==='private'||key==='agreement')body='<section class="info-card"><h2>'+pageNames[key]+'</h2><p>서울와인의 최신 '+pageNames[key]+'을 공식 사이트에서 확인하세요.</p><a class="btn outline" href="'+SITE+'/service/'+key+'.php" target="_blank" rel="noopener">공식 문서 확인</a></section>';
+ screen.innerHTML=pageHeader('SEOUL WINE',pageNames[key]||'이용안내')+body;
+}
+if(viewCategory==='008')infoScreen('business');else if(viewCategory)catalogScreen(viewCategory);else if(viewPage)infoScreen(viewPage);
+document.querySelectorAll('a[href^="#"]').forEach(a=>{if(viewCategory||viewPage){a.href='index.html'+a.getAttribute('href')}});
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey)return;
+ const url=new URL(a.href);
+ if(url.origin!==new URL(SITE).origin && url.hostname!=='www.seoulwines.com')return;
+ const path=url.pathname;
+ let next=null;
+ if(path.includes('company2.html')||url.searchParams.get('htmid')?.includes('company2'))next='store';
+ else if(url.searchParams.get('htmid')?.includes('company'))next='company';
+ else if(path.endsWith('/faq.php'))next='faq';
+ else if(path.endsWith('/guide.php'))next='guide';
+ else if(path.endsWith('/agreement.php'))next='agreement';
+ else if(path.endsWith('/private.php'))next='private';
+ if(next && !a.closest('#site-screen')){e.preventDefault();location.href='index.html?page='+next}
+});

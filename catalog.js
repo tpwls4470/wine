@@ -12,4 +12,9 @@ const catalog=[
 {id:'1000001782',name:'발베니 12년 더블우드',en:'Balvenie 12 Year Old DoubleWood',price:100000,old:200000,type:'spirit',purposes:['gift','premium'],img:'balvenie-12-hd.png'},
 {id:'1000001597',name:'맥캘란 12년 셰리 오크',en:'The Macallan 12 Sherry Oak',price:135000,old:160000,type:'spirit',purposes:['gift','premium'],img:'spirit-3.png'},
 {id:'1000001940',name:'발렌타인 21년',en:'Ballantine’s 21 Years Old',price:185000,old:290000,type:'spirit',purposes:['gift','premium'],img:'spirit-4.png'}
-];
+];
+const knownIds=new Set(catalog.map(p=>p.id));
+for(const item of (window.importedCatalog || [])) {
+ if(!knownIds.has(item.id)){catalog.push(item);knownIds.add(item.id)}
+ else { const existing=catalog.find(p=>p.id===item.id);existing.categories=item.categories; }
+}

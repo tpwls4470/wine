@@ -1,0 +1,42 @@
+name: Import Seoul Wine catalog and publish
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/import_catalog.py'
+      - '.github/workflows/import-catalog.yml'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: wine-catalog
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4 pillow
+      - run: python scripts/import_catalog.py
+      - name: Commit imported catalog
+        run: |
+          git config user.name "Wine Catalog Bot"
+          git config user.email "wine-catalog@users.noreply.github.com"
+          git add catalog-import.js catalog-status.json assets/imported
+          git diff --cached --quiet || git commit -m "Import source wine catalog and product photos"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - name: Publish website
+        id: deployment
+        uses: actions/deploy-pages@v4
