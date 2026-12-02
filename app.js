@@ -471,10 +471,22 @@ function catalogScreen(code) {
  screen.innerHTML=pageHeader('SEOUL WINE COLLECTION',title,'취향에 맞는 한 병을 찾아보세요.')+
  `<nav class="collection-tabs" aria-label="주류 분류">${roots.map(key=>`<a class="${key===code?'active':''}" href="index.html?category=${key}">${categoryNames[key]}</a>`).join('')}</nav>`+
  (code.startsWith('001002')||code.startsWith('001004')?`<nav class="country-tabs" aria-label="국가 분류">${countryLinks.map(([key,name])=>`<a href="index.html?category=${key}" class="${code===key?'active':''}">${name.replace(' 레드 와인','').replace(' 화이트 와인','')}</a>`).join('')}</nav>`:'')+
- '<div class="collection-toolbar"><p id="collection-count" role="status"></p><div><input id="collection-search" type="search" aria-label="상품 검색" placeholder="상품명으로 검색"><select id="collection-sort" aria-label="상품 정렬"><option value="default">기본순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select></div></div><div id="collection-grid" class="product-grid five"></div><nav id="collection-pages" class="collection-pages" aria-label="상품 페이지"></nav>';
+ '<div class="collection-toolbar"><p id="collection-count" role="status"></p><div><input id="collection-search" type="search" aria-label="상품 검색" placeholder="상품명으로 검색"><div class="sort-control"><select id="collection-sort" aria-label="상품 정렬" hidden tabindex="-1"><option value="default">기본순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select><button id="sort-trigger" class="sort-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-options"><span>기본순</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="sort-options" class="sort-options" role="listbox" aria-label="상품 정렬" hidden><button type="button" role="option" aria-selected="true" data-sort="default">기본순</button><button type="button" role="option" aria-selected="false" data-sort="low">낮은 가격순</button><button type="button" role="option" aria-selected="false" data-sort="high">높은 가격순</button><button type="button" role="option" aria-selected="false" data-sort="name">이름순</button></div></div></div></div><div id="collection-grid" class="product-grid five"></div><nav id="collection-pages" class="collection-pages" aria-label="상품 페이지"></nav>';
  let page=1;
  const search=document.getElementById('collection-search'),sort=document.getElementById('collection-sort');
  search.value=viewSearch || '';
+
+ const sortTrigger=document.getElementById('sort-trigger'),sortOptions=document.getElementById('sort-options');
+ const sortButtons=[...sortOptions.querySelectorAll('[data-sort]')];
+ function closeSort(){sortOptions.hidden=true;sortTrigger.setAttribute('aria-expanded','false')}
+ sortTrigger.onclick=()=>{const open=sortOptions.hidden;sortOptions.hidden=!open;sortTrigger.setAttribute('aria-expanded',String(open));if(open)sortButtons.find(b=>b.dataset.sort===sort.value)?.focus()};
+ sortButtons.forEach((button,i)=>{
+  button.onclick=()=>{sort.value=button.dataset.sort;sortTrigger.querySelector('span').textContent=button.textContent;sortButtons.forEach(b=>b.setAttribute('aria-selected',String(b===button)));closeSort();sortTrigger.focus();sort.dispatchEvent(new Event('change',{bubbles:true}))};
+  button.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sortButtons[(i+(e.key==='ArrowDown'?1:-1)+sortButtons.length)%sortButtons.length].focus()}if(e.key==='Escape'){closeSort();sortTrigger.focus()}};
+ });
+ document.addEventListener('click',e=>{if(!e.target.closest('.sort-control'))closeSort()});
+ sortTrigger.onkeydown=e=>{if(e.key==='Escape')closeSort();if(e.key==='ArrowDown'){e.preventDefault();sortOptions.hidden=false;sortTrigger.setAttribute('aria-expanded','true');sortButtons[0]?.focus()}};
+
  function draw(){
  let items=categoryItems(code).filter(p=>(p.name+' '+p.en).toLowerCase().includes(search.value.trim().toLowerCase()));
  if(sort.value==='low')items.sort((a,b)=>(a.price||Infinity)-(b.price||Infinity));

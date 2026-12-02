@@ -627,3 +627,16 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .premium-collection-page .page-ellipsis{color:#c4b8b3}
 
 .premium-collection-page header,.premium-collection-page footer{color:#242121}
+
+.collection-toolbar input{min-height:48px;border-radius:24px;padding:12px 20px;background:#fffcf8;border-color:#ded5cb}
+.sort-control{position:relative;min-width:170px}
+.sort-trigger{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 18px;border:1px solid #ded5cb;border-radius:24px;background:#fffcf8;font-size:16px}
+.sort-trigger svg{width:16px;height:16px;transition:transform .2s}
+.sort-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
+.sort-trigger[aria-expanded=true]{border-color:#b68c71}
+.sort-options{position:absolute;right:0;top:calc(100% + 8px);z-index:15;min-width:200px;padding:7px;border:1px solid #e2d8ce;border-radius:18px;background:#fffcf8;box-shadow:0 10px 30px #30252a1c}
+.sort-options button{display:block;width:100%;padding:11px 14px;border:0;border-radius:12px;background:transparent;color:#30252a;text-align:left;font-size:16px}
+.sort-options button:hover,.sort-options button:focus-visible{background:#f1e8df;outline-offset:-2px}
+.sort-options button[aria-selected=true]{background:#eadbd1;color:#793448;font-weight:600}
+.premium-collection-page .sort-trigger,.premium-collection-page .collection-toolbar input{background:#f7f0e8;color:#30252a;border-color:#b7a69b}
+@media(max-width:760px){.collection-toolbar>div{width:100%}.collection-toolbar input{flex:1;min-width:150px}.sort-control{min-width:150px;flex:1}}
