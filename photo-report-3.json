@@ -1,0 +1,4358 @@
+{
+  "part": 3,
+  "seconds": 174.356963035,
+  "products": [
+    {
+      "id": "1000003440",
+      "name": "판티니 몬테풀치아노 다브루쪼 Fantini Montepulciano d'abruzzo",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003440/image/main/1000003440_main_080.png",
+      "foregroundRatio": 0.1035,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        87,
+        356,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003402",
+      "name": "[2022] 안티노리 티냐넬로 2022 Antinori Tignanello",
+      "source": "https://www.antinori.it/wp-content/uploads/2014/01/Tignanello_Ver2.jpg",
+      "foregroundRatio": 0.5162,
+      "inputSize": [
+        665,
+        1900
+      ],
+      "bounds": [
+        113,
+        47,
+        567,
+        1856
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003382",
+      "name": "카사노 마르살라 피네 안티키 베글리 Marsala Fine Antichi Bagli Dolce D.O.C.",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003382/image/main/1000003382_main_073.jpg",
+      "foregroundRatio": 0.1037,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        250,
+        73,
+        362,
+        512
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003360",
+      "name": "[2019] 라 스피네따 바롤로 캄페 2019 spinetta barolo campe 2019",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003360/image/main/1000003360_main_030.jpg",
+      "foregroundRatio": 0.0987,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        92,
+        353,
+        524
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003335",
+      "name": "[2018] 티케 토스카나 로쏘Tìcche Rosso Toscana IGT",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003335/image/main/1000003335_main_037.jpg",
+      "foregroundRatio": 0.2484,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        200,
+        84,
+        403,
+        525
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003317",
+      "name": "산 마르짜노, 신퀀타 꼴레지오네 San Marzano, Collezione Cinquanta",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003317/image/main/1000003317_main_032.jpg",
+      "foregroundRatio": 0.1129,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        92,
+        360,
+        533
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003290",
+      "name": "[2020] 마스카 델 타코 '루 라빠이오' 프리미티보 디 만두리아 MASCA DEL TACCO 'Lu Rappaio' Primitivo di Manduria",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003290/image/main/1000003290_main_02.jpg",
+      "foregroundRatio": 0.1424,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        212,
+        88,
+        378,
+        502
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003266",
+      "name": "[2019] 안젤로 프리모 Angelo Primo",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003266/image/main/1000003266_main_082.jpg",
+      "foregroundRatio": 0.113,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        243,
+        68,
+        359,
+        508
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004354",
+      "name": "[2015] 베가 시실리아, 우니코 그랑 리제르바 (우니꼬) Vega Sicilia Unico Gran Reserva",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004354/image/main/1000004354_main_05.png",
+      "foregroundRatio": 0.0955,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        249,
+        94,
+        352,
+        504
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004325",
+      "name": "에티엔 소제, 퓔리니 몽라쉐 프리미에 크뤼 '라 가렌느' 2022 Etienne Sauzet, Puligny-Montrachet 1er Cru 'La Garenne'",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004325/image/main/1000004325_main_079.png",
+      "foregroundRatio": 0.1017,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        243,
+        91,
+        362,
+        511
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004091",
+      "name": "헨켈 로제 Henkell Rose",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004091/image/main/1000004091_main_041.jpg",
+      "foregroundRatio": 0.0935,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        237,
+        105,
+        347,
+        520
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004073",
+      "name": "장발몽 브륏 NV",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004073/image/main/1000004073_main_041.jpg",
+      "foregroundRatio": 0.096,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        244,
+        105,
+        355,
+        534
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004057",
+      "name": "루피노, 프로세코 엑스트라 드라이 Ruffino, Prosecco Extra Dry",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004057/image/main/1000004057_main_019.jpg",
+      "foregroundRatio": 0.1051,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        110,
+        358,
+        549
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004041",
+      "name": "까델 보스코, 프란치아코르타 뀌베 프레스티지 엑스트라 브뤼 Ca'del Bosco, Franciacorta Cuvee Prestige Extra Brut",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004041/image/main/1000004041_main_090.jpg",
+      "foregroundRatio": 0.0992,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        239,
+        92,
+        354,
+        518
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004025",
+      "name": "매그니튜드 로제 스위트 스파클링",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004025/image/main/1000004025_main_020.jpg",
+      "foregroundRatio": 0.1054,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        236,
+        98,
+        360,
+        529
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003840",
+      "name": "도멘 드니 하세 샤블리 프리미에 크뤼 몽맹 2023 Domaine Denis Race Chablis 1er Cru Montmains",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003840/image/main/1000003840_main_043.png",
+      "foregroundRatio": 0.0923,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        97,
+        347,
+        499
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003818",
+      "name": "[2018] 샤또 리유섹 2018 Chateau Rieussec Sauternes 리외섹 소테른",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003818/image/main/1000003818_main_064.jpg",
+      "foregroundRatio": 0.1034,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        249,
+        114,
+        355,
+        549
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003801",
+      "name": "[2021] 라 가타 모스카토 다스티 La Gatta Moscato d’Asti",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003801/image/main/1000003801_main_02.jpg",
+      "foregroundRatio": 0.0858,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        253,
+        109,
+        357,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003785",
+      "name": "트레드 젠틀리 화이트 유기농 Tread Gently Organic wine",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003785/image/main/1000003785_main_064.jpg",
+      "foregroundRatio": 0.1571,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        226,
+        103,
+        369,
+        520
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003769",
+      "name": "[2021] 오하우 와인즈, 워번스톤 소비뇽 블랑 Ohau Wines, Woven Stone Sauvignon Blanc",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003769/image/main/1000003769_main_097.jpg",
+      "foregroundRatio": 0.094,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        251,
+        85,
+        358,
+        504
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003753",
+      "name": "클라우디 베이, 테 와히 Cloudy Bay, Te Wahi",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003753/image/main/1000003753_main_090.jpg",
+      "foregroundRatio": 0.115,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        229,
+        89,
+        364,
+        517
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003737",
+      "name": "[2020] 오하우 와인즈, 워번스톤 피노 누아 Ohau Wines, Woven Stone Pinot Noir",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003737/image/main/1000003737_main_034.jpg",
+      "foregroundRatio": 0.0868,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        248,
+        122,
+        354,
+        517
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003720",
+      "name": "[2022] 투핸즈 벨라스 가든 쉬라즈 Two Hands Bella's Garden Shiraz",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003720/image/main/1000003720_main_061.jpg",
+      "foregroundRatio": 0.1044,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        239,
+        99,
+        363,
+        521
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003700",
+      "name": "벵기 스카웃츠 아너 나파 밸리 레드 2021 Venge Scouts Honor Napa Valley Red",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003700/image/main/1000003700_main_033.jpg",
+      "foregroundRatio": 0.086,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        260,
+        97,
+        355,
+        510
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003683",
+      "name": "[2020] 케이머스 빈야드 카버네 소비뇽 스페셜 셀렉션 Caymus Vineyards Cabernet Sauvignon Special Select",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003683/image/main/1000003683_main_08.jpg",
+      "foregroundRatio": 0.0852,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        256,
+        106,
+        352,
+        517
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003667",
+      "name": "[2020] 몬테스 알파 쉬라",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003667/image/main/1000003667_main_079.jpg",
+      "foregroundRatio": 0.1069,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        232,
+        84,
+        359,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003651",
+      "name": "[2021] 테라푸라, 리제르바 샤도네이 Terrapura, Chardonnay",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003651/image/main/1000003651_main_048.jpg",
+      "foregroundRatio": 0.086,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        251,
+        97,
+        358,
+        504
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003635",
+      "name": "[2022] 알마비바 2022 ALMAVIVA",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003635/image/main/1000003635_main_064.jpg",
+      "foregroundRatio": 0.3093,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        182,
+        71,
+        424,
+        533
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003618",
+      "name": "[2020] 산타리타 트리플C Santa Rita Triple C",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003618/image/main/1000003618_main_073.jpg",
+      "foregroundRatio": 0.1071,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        243,
+        62,
+        353,
+        501
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003602",
+      "name": "[2021] 1865 셀렉티드 빈야드 까베르네 소비뇽 1865 Reserva Cabernet Sauvignon",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003602/image/main/1000003602_main_099.jpg",
+      "foregroundRatio": 0.0958,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        255,
+        103,
+        358,
+        517
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003586",
+      "name": "코노 수르 20배럴 피노누아 Cono Sur, 20 Barrels Pinot Noir (코노수르)",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003586/image/main/1000003586_main_059.jpg",
+      "foregroundRatio": 0.1101,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        227,
+        103,
+        356,
+        541
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003569",
+      "name": "[2019] 후안 길 골드 라벨 Bodegas Juan Gil GOLD Label 후안길",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003569/image/main/1000003569_main_013.jpg",
+      "foregroundRatio": 0.1048,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        241,
+        79,
+        353,
+        507
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003551",
+      "name": "[2022] 루나티코 모나스트렐 Lunatico Monastrell",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003551/image/main/1000003551_main_048.jpg",
+      "foregroundRatio": 0.1006,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        246,
+        82,
+        354,
+        512
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003532",
+      "name": "무초 마스 골드 Mucho Más Gold",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003532/image/main/1000003532_main_040.jpg",
+      "foregroundRatio": 0.0715,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        248,
+        122,
+        338,
+        493
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003516",
+      "name": "[2022] 그라모나 제싸미 Gramona Gessami",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003516/image/main/1000003516_main_095.jpg",
+      "foregroundRatio": 0.0861,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        254,
+        98,
+        350,
+        536
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003497",
+      "name": "도미니오 드 핑구스, 플로 드 핑구스 2019 Dominio de Pingus, Flor de Pingus",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003497/image/main/1000003497_main_058.jpg",
+      "foregroundRatio": 0.0998,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        249,
+        91,
+        356,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003481",
+      "name": "안토니오 아레즈, 바론 델 마르 틴토Antonio Arraez, Baron del Mar Tintio",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003481/image/main/1000003481_main_072.jpg",
+      "foregroundRatio": 0.0989,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        236,
+        66,
+        353,
+        503
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003463",
+      "name": "라 리오하 알타, 핀카 산 마르틴 크리안자 La Rioja Alta S.A. Finca San Martín Crianza",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003463/image/main/1000003463_main_023.jpg",
+      "foregroundRatio": 0.0983,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        248,
+        108,
+        353,
+        531
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003432",
+      "name": "[2020] 비비 그라츠 까사마타 비앙코 Bibi Graetz, Casamatta Bianco",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003432/image/main/1000003432_main_063.jpg",
+      "foregroundRatio": 0.0779,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        257,
+        116,
+        350,
+        495
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003410",
+      "name": "원글라스 피노그리지오",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003410/image/main/1000003410_main_088.jpg",
+      "foregroundRatio": 0.1557,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        213,
+        93,
+        376,
+        529
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003346",
+      "name": "보테가, 골드 브뤼 Bottega, Gold Brut",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003346/image/main/1000003346_main_074.jpg",
+      "foregroundRatio": 0.0782,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        118,
+        354,
+        502
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003296",
+      "name": "판티니, 칼라렌타 로사토 메를로 Fantini, Calalenta Rosato Merlot",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003296/image/main/1000003296_main_093.jpg",
+      "foregroundRatio": 0.0743,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        237,
+        130,
+        361,
+        455
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003262",
+      "name": "루카렐리, 깜뽀 마리나 프리미티보 디 만두리아 Luccarelli, Campo Marino Primitivo di Manduria 2017",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003262/image/main/1000003262_main_04.jpg",
+      "foregroundRatio": 0.1053,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        233,
+        111,
+        363,
+        502
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003246",
+      "name": "판티니 산지오베제 Fantini Sangiovese",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003246/image/main/1000003246_main_064.jpg",
+      "foregroundRatio": 0.1022,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        252,
+        83,
+        364,
+        515
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003229",
+      "name": "[2020] 카제 바쎄 솔데라 CASE BASSE SOLDERA",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003229/image/main/1000003229_main_049.jpg",
+      "foregroundRatio": 0.1047,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        248,
+        86,
+        358,
+        524
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003212",
+      "name": "[2018] 테누타 부온 템포, 브루넬로 디 몬탈치노 p.56 Tenuta Buon Tempo, Brunello di Montalcino p.56",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003212/image/main/1000003212_main_015.jpg",
+      "foregroundRatio": 0.0899,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        249,
+        110,
+        347,
+        517
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003196",
+      "name": "[2015] 테누타 부온 템포, 브루넬로 디 몬탈치노 Tenuta Buon Tempo, Brunello di Montalcino",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003196/image/main/1000003196_main_016.jpg",
+      "foregroundRatio": 0.0834,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        248,
+        101,
+        345,
+        500
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003180",
+      "name": "[2020] 까사노바 디 네리, 브루넬로 디 몬탈치노 Casanova di Neri, Brunello di Montalcino",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003180/image/main/1000003180_main_069.jpg",
+      "foregroundRatio": 0.0914,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        253,
+        99,
+        355,
+        502
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003163",
+      "name": "[2020] 프로두또리 델 바르바레스코, 바르바레스코 포라 리제르바 Produttori del Barbaresco, Barbaresco Pora Riserva",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003163/image/main/1000003163_main_093.jpg",
+      "foregroundRatio": 0.1091,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        243,
+        91,
+        361,
+        531
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003149",
+      "name": "[2022] 엔리코 세라피노 토바사코 네비올로 달바 Enrico Serafino Tovasacco Nebbiolo D'Alba",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003149/image/main/1000003149_main_019.jpg",
+      "foregroundRatio": 0.1026,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        247,
+        81,
+        363,
+        509
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003132",
+      "name": "보나세라 모스카토 Buona Sera Moscato",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003132/image/main/1000003132_main_088.jpg",
+      "foregroundRatio": 0.1,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        234,
+        71,
+        358,
+        506
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003108",
+      "name": "[2020] 바타시올로, 가비 디 가비 그라네 Batasiolo, Gavi di Gavi Granee",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003108/image/main/1000003108_main_045.jpg",
+      "foregroundRatio": 0.0923,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        251,
+        94,
+        350,
+        522
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003083",
+      "name": "[2010] 도멘 산타 덕, 바께라스 “레 오베”Domaine Santa, Duc Vaqueras “Les Aubes”",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003083/image/main/1000003083_main_047.jpg",
+      "foregroundRatio": 0.1046,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        107,
+        357,
+        537
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003061",
+      "name": "[2020] 매누아 그리뇽, 샤르도네 Manoir Grignon, Chardonnay",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003061/image/main/1000003061_main_048.jpg",
+      "foregroundRatio": 0.0923,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        235,
+        118,
+        354,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003045",
+      "name": "[2022] 씨 체인지 소비뇽블랑 Sea Change Sauvignon Blanc",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003045/image/main/1000003045_main_093.jpg",
+      "foregroundRatio": 0.1654,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        232,
+        100,
+        368,
+        541
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003029",
+      "name": "[2020] 샤또 드 보카스텔 오마주 아 자크 페렝 CHATEAU DE BEAUCASTEL HOMMAGE A JACQUES PERRIN",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003029/image/main/1000003029_main_024.jpg",
+      "foregroundRatio": 0.1616,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        234,
+        62,
+        362,
+        523
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003010",
+      "name": "[2019] 도멘 산타 덕, 지공다스 오 리우디 Domaine Santa Duc, Gigondas Aux Lieux-Dits",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003010/image/main/1000003010_main_0100.jpg",
+      "foregroundRatio": 0.1063,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        97,
+        359,
+        525
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002992",
+      "name": "[2013] [일시 품절] 샤또 따이유페르 Chateau Taillefer",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002992/image/main/1000002992_main_031.jpg",
+      "foregroundRatio": 0.1064,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        83,
+        347,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002975",
+      "name": "[1999] 샤또 라피트 로칠드 1999 Chateau Lafite Rothschild 1999",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002975/image/main/1000002975_main_0100.jpg",
+      "foregroundRatio": 0.0987,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        252,
+        110,
+        357,
+        531
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002959",
+      "name": "[2020] 샤또 가쟁 Chateau Gazin",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002959/image/main/1000002959_main_074.jpg",
+      "foregroundRatio": 0.1039,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        257,
+        97,
+        364,
+        535
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002943",
+      "name": "[2003] 샤또 리유섹 2003 Chateau Rieussec Sauternes 리외섹 소테른",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002943/image/main/1000002943_main_036.jpg",
+      "foregroundRatio": 0.1032,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        255,
+        88,
+        360,
+        524
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002927",
+      "name": "[2017] 샤또 린쉬 바쥬 2017 Chateau Lynch Bages 랭쉬 바쥬",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002927/image/main/1000002927_main_048.jpg",
+      "foregroundRatio": 0.0885,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        95,
+        338,
+        488
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002910",
+      "name": "[2022] 샤또 지스꾸르 2022 Chateau Giscours",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002910/image/main/1000002910_main_046.jpg",
+      "foregroundRatio": 0.0839,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        260,
+        108,
+        356,
+        501
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002896",
+      "name": "파비옹 루즈 뒤 샤또 마고 Pavillon Rouge du Chateau Margaux",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002896/image/main/1000002896_main_099.jpg",
+      "foregroundRatio": 0.1055,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        244,
+        87,
+        353,
+        527
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002880",
+      "name": "도미니크 로랑, 부르고뉴 샤르도네 Dominique Laurent, Bourgogne Chardonnay",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002880/image/main/1000002880_main_014.jpg",
+      "foregroundRatio": 0.1135,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        90,
+        362,
+        529
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002864",
+      "name": "[2022] 흐무와스네 샤샤뉴 몽라쉐 Remoissenet Chassagne-Montrachet",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002864/image/main/1000002864_main_098.jpg",
+      "foregroundRatio": 0.1036,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        241,
+        97,
+        360,
+        522
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002845",
+      "name": "[2019] 프리에르 로크, 뉘 생 조르쥐 프리미에 크뤼 '끌로 데 꼬르비스(꼬르베)' 모노폴 비에이 비뉴 2019 Prieure Roch, Nuits-Saint-Georges 1er Cru Clos des Corvées Monopole Vieilles Vignes",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002845/image/main/1000002845_main_043.jpg",
+      "foregroundRatio": 0.0905,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        247,
+        85,
+        353,
+        499
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002824",
+      "name": "오 봉 클리마, 피노 누아 녹스 알렉산더 2021 Au Bon Climat, Pinot Noir 'Knox Alexander'",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002824/image/main/1000002824_main_080.png",
+      "foregroundRatio": 0.1033,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        88,
+        364,
+        507
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002803",
+      "name": "도멘 장 미셸 기용, 부르고뉴 샤도네이 2024 Domaine Jean-Michel Guillon, Bourgogne Chardonnay",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002803/image/main/1000002803_main_041.jpg",
+      "foregroundRatio": 0.098,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        252,
+        105,
+        364,
+        519
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002782",
+      "name": "[2018] 니꼴라 포텔, 샹볼 뮈지니 Nicolas Potel, Chambolle-Musigny",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002782/image/main/1000002782_main_067.jpg",
+      "foregroundRatio": 0.1023,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        237,
+        94,
+        351,
+        521
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002764",
+      "name": "[2022] 도멘 기 보카드, 오세 뒤레스 프리미에 크뤼 르루 블랑 2022 Domaine Guy Bocard, Auxey Duresses 1er Reugne Blanc",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002764/image/main/1000002764_main_067.jpg",
+      "foregroundRatio": 0.1075,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        236,
+        91,
+        353,
+        531
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002744",
+      "name": "[2018] 도멘 로베르 그로피에 샹볼 뮈지니 1er 레 자무레스 Robert Groffier Chambolle-Musigny 1er Cru Les Amoureuses",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002744/image/main/1000002744_main_030.jpg",
+      "foregroundRatio": 0.1109,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        234,
+        99,
+        361,
+        535
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002727",
+      "name": "[2020] 토마스 모레이, 포마르 프르미에 크뤼 '레 샹랑' Thomas Morey Pommard 1er Cru 'Les Chanlins'",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002727/image/main/1000002727_main_082.jpg",
+      "foregroundRatio": 0.1059,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        92,
+        360,
+        522
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002710",
+      "name": "[2020] 조르주 노엘라, 본 로마네 Georges Noellat, Vosne Romanee",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002710/image/main/1000002710_main_070.jpg",
+      "foregroundRatio": 0.1081,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        98,
+        363,
+        529
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002694",
+      "name": "[2021] 도멘 그로 프레르 에 수르, 클로 드 부조 그랑 크뤼 Domaine Gros Frere et Soeur, Clos de Vougeot Grand Cru(그로 프레레)",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002694/image/main/1000002694_main_045.jpg",
+      "foregroundRatio": 0.1065,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        244,
+        88,
+        362,
+        518
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002675",
+      "name": "[2020] 도멘 페르드리, 에세조 그랑 크뤼 2020 Domaine des Perdrix, Echezeaux Grand Cru",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002675/image/main/1000002675_main_079.jpg",
+      "foregroundRatio": 0.1021,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        223,
+        116,
+        342,
+        535
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002659",
+      "name": "도멘 앙또냉 기용, 꼬르똥 샤를마뉴 그랑 크뤼 2020 Domaine Antonin Guyon Corton Charlemagne Grand Cru 2020",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002659/image/main/1000002659_main_015.jpg",
+      "foregroundRatio": 0.1089,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        232,
+        96,
+        351,
+        532
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002638",
+      "name": "조셉 드루앙, 뿌이 휘세 2023 Joseph Drouhin, Pouilly Fuisse 2023",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002638/image/main/1000002638_main_062.jpg",
+      "foregroundRatio": 0.1086,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        85,
+        359,
+        525
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002619",
+      "name": "이브 뀌에롱 쌩-조셉 레 삐에르 쎄슈 2016 Saint-Joseph 'Les Pierres Séches' 2016",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002619/image/main/1000002619_main_084.jpg",
+      "foregroundRatio": 0.1084,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        244,
+        85,
+        364,
+        517
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002603",
+      "name": "꼬뜨 드 뵈프 Cote de Boeuf",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002603/image/main/1000002603_main_049.jpg",
+      "foregroundRatio": 0.0886,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        243,
+        98,
+        344,
+        494
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002586",
+      "name": "도멘 로랑 루미에, 부르고뉴 오 꼬뜨 드 뉘 루즈 2023 Domaine Laurent Roumier, Bourgogne Hautes Cotes de Nuits Rouge 2023",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002586/image/main/1000002586_main_057.png",
+      "foregroundRatio": 0.1027,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        243,
+        95,
+        358,
+        523
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002569",
+      "name": "엘로디 로이, 부르고뉴 오 꼬뜨 드 본 블랑 2023 Elodie Roy, Bourgogne Hautes-côtes de Beaune Blanc 2023",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002569/image/main/1000002569_main_07.png",
+      "foregroundRatio": 0.0965,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        245,
+        94,
+        357,
+        510
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002548",
+      "name": "라로쉬, 샤블리 레 샤누앙 Laroche, 'Les Chanoines'",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002548/image/main/1000002548_main_013.png",
+      "foregroundRatio": 0.0937,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        99,
+        356,
+        501
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002522",
+      "name": "피에르 지라르댕, 리쉬부르 그랑크뤼 2019 Pierre Vincent Girardin Richebourg Grand Cru 2019",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002522/image/main/1000002413_main_084.png",
+      "foregroundRatio": 0.0975,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        239,
+        103,
+        356,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002494",
+      "name": "[매그넘] 피에르 지라르댕, 필리뉘 몽라쉐 프리미에 크뤼 '레 퓌셀' 2021 Pierre Vincent Girardin, Puligny-Montrachet 1er Cru 'Les Pucelles' 2021",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002494/image/main/1000002494_main_073.png",
+      "foregroundRatio": 0.1005,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        92,
+        358,
+        512
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002475",
+      "name": "피에르 지라르댕, 부르고뉴 샤도네이 '에끌라 드 켈케어' 2024 Pierre Vincent Girardin, Bourgogne Chardonnay 'Eclat De Calcaire' 2024",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002475/image/main/1000002475_main_067.png",
+      "foregroundRatio": 0.0996,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        89,
+        357,
+        509
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002459",
+      "name": "도멘 몽제아 뮈네레, 본 로마네 프리미에 크뤼 '엉 오르보' 2020 Domaine Mongeard Mugneret, Vosne Romanee 1er Cru 'En Orveaux' 2020",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002459/image/main/1000002459_main_045.png",
+      "foregroundRatio": 0.105,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        85,
+        362,
+        510
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002442",
+      "name": "도멘 미쉘 그로 오뜨 꼬뜨 드 뉘 '오 발롱' 2017 Domaine Michel Gros Hautes Côtes de Nuits 'Au Vallon' 2017",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002442/image/main/1000002442_main_034.png",
+      "foregroundRatio": 0.1107,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        245,
+        84,
+        365,
+        520
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002419",
+      "name": "샤또 오브리옹 2019 Chateau Haut Brion 2019",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002419/image/main/1000002419_main_028.png",
+      "foregroundRatio": 0.1066,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        80,
+        360,
+        513
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002403",
+      "name": "판티니, 그랑 뀌베 비앙코 스와로브스키 Fantini, Gran Cuvee Bianco Swarovski",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002403/image/main/1000002403_main_053.png",
+      "foregroundRatio": 0.1291,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        222,
+        84,
+        408,
+        512
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002368",
+      "name": "샤또 오존 1998 Chateau Ausone 1998",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002368/image/main/1000002368_main_032.png",
+      "foregroundRatio": 0.0984,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        246,
+        94,
+        351,
+        512
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002080",
+      "name": "우마니 론끼, 요리오 몬테풀치아노 다부르쪼 Umani Ronchi, Jorio Montepulciano d'Abruzzo",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002080/image/main/1000002080_main_060.jpg",
+      "foregroundRatio": 0.1015,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        245,
+        82,
+        349,
+        522
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002055",
+      "name": "조닌 사쎄오 Zonin Sasseo",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002055/image/main/1000002055_main_023.jpg",
+      "foregroundRatio": 0.0939,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        246,
+        90,
+        357,
+        494
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002010",
+      "name": "팔메이어 제이슨 소비뇽 블랑2023 Pahlmeyer Jayson Sauvignon Blanc",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002010/image/main/1000002010_main_080.jpg",
+      "foregroundRatio": 0.1012,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        83,
+        347,
+        508
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001991",
+      "name": "데블스 캔디 나파 레드 블렌드 Devil’S Candy Napa Red Blend",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001991/image/main/1000001991_main_016.jpg",
+      "foregroundRatio": 0.0772,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        251,
+        110,
+        349,
+        480
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001959",
+      "name": "스타리버 트리와인 로쏘 StarRiver Tree Wine",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001959/image/main/1000001959_main_084.png",
+      "foregroundRatio": 0.2946,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        101,
+        107,
+        510,
+        515
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001929",
+      "name": "서던 오션 남아공 쇼비뇽 블랑 Southern Ocean Sauvignon Blanc south africa",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001929/image/main/1000000324_main_047.png",
+      "foregroundRatio": 0.1107,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        72,
+        360,
+        520
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001901",
+      "name": "앙시앙 땅, 까베르네 시라 Anciens Temps, Cabernet Syrah",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001901/image/main/1000001901_main_030.jpg",
+      "foregroundRatio": 0.1065,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        230,
+        75,
+        354,
+        503
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001874",
+      "name": "프리츠 빈디쉬, 크리스마스 아우스레제 2022",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001874/image/main/1000001874_main_065.jpg",
+      "foregroundRatio": 0.0987,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        196,
+        92,
+        347,
+        499
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001830",
+      "name": "도멘 부르소 부르고뉴 샤르도네 2019 DOMAINE BOURSOT Bourgogne Chardonnay",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001830/image/main/1000001830_main_099.jpg",
+      "foregroundRatio": 0.0948,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        241,
+        98,
+        352,
+        505
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001802",
+      "name": "샤또 몬텔레나, 나파 밸리 카버네 소비뇽 Chateau Montelena, Napa Valley Cabernet Sauvignon",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001802/image/main/1000001802_main_074.jpg",
+      "foregroundRatio": 0.1001,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        243,
+        85,
+        349,
+        511
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001780",
+      "name": "안토니오 아레즈, 라 파시온 틴토 Antonio Arraez, La Pasion Tinto",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001780/image/main/1000001780_main_052.jpg",
+      "foregroundRatio": 0.0938,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        244,
+        83,
+        355,
+        513
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001762",
+      "name": "프로메사 PROMESA",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001762/image/main/1000001762_main_054.jpg",
+      "foregroundRatio": 0.0885,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        244,
+        84,
+        349,
+        477
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001734",
+      "name": "샤또 마고 2006 Chateau Margaux",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001734/image/main/1000001734_main_04.jpg",
+      "foregroundRatio": 0.1061,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        236,
+        68,
+        346,
+        502
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001718",
+      "name": "조셉 드루앙 라포레 부르고뉴 피노누아 Joseph Drouhin Laforet Bourgogne Pinot Noir",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001718/image/main/1000001718_main_031.jpg",
+      "foregroundRatio": 0.11,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        230,
+        81,
+        351,
+        522
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000965",
+      "name": "루이 로드레, 컬렉션 245 Louis Roederer, Collection 245",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000965/image/main/1000000965_main_066.jpg",
+      "foregroundRatio": 0.2254,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        154,
+        84,
+        411,
+        519
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000945",
+      "name": "샹파뉴 앙리오, 브뤼 수버랭 Champagne Henriot, Brut Souverain",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000945/image/main/1000000945_main_072.jpg",
+      "foregroundRatio": 0.1006,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        226,
+        83,
+        344,
+        508
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000923",
+      "name": "랄리에 레플렉시옹 R.020 브뤼 Lallier R.020 Réflexion Brut",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000923/image/main/1000000923_main_095.jpg",
+      "foregroundRatio": 0.0884,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        222,
+        92,
+        348,
+        496
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000898",
+      "name": "아르망드 블랑드 블랑Armand de Brignac Blanc de Blancs",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000898/image/main/1000000898_main_076.jpg",
+      "foregroundRatio": 0.2758,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        114,
+        88,
+        424,
+        502
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000882",
+      "name": "조셉 페리에, 뀌베 로얄 뀌베 조세핀 Joseph Perrier, Cuvee Royal Cuvee Josephin 2014",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000882/image/main/1000000882_main_042.jpg",
+      "foregroundRatio": 0.0882,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        214,
+        93,
+        331,
+        501
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000854",
+      "name": "파이퍼 하이직, 레어 2013 Piper Heidsieck, Rare",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000854/image/main/1000000854_main_068.jpg",
+      "foregroundRatio": 0.0964,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        224,
+        79,
+        349,
+        504
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000834",
+      "name": "샴페인 드 브노쥬, 루이 도르 브륏 Champagne de Venoge, Louis d'Or Brut 1995",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000834/image/main/1000000834_main_046.jpg",
+      "foregroundRatio": 0.0786,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        208,
+        104,
+        360,
+        480
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000812",
+      "name": "마크 에브라, 스페셜 클럽 밀레짐 2016",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000812/image/main/1000000812_main_046.png",
+      "foregroundRatio": 0.1092,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        224,
+        96,
+        368,
+        509
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000734",
+      "name": "포춘 1621 까베르네 쇼비뇽 Fortune 1621 Cabernet Sauvignon",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000734/image/main/1000000734_main_025.jpg",
+      "foregroundRatio": 0.0982,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        232,
+        93,
+        340,
+        516
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000718",
+      "name": "다우 10년 숙성 토니 포트 DOW's 10 Year Old Tawny Port",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000718/image/main/1000000718_main_037.jpg",
+      "foregroundRatio": 0.0943,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        90,
+        343,
+        516
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000700",
+      "name": "오린 스위프트 앱스트랙트 Orin Swift Abstract 2022",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000700/image/main/1000000700_main_091.png",
+      "foregroundRatio": 0.1012,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        243,
+        92,
+        348,
+        520
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000681",
+      "name": "롬바우어, 쇼비뇽 블랑 Rombauer, Sauvignon Blanc",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000681/image/main/1000000681_main_02.png",
+      "foregroundRatio": 0.1078,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        232,
+        89,
+        342,
+        528
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000664",
+      "name": "브레드&버터, 피노누아 Bread&Butter, Pinot Noir",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000664/image/main/1000000664_main_099.jpg",
+      "foregroundRatio": 0.1119,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        221,
+        83,
+        350,
+        523
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000648",
+      "name": "[호주] 로클랜드, 초콜릿 박스 까베르네 소비뇽",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000648/image/main/1000000648_main_082.jpg",
+      "foregroundRatio": 0.0843,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        244,
+        96,
+        340,
+        487
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000628",
+      "name": "베르테네브로스 템프라니요 BELTENEBROS TEMPRANILLO",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000628/image/main/1000000628_main_067.png",
+      "foregroundRatio": 0.1026,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        80,
+        348,
+        519
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000612",
+      "name": "K 빈트너스, 더 보이 그르나슈 2017",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000612/image/main/1000000612_main_048.png",
+      "foregroundRatio": 0.1074,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        231,
+        90,
+        352,
+        520
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000593",
+      "name": "토레스, 마스 라 플라나 Torres, Mas La Plana",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000593/image/main/1000000593_main_090.png",
+      "foregroundRatio": 0.1063,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        235,
+        85,
+        353,
+        515
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000577",
+      "name": "카니버, 진판델 Carnivor, Zinfandel 2021",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000577/image/main/1000000577_main_053.jpg",
+      "foregroundRatio": 0.105,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        227,
+        79,
+        340,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000561",
+      "name": "트러블메이커 바이 오스틴 호프",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000561/image/main/1000000561_main_048.png",
+      "foregroundRatio": 0.1133,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        227,
+        76,
+        341,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000543",
+      "name": "닥터 파우스트, 리슬링 스페트레제(슈페트레제)",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000543/image/main/1000000543_main_096.png",
+      "foregroundRatio": 0.0894,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        77,
+        343,
+        517
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000527",
+      "name": "안티갈 우노 플래티넘 에디션 말벡 2019",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000527/image/main/1000000527_main_087.png",
+      "foregroundRatio": 0.1078,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        225,
+        88,
+        343,
+        522
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000511",
+      "name": "더 프리즈너, 나파 밸리 레드 블렌드",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000511/image/main/1000000511_main_070.jpg",
+      "foregroundRatio": 0.0839,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        93,
+        343,
+        471
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000495",
+      "name": "쉐이퍼 TD-9 2022 Shafer, TD-9",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000495/image/main/1000000495_main_029.jpg",
+      "foregroundRatio": 0.1006,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        236,
+        83,
+        349,
+        499
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000479",
+      "name": "피터 메르테스 나흐트골드 아우스레제",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000479/image/main/1000000479_main_04.jpg",
+      "foregroundRatio": 0.0784,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        257,
+        71,
+        337,
+        510
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000463",
+      "name": "벵기, 실렝시유 나파 밸리 카베르네 소비뇽 2022 Venge, Silencieux Napa Valley Cabernet Sauvignon",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000463/image/main/1000000463_main_010.png",
+      "foregroundRatio": 0.0971,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        237,
+        81,
+        346,
+        491
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000447",
+      "name": "[품절] 시거드 시라 Sigurd Syrah",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000447/image/main/1000000447_main_097.png",
+      "foregroundRatio": 0.1057,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        222,
+        69,
+        354,
+        496
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000432",
+      "name": "[품절] 다나 에스테이트, 바소 소비뇽 블랑 나파 밸리 2022",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000432/image/main/1000000432_main_058.png",
+      "foregroundRatio": 0.0746,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        234,
+        107,
+        329,
+        461
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000414",
+      "name": "끌로 뒤 발 까베르네 쇼비뇽 2021",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000414/image/main/1000000414_main_014.jpg",
+      "foregroundRatio": 0.0751,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        243,
+        126,
+        341,
+        486
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000395",
+      "name": "비에 디 로만스 피에레 소비뇽블랑 2021 Vie di Romans Piere Sauvignon Blanc",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000395/image/main/1000000395_main_015.png",
+      "foregroundRatio": 0.1043,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        234,
+        79,
+        351,
+        507
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000377",
+      "name": "실버 오크 나파 밸리 까베르네 소비뇽 2018 Silver Oak Napa Valley Cabernet Sauvignon",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000377/image/main/1000000377_main_066.jpg",
+      "foregroundRatio": 0.0978,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        247,
+        88,
+        354,
+        504
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000361",
+      "name": "벵기, 패밀리 리저브 까베르네 쇼비뇽 2018 Venge, Family Reserve Cabernet Sauvignon",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000361/image/main/1000000361_main_0100.png",
+      "foregroundRatio": 0.2612,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        157,
+        100,
+        407,
+        483
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000344",
+      "name": "쿠네 화이트 리세르바 2019 Cune Blanco Reserva",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000344/image/main/1000000344_main_023.jpg",
+      "foregroundRatio": 0.0909,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        245,
+        73,
+        339,
+        508
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000330",
+      "name": "페주, 레가시 콜렉션 나파 밸리 메를로 2018",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000330/image/main/1000000330_main_065.png",
+      "foregroundRatio": 0.1128,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        227,
+        80,
+        347,
+        524
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000312",
+      "name": "클라우디 베이 샤도네이 2023",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000312/image/main/1000000312_main_02.jpg",
+      "foregroundRatio": 0.1005,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        233,
+        71,
+        353,
+        494
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000294",
+      "name": "트루차드, 카네로스 샤도네이 2023",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000294/image/main/1000000294_main_059.jpg",
+      "foregroundRatio": 0.0909,
+      "inputSize": [
+        599,
+        600
+      ],
+      "bounds": [
+        236,
+        100,
+        344,
+        500
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000278",
+      "name": "하이드 드 빌렌, 나파밸리 하이드 빈야드 샤도네이 2022",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000278/image/main/1000000278_main_080.png",
+      "foregroundRatio": 0.1149,
+      "inputSize": [
+        599,
+        600
+      ],
+      "bounds": [
+        233,
+        80,
+        354,
+        528
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000260",
+      "name": "세냑, 스파클링 피치 무알콜",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000260/image/main/1000000260_main_038.jpg",
+      "foregroundRatio": 0.0785,
+      "inputSize": [
+        599,
+        600
+      ],
+      "bounds": [
+        253,
+        92,
+        349,
+        505
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000244",
+      "name": "스미스 앤 훅, 까베르네 소비뇽 2021",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000244/image/main/1000000244_main_081.png",
+      "foregroundRatio": 0.0951,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        241,
+        96,
+        344,
+        506
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000228",
+      "name": "링구아 프랑카, 링구아 프랑카 에스테이트 피노누아 2021",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000228/image/main/1000000228_main_05.png",
+      "foregroundRatio": 0.116,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        221,
+        60,
+        344,
+        509
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000212",
+      "name": "[품절] 포틀랜디아, 피노 그리 2020",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000212/image/main/1000000212_main_064.jpg",
+      "foregroundRatio": 0.1073,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        237,
+        92,
+        354,
+        528
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000196",
+      "name": "오퍼스원 2021",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000196/image/main/1000000196_main_020.jpg",
+      "foregroundRatio": 0.1212,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        236,
+        69,
+        357,
+        529
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000180",
+      "name": "허드슨, 피닉스 나파 밸리 와인",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000180/image/main/1000000180_main_067.jpg",
+      "foregroundRatio": 0.0775,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        253,
+        120,
+        347,
+        490
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000164",
+      "name": "게레 코파르 2021",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000164/image/main/1000000164_main_056.jpg",
+      "foregroundRatio": 0.0956,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        239,
+        83,
+        340,
+        507
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000148",
+      "name": "주스티노스 마데이라, 보알 10년 Justino's Madeira, Boal 10 Years Old",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000148/image/main/1000000148_main_06.jpg",
+      "foregroundRatio": 0.1172,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        212,
+        58,
+        341,
+        499
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000132",
+      "name": "다우, 20년 숙성 토니 포트",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000132/image/main/1000000132_main_041.jpg",
+      "foregroundRatio": 0.1021,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        228,
+        90,
+        341,
+        524
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000116",
+      "name": "덕혼, 나파 밸리 카버네 소비뇽 Duckhorn, Napa Valley Cabernet Sauvignon",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000116/image/main/1000000116_main_043.jpg",
+      "foregroundRatio": 0.1007,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        222,
+        75,
+        330,
+        503
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000100",
+      "name": "다우 파인 토니 포트 Dow's, Fine Tawny Port",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000100/image/main/1000000100_main_04.jpg",
+      "foregroundRatio": 0.0751,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        223,
+        90,
+        318,
+        466
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000082",
+      "name": "윈담 이스테이트, 빈 555 쉬라즈",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000082/image/main/1000000082_main_046.jpg",
+      "foregroundRatio": 0.0995,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        236,
+        71,
+        344,
+        489
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000064",
+      "name": "옐로우 테일 까베르네 소비뇽",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000064/image/main/1000000064_main_069.jpg",
+      "foregroundRatio": 0.1148,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        227,
+        49,
+        342,
+        498
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000046",
+      "name": "투핸즈, 엔젤스 쉐어 쉬라즈 Two Hands, Angels' Share Shiraz",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000046/image/main/1000000046_main_02.png",
+      "foregroundRatio": 0.0902,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        246,
+        100,
+        359,
+        503
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000007",
+      "name": "세게지오, 바르베라 달바 Seghesio, Barbera d’Alba",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000007/image/main/1000000007_main_087.png",
+      "foregroundRatio": 0.09,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        251,
+        100,
+        352,
+        501
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004225",
+      "name": "돈 훌리오 아네호",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004225/image/main/1000004223_main_051.jpg",
+      "foregroundRatio": 0.2008,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        90,
+        170,
+        506,
+        433
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004208",
+      "name": "호린 쥰마이다이긴죠 사케 초특선다이긴죠",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004208/image/main/1000004208_main_016.jpg",
+      "foregroundRatio": 0.1168,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        241,
+        112,
+        413,
+        454
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004141",
+      "name": "죠센팩 사케 젠니혼 청주,보통주-죠센",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004141/image/main/1000004141_main_015.jpg",
+      "foregroundRatio": 0.1176,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        111,
+        356,
+        492
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004123",
+      "name": "귀주 주중주",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004123/image/main/1000004123_main_066.jpg",
+      "foregroundRatio": 0.3143,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        173,
+        80,
+        431,
+        521
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004107",
+      "name": "수정방 레드포춘 52도 중국명주 중국술",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004107/image/main/1000004107_main_067.jpg",
+      "foregroundRatio": 0.3068,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        135,
+        97,
+        430,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003842",
+      "name": "글렌 리벳 15년 미니",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003842/image/main/1000001339_main_036.jpg",
+      "foregroundRatio": 0.0834,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        239,
+        108,
+        362,
+        494
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002172",
+      "name": "스카이 인퓨전 패션 라즈베리 Skyy Infusions Passion RASPBERRY",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002172/image/main/1000002172_main_064.jpg",
+      "foregroundRatio": 0.0767,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        260,
+        108,
+        346,
+        499
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001696",
+      "name": "헤네시 x.o 미니 Hennesy x.o 꼬냑",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001696/image/main/1000001696_main_078.jpg",
+      "foregroundRatio": 0.3955,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        145,
+        61,
+        450,
+        530
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001506",
+      "name": "페트론(패트론) 아네호 미니",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001506/image/main/1000001506_main_095.jpg",
+      "foregroundRatio": 0.0983,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        213,
+        119,
+        368,
+        443
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001386",
+      "name": "잭다니엘 허니 미니",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001386/image/main/1000001386_main_097.jpg",
+      "foregroundRatio": 0.0853,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        220,
+        108,
+        327,
+        466
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001337",
+      "name": "화요 41% 미니",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001337/image/main/1000001337_main_084.jpg",
+      "foregroundRatio": 0.1159,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        217,
+        96,
+        357,
+        494
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001308",
+      "name": "그레이 구스 씨트론 미니 보드카",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001308/image/main/1000001307_main_023.jpg",
+      "foregroundRatio": 0.0876,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        239,
+        72,
+        333,
+        494
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001299",
+      "name": "[품절] 페트론 레포사도 미니 데낄라",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001299/image/main/1000001299_main_085.jpg",
+      "foregroundRatio": 0.1642,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        187,
+        90,
+        379,
+        506
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001284",
+      "name": "사우자 골드 데낄라",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001284/image/main/1000001283_main_081.jpg",
+      "foregroundRatio": 0.0964,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        227,
+        111,
+        339,
+        490
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001274",
+      "name": "앱솔루트 보드카 미니",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001274/image/main/1000001273_main_094.jpg",
+      "foregroundRatio": 0.5146,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        73,
+        70,
+        514,
+        509
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001266",
+      "name": "미라클 XO 4 Miracle 미니",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001266/image/main/1000001265_main_025.jpg",
+      "foregroundRatio": 0.1744,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        172,
+        93,
+        414,
+        500
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001257",
+      "name": "루이스 로얄 미니",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001257/image/main/1000001256_main_080.jpg",
+      "foregroundRatio": 0.2659,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        145,
+        71,
+        435,
+        493
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001030",
+      "name": "슌노아지 ,사케",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001030/image/main/1000001030_main_083.jpg",
+      "foregroundRatio": 0.1202,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        229,
+        106,
+        347,
+        488
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001014",
+      "name": "레몬주스",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001014/image/main/1000001014_main_094.jpg",
+      "foregroundRatio": 0.1628,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        193,
+        82,
+        364,
+        506
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000998",
+      "name": "화요 X.Premium",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000998/image/main/1000000998_main_063.jpg",
+      "foregroundRatio": 0.2203,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        164,
+        99,
+        430,
+        467
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000980",
+      "name": "오존 햄프씨드 보드카 Ozone crispy Hemp VODKA",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000980/image/main/1000000980_main_040.jpg",
+      "foregroundRatio": 0.0965,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        258,
+        92,
+        354,
+        516
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004312",
+      "name": "지오반니 로쏘, 바롤로 델 코무네 디 세라룽가 달바 2021 Giovanni Rosso, Barolo del Comune di Serralunga d'Alba",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004312/image/main/1000004312_main_097.png",
+      "foregroundRatio": 0.0854,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        244,
+        101,
+        348,
+        499
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004381",
+      "name": "발렌타인 파이니스트 1.000ml",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004381/image/main/1000004381_main_066.png",
+      "foregroundRatio": 0.1287,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        221,
+        96,
+        363,
+        496
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003949",
+      "name": "죠니워커(조니워커) 블랙 1리터 Johnnie walker black label 1L",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003949/image/main/1000003949_main_05.jpg",
+      "foregroundRatio": 0.0991,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        107,
+        346,
+        507
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003933",
+      "name": "듀어스 18년 Dewar's 18years old",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003933/image/main/1000003933_main_083.jpg",
+      "foregroundRatio": 0.2632,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        170,
+        95,
+        455,
+        489
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003915",
+      "name": "로얄 살루트 21년 리우데자네이로 폴로 에디션",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003915/image/main/1000003915_main_069.jpg",
+      "foregroundRatio": 0.3089,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        138,
+        94,
+        457,
+        520
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003898",
+      "name": "조니워커 레드 레이블 Johnnie Walker Red Label",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003898/image/main/1000003898_main_095.jpg",
+      "foregroundRatio": 0.1053,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        256,
+        103,
+        363,
+        523
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003876",
+      "name": "글렌카담 17년 칼바도스 Glencadam 17 Year Old Réserve de Calvados",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003876/image/main/1000003876_main_073.jpg",
+      "foregroundRatio": 0.1905,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        186,
+        100,
+        389,
+        486
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003850",
+      "name": "엘라자 크레이그 스몰 배치 Elijah Craig Small Batc",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003850/image/main/1000003850_main_024.jpg",
+      "foregroundRatio": 0.1447,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        210,
+        88,
+        383,
+        514
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002023",
+      "name": "블랑톤 싱글배럴 버번위스키",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002023/image/main/1000001426_main_057.jpg",
+      "foregroundRatio": 0.1398,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        179,
+        99,
+        383,
+        482
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001918",
+      "name": "옐로우 로즈 프리미엄 아메리칸 위스키 Yellow Rose Premium American Whiskey",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001918/image/main/1000001618_main_026.jpg",
+      "foregroundRatio": 0.1285,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        217,
+        72,
+        363,
+        511
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001787",
+      "name": "발렌타인 17년 Ballantine's 17 years old",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001787/image/main/1000001787_main_092.png",
+      "foregroundRatio": 0.2596,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        180,
+        85,
+        428,
+        508
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001702",
+      "name": "맥캘란 (맥켈란) 18년 쉐리오크 (MACALLAN SHERRY OAK CASK) 맥캘란 18년 쉐리 2024 RELEASE",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001702/image/main/1000001702_main_012.jpg",
+      "foregroundRatio": 0.1987,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        176,
+        88,
+        386,
+        489
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001682",
+      "name": "발베니 16년 프렌치 오크 패키지,가죽케이스",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001682/image/main/1000001682_main_075.jpg",
+      "foregroundRatio": 0.3613,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        67,
+        132,
+        525,
+        485
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001666",
+      "name": "더 글렌드로낙 15년Glendronach 15 Years Revival",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001666/image/main/1000001666_main_086.jpg",
+      "foregroundRatio": 0.1992,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        199,
+        116,
+        419,
+        492
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001650",
+      "name": "틸링 블랙 핏츠 싱글 몰트Teeling Black Peated Whisky",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001650/image/main/1000001650_main_038.jpg",
+      "foregroundRatio": 0.2204,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        166,
+        115,
+        414,
+        490
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001634",
+      "name": "리마바디 싱글몰트 아이리시 위스키 글라스 패키지",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001634/image/main/1000001634_main_013.jpg",
+      "foregroundRatio": 0.2643,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        163,
+        116,
+        437,
+        487
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001614",
+      "name": "하이 웨스트 랑데부 High West Rendezvous",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001614/image/main/1000001614_main_097.jpg",
+      "foregroundRatio": 0.1037,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        88,
+        345,
+        541
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001598",
+      "name": "탈리스커 10년 글라스세트",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001598/image/main/1000001598_main_092.jpg",
+      "foregroundRatio": 0.3002,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        168,
+        83,
+        416,
+        522
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001582",
+      "name": "발베니 싱글배럴12년 (구형) THE BALVENIE 12YO SINGLE BARRE",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001582/image/main/1000001582_main_093.jpg",
+      "foregroundRatio": 0.257,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        173,
+        104,
+        427,
+        511
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001564",
+      "name": "탐듀(탐두) 15년 TAMDHU speyside single malt scotch whisky sherry oak casks",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001564/image/main/1000001564_main_050.jpg",
+      "foregroundRatio": 0.1717,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        219,
+        103,
+        375,
+        503
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001548",
+      "name": "옐로우로즈 해리스 카운티",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001548/image/main/1000001548_main_043.jpg",
+      "foregroundRatio": 0.1175,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        229,
+        90,
+        371,
+        494
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001532",
+      "name": "부나하벤 12년 Bunnahabhain",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001532/image/main/1000001532_main_068.jpg",
+      "foregroundRatio": 0.2721,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        140,
+        103,
+        440,
+        482
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001516",
+      "name": "몰트락 13년 CS 스페셜 릴리즈 Mortlach 13 special release 2021",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001516/image/main/1000001516_main_088.jpg",
+      "foregroundRatio": 0.2583,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        127,
+        95,
+        403,
+        477
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001492",
+      "name": "글렌파클라스 105 Glenfarclas 105",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001492/image/main/1000001492_main_070.jpg",
+      "foregroundRatio": 0.2376,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        152,
+        100,
+        398,
+        505
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001476",
+      "name": "랭스 Langs 하이볼 위스키 가성비 甲 위스키",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001476/image/main/1000001476_main_018.jpg",
+      "foregroundRatio": 0.1035,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        246,
+        82,
+        358,
+        508
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001458",
+      "name": "부나하벤 스튜라더 Bunnahabhain Stiuireadair (일시품절)",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001458/image/main/1000001458_main_058.jpg",
+      "foregroundRatio": 0.3023,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        128,
+        103,
+        445,
+        502
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001442",
+      "name": "버팔로 트레이스 700ml BUFFALO TRACE BOURBON",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001442/image/main/1000001442_main_0100.jpg",
+      "foregroundRatio": 0.1963,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        164,
+        117,
+        413,
+        484
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001422",
+      "name": "서던 컴포트 Southern Comfort",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001422/image/main/1000001422_main_081.jpg",
+      "foregroundRatio": 0.1003,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        229,
+        80,
+        348,
+        496
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001406",
+      "name": "글렌모렌지(글렌모린지) 라산타 Glenmorangie Lasanta",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001406/image/main/1000001406_main_031.jpg",
+      "foregroundRatio": 0.1793,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        195,
+        121,
+        393,
+        492
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001372",
+      "name": "싱글톤 더프타운 17년 CS 스폐셜 릴리즈 Singleton of Dufftown 17 special release 2020",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001372/image/main/1000001372_main_049.jpg",
+      "foregroundRatio": 0.2632,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        162,
+        98,
+        428,
+        496
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001354",
+      "name": "탐나불린 더블캐스크 싱글 몰트 Tamnavulin Double Cask Speyside Single Malt Scotch Whisky",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001354/image/main/1000001354_main_060.jpg",
+      "foregroundRatio": 0.2074,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        166,
+        107,
+        395,
+        492
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001329",
+      "name": "아드벡 10년 Ardbeg TEN",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001329/image/main/1000001329_main_029.jpg",
+      "foregroundRatio": 0.1184,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        227,
+        81,
+        359,
+        513
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001248",
+      "name": "산토리 가쿠빈 Suntory Kakubin Suntory Kakubin",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001248/image/main/1000001248_main_054.jpg",
+      "foregroundRatio": 0.1388,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        217,
+        97,
+        361,
+        511
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004376",
+      "name": "샴페인 마리 드 모이, 브륏 Champagne Marie De Moy, Brut NV",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004376/image/main/1000004376_main_051.png",
+      "foregroundRatio": 0.0875,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        99,
+        348,
+        496
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000905",
+      "name": "뤼나르, 돔 뤼나르 2010 Ruinart, Dom Ruinart (돔 루이나 블랑 드 블랑 엑스트라 브뤼) 2010",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000905/image/main/1000000905_main_081.jpg",
+      "foregroundRatio": 0.1042,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        220,
+        101,
+        364,
+        510
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000021",
+      "name": "아르망 드 브리냑 브뤼 골드 NV Armand de Brignac - 전용 더스트백",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000021/image/main/1000000021_main_051.jpg",
+      "foregroundRatio": 0.2471,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        161,
+        72,
+        413,
+        539
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002342",
+      "name": "호세꾸엘보 데낄라 Jose Cuervo 1리터",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002342/image/main/1000002342_main_06.jpg",
+      "foregroundRatio": 0.1133,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        227,
+        88,
+        342,
+        529
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002326",
+      "name": "깔루아(칼루아) 1000ml Kahlua",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002326/image/main/1000002326_main_044.jpg",
+      "foregroundRatio": 0.0955,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        234,
+        117,
+        340,
+        516
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002310",
+      "name": "피나 콜라다 Pina Colada",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002310/image/main/1000002310_main_028.jpg",
+      "foregroundRatio": 0.1034,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        237,
+        107,
+        359,
+        512
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002292",
+      "name": "스톨리치나야 보드카",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002292/image/main/1000002292_main_033.jpg",
+      "foregroundRatio": 0.0856,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        256,
+        109,
+        350,
+        530
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002276",
+      "name": "몬테알반 데낄라",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002276/image/main/1000002276_main_086.jpg",
+      "foregroundRatio": 0.1085,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        88,
+        360,
+        508
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002262",
+      "name": "깜파리(캄파리) Campari Campari",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002262/image/main/1000002262_main_061.jpg",
+      "foregroundRatio": 0.1019,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        246,
+        70,
+        352,
+        511
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002246",
+      "name": "크림드 민트 화이트",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002246/image/main/1000002246_main_025.jpg",
+      "foregroundRatio": 0.2676,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        199,
+        65,
+        418,
+        506
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002230",
+      "name": "볼스 피치",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002230/image/main/1000002230_main_04.jpg",
+      "foregroundRatio": 0.1008,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        236,
+        92,
+        362,
+        529
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002214",
+      "name": "[품절] 엑스레이티드 트로픽스",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002214/image/main/1000002214_main_094.jpg",
+      "foregroundRatio": 0.1112,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        228,
+        93,
+        350,
+        512
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002198",
+      "name": "클라세 아줄 메즈칼 듀랑고 Clase Azul Mezcal Durango",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002198/image/main/1000002198_main_060.jpg",
+      "foregroundRatio": 0.2402,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        168,
+        84,
+        420,
+        491
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002182",
+      "name": "818 블랑코 데낄라 818 Blanco Tequila",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002182/image/main/1000002182_main_074.jpg",
+      "foregroundRatio": 0.1093,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        237,
+        75,
+        364,
+        493
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002164",
+      "name": "디사론노 아마레또 Disaronno",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002164/image/main/1000002164_main_076.jpg",
+      "foregroundRatio": 0.2054,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        194,
+        69,
+        404,
+        504
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002146",
+      "name": "디카이퍼 아마레또 De Kuyper Amaretto",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002146/image/main/1000002146_main_011.jpg",
+      "foregroundRatio": 0.0697,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        242,
+        108,
+        342,
+        461
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002114",
+      "name": "디카이퍼 블루 큐라소 De Kuyper Blue Curacao",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002114/image/main/1000002114_main_04.jpg",
+      "foregroundRatio": 0.0965,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        240,
+        72,
+        357,
+        486
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002098",
+      "name": "특가행사 앙고스트라 비터 오렌지 Angostura orange Bitters",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002098/image/main/1000002098_main_090.jpg",
+      "foregroundRatio": 0.1155,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        92,
+        360,
+        500
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001391",
+      "name": "팔리니 리몬첼로 미니",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001391/image/main/1000001390_main_047.jpg",
+      "foregroundRatio": 0.0755,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        238,
+        110,
+        337,
+        471
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004294",
+      "name": "[2020] S5. 파네세 에디찌오네 세트 (에디션 넘버 No.22) Farnese Fantini Edizione <실패 없는 선택, 베스트 이탈리안 와인>",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004294/image/main/1000004294_main_014.jpg",
+      "foregroundRatio": 0.2859,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        140,
+        122,
+        437,
+        486
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004277",
+      "name": "[2024] 까사 솔리스 리제르바 2본 세트",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004277/image/main/1000004277_main_014.jpg",
+      "foregroundRatio": 0.3459,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        157,
+        103,
+        462,
+        516
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004257",
+      "name": "램지 2본 세트 Ramsay Set",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004257/image/main/1000004257_main_049.jpg",
+      "foregroundRatio": 0.4029,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        81,
+        107,
+        513,
+        491
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004239",
+      "name": "맥기건 블랙 라벨 세트 McGuigan Black Label Set",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004239/image/main/1000004239_main_066.jpg",
+      "foregroundRatio": 0.4382,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        36,
+        88,
+        547,
+        502
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004189",
+      "name": "W9. 샤또 말르당 2본 세트",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004189/image/main/1000004189_main_020.png",
+      "foregroundRatio": 0.4344,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        78,
+        104,
+        526,
+        504
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004164",
+      "name": "W3. 프랑스 보르도 2본입 세트 2호",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004164/image/main/1000001180_main_060.png",
+      "foregroundRatio": 0.3317,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        149,
+        93,
+        444,
+        499
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001984",
+      "name": "샤또 푸에슈오 프레스티지 세트 Chateau Puech-Haut Prestige Set",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001984/image/main/1000001984_main_088.jpg",
+      "foregroundRatio": 0.3131,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        111,
+        128,
+        491,
+        468
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001212",
+      "name": "[2022] 라셰또 시농 + 라셰또 시농 비에유 비뉴 2본 세트",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001212/image/main/1000001211_main_066.jpg",
+      "foregroundRatio": 0.3075,
+      "inputSize": [
+        660,
+        600
+      ],
+      "bounds": [
+        171,
+        88,
+        472,
+        497
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001175",
+      "name": "프랑스 라셰또 2본 세트",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001175/image/main/1000001175_main_071.jpg",
+      "foregroundRatio": 0.3931,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        128,
+        62,
+        454,
+        502
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001155",
+      "name": "레 파셀레르 2본 세트",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001155/image/main/1000001155_main_085.jpg",
+      "foregroundRatio": 0.3585,
+      "inputSize": [
+        660,
+        600
+      ],
+      "bounds": [
+        151,
+        77,
+        476,
+        518
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001131",
+      "name": "끌로 뒤 발 2본세트 <끌로 뒤발 까베르네 쇼비뇽+레드 블렌드>",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001131/image/main/1000001131_main_025.jpg",
+      "foregroundRatio": 0.3706,
+      "inputSize": [
+        660,
+        600
+      ],
+      "bounds": [
+        154,
+        80,
+        489,
+        521
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001115",
+      "name": "산타리타 2본입세트 <메달야 레알 골드 카버네 소비뇽 + B1 보데가 우노>",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001115/image/main/1000001115_main_0100.jpg",
+      "foregroundRatio": 0.3943,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        129,
+        82,
+        452,
+        524
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001097",
+      "name": "맥기건, 더 숏리스트 바로사 밸리 쉬라즈 세트 McGuigan, The Shortlist Barossa Valley Shiraz Set",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001097/image/main/1000001097_main_017.jpeg",
+      "foregroundRatio": 0.2702,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        165,
+        103,
+        421,
+        492
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001079",
+      "name": "바타시올로, 바롤로 크뤼 세트 Batasiolo, Barolo Cru Set",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001079/image/main/1000001079_main_033.jpeg",
+      "foregroundRatio": 0.4744,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        69,
+        90,
+        505,
+        490
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001057",
+      "name": "안델루나 1300 레드와인 세트 Andeluna, 1300 Redwine Set",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001057/image/main/1000001057_main_05.jpg",
+      "foregroundRatio": 0.3354,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        133,
+        82,
+        455,
+        481
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000004394",
+      "name": "(이달의행사상품 12병)뱅쇼와인 산타아니타 글루바인 1.000ml 크리스마스이벤트와인",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004394/image/main/1000000049_main_080.jpg",
+      "foregroundRatio": 0.2949,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        147,
+        63,
+        413,
+        515
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000002016",
+      "name": "더 페이머스 그라우스 글라스 세트 THE FAMOUS GROUSE",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002016/image/main/1000002016_main_076.jpg",
+      "foregroundRatio": 0.2648,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        187,
+        60,
+        404,
+        501
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001864",
+      "name": "드 베르지 블랑 드 블랑 브뤼 De Vergy Blanc de Blanc Brut",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001864/image/main/1000001864_main_090.jpg",
+      "foregroundRatio": 0.0977,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        232,
+        82,
+        345,
+        510
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001748",
+      "name": "[2019] 산타 인피니토 그랑리져브 까베르네 소비뇽 Santa Infinito Grand Reserve Cabernet Sauvignon",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001748/image/main/1000001748_main_088.jpg",
+      "foregroundRatio": 0.1014,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        228,
+        83,
+        341,
+        515
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000001240",
+      "name": "[Muraglia] 무랄리아 이탈리아 프리미엄 엑스트라 버진 올리브 오일 [사르딘 도자기]",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001240/image/main/1000001240_main_077.jpg",
+      "foregroundRatio": 0.1332,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        212,
+        83,
+        361,
+        484
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003993",
+      "name": "[품절] 알렉산더 XO",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003993/image/main/1000003993_main_059.jpg",
+      "foregroundRatio": 0.2677,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        166,
+        130,
+        426,
+        502
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003973",
+      "name": "헤네시 X.O Hennesy XO",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003973/image/magnify/1000003973_magnify_084.jpg",
+      "foregroundRatio": 0.1517,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        156,
+        171,
+        438,
+        412
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000003957",
+      "name": "까뮤 VSOP Camus VSOP",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003957/image/main/1000003957_main_064.jpg",
+      "foregroundRatio": 0.0765,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        241,
+        122,
+        349,
+        480
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000802",
+      "name": "랑디 디지이어.품절",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000802/image/main/1000000802_main_063.jpg",
+      "foregroundRatio": 0.1193,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        219,
+        107,
+        348,
+        490
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000786",
+      "name": "뽈리냑 블루썬 품절",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000786/image/main/1000000786_main_097.jpg",
+      "foregroundRatio": 0.1477,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        146,
+        179,
+        447,
+        394
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000770",
+      "name": "나폴레옹 X.O Napoleon XO",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000770/image/main/1000000770_main_075.png",
+      "foregroundRatio": 0.0991,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        241,
+        88,
+        365,
+        499
+      ],
+      "status": "ready"
+    },
+    {
+      "id": "1000000752",
+      "name": "윈체스트 엑스트라 꼬냑 (품절) Winchest Extra Cognca",
+      "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000752/image/main/1000000752_main_020.png",
+      "foregroundRatio": 0.3014,
+      "inputSize": [
+        600,
+        600
+      ],
+      "bounds": [
+        145,
+        78,
+        445,
+        518
+      ],
+      "status": "ready"
+    }
+  ]
+}
