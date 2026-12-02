@@ -570,3 +570,5 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .purpose:has(input:checked)::before {background:#e9dcdd;box-shadow:inset 0 2px 7px rgba(75,48,52,.16)}
 .purpose:has(input:checked) strong {background:#e9dcdd;color:#702a3b}
 .purpose:hover:not(:has(input:checked))::before {background:#eae5df}
+
+@media(min-width:761px){footer .wrap>.social {width:194px;justify-content:flex-start;transform:translateX(-2px)}}
