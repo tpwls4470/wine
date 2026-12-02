@@ -1,0 +1,50 @@
+name: Refresh verified product photo
+on:
+  push:
+    paths: ['.github/workflows/refresh-product-photo.yml']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pillow
+      - name: Save official transparent packshot and audit existing images
+        run: |
+          python - <<'PY'
+          import requests,io,pathlib,json
+          from PIL import Image
+          url="https://images.ctfassets.net/vvbow7h7clgh/tO5w6Ni9yxHFZiC7IKFBJ/7ccb3bf6b58e6c2e3f285fab9923565f/a7c5eff5aaa588eb45842f54ef6e6de503b77ca2.png"
+          r=requests.get(url,timeout=30);r.raise_for_status()
+          im=Image.open(io.BytesIO(r.content)).convert("RGBA")
+          assert im.getchannel("A").getextrema()[0]==0,"Official image is not transparent"
+          pathlib.Path("assets/old-parr-18-official.png").write_bytes(r.content)
+          flagged=[]
+          for path in pathlib.Path("assets/imported").glob("*.webp"):
+           image=Image.open(path).convert("RGBA")
+           histogram=image.getchannel("A").histogram()
+           opaque=sum(histogram[250:])/sum(histogram)
+           if opaque>.92:flagged.append({"id":path.stem,"opaqueRatio":round(opaque,3)})
+          pathlib.Path("image-audit.json").write_text(json.dumps({"reviewRequired":flagged,"officialPhoto":"https://www.thebar.com/en-us/products/old-parr-aged-18-years-blended-scotch-whisky-750-ml"},indent=2))
+          print("PHOTOGRAPHIC_BACKGROUND_REVIEW",len(flagged))
+          PY
+      - name: Store photo
+        run: |
+          git config user.name "Wine Catalog Bot"
+          git config user.email "wine-catalog@users.noreply.github.com"
+          git add assets/old-parr-18-official.png image-audit.json
+          git diff --cached --quiet || git commit -m "Save official Old Parr photo and image audit"
+          git pull --rebase origin main
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - uses: actions/deploy-pages@v4

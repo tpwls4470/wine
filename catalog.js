@@ -72,3 +72,5 @@ for(const raw of imported) {
   existing.price=item.price;existing.old=item.old;
  }else catalog.push(item);
 }
+
+for(const p of catalog){if(p.id==='1000003929'){p.img='https://images.ctfassets.net/vvbow7h7clgh/tO5w6Ni9yxHFZiC7IKFBJ/7ccb3bf6b58e6c2e3f285fab9923565f/a7c5eff5aaa588eb45842f54ef6e6de503b77ca2.png';p.facts={...p.facts,origin:'스코틀랜드',grape:'블렌디드 스카치 위스키',volume:'750ml',alcohol:'40%'}}}
