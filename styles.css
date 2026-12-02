@@ -504,3 +504,9 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .heart-button svg {width:19px;height:19px}
 .heart-button[aria-pressed="true"] {background:rgba(255,255,255,.78);border-color:rgba(225,216,212,.65);color:#8b2b43}
 @media(max-width:760px){.food-grid{max-width:320px}}
+
+/* 와인 프로필과 음식 영역 가운데 정렬 */
+.taste-intro,.food-feature {text-align:center}
+.taste-profile-card {margin-left:auto;margin-right:auto;text-align:left}
+.food-grid {margin-left:auto;margin-right:auto;text-align:left}
+@media(max-width:760px){.taste-intro,.food-feature{text-align:center}.taste-profile-card,.food-grid{margin-left:auto;margin-right:auto}}
