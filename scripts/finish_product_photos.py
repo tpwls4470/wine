@@ -1,4 +1,14 @@
 import pathlib,json,sys
+import onnxruntime as ort
+original_options=ort.SessionOptions
+def low_memory_options():
+ options=original_options()
+ options.graph_optimization_level=ort.GraphOptimizationLevel.ORT_DISABLE_ALL
+ options.enable_cpu_mem_arena=False
+ options.enable_mem_pattern=False
+ return options
+ort.SessionOptions=low_memory_options
+
 root=pathlib.Path(__file__).resolve().parents[1]
 source=(root/"scripts/recut_photos.py").read_text().split("start=time.monotonic()")[0].replace('new_session("u2net")','new_session("birefnet-general-lite")')
 sys.argv=["recut","0","1"];env={"__file__":str(root/"scripts/recut_photos.py")};exec(compile(source,"missing-packshot","exec"),env)
