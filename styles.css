@@ -374,3 +374,31 @@ footer .partners {margin-top:34px}
 .food-pairing .food-description {font-size:16px;line-height:1.65;color:#ded3d0;margin:0;word-break:keep-all}
 .tasting-panel .taste-note {margin-top:18px}
 @media(max-width:1050px){.tasting-columns{grid-template-columns:1fr}.food-pairing{border-left:0;border-top:1px solid #ffffff2b;padding:20px 0 0}}
+
+/* 상품별 테이스팅과 음식 페어링 */
+.detail-taste {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:38px;align-items:stretch}
+.taste-intro>p:not(.eyebrow) {color:#716863;margin-top:10px}
+.taste-profile-card {background:#30252a;color:#fff8f0;border-radius:5px;padding:24px;max-width:420px;margin-top:24px}
+.taste-profile-card h3 {font-size:20px;margin-bottom:14px}
+.taste-profile-card .taste-note {font-size:16px;color:#d9cdca;line-height:1.5;margin-top:14px}
+.food-feature {overflow:hidden;background:#30252a;color:#fff8f0;border-radius:5px;display:flex;flex-direction:column}
+.food-photo {width:100%;aspect-ratio:1;background-image:url('assets/food-pairing-collection.png');background-size:400% 400%;background-repeat:no-repeat}
+.food-feature-copy {padding:24px 26px 28px}
+.food-feature-copy .food-label {font-size:16px;letter-spacing:.08em;color:#e5b681;font-weight:700;margin-bottom:7px}
+.food-feature-copy h3 {font-size:21px;color:#fff8f0;margin-bottom:12px}
+.food-feature-copy .food-name {font-size:18px;font-weight:700;color:#e5b681;margin-bottom:8px}
+.food-feature-copy .food-description {font-size:16px;line-height:1.65;color:#ded3d0;word-break:keep-all}
+.food-photo-0 {background-position:0% 0%}
+.food-photo-1 {background-position:33.333333333333336% 0%}
+.food-photo-2 {background-position:66.66666666666667% 0%}
+.food-photo-3 {background-position:100% 0%}
+.food-photo-4 {background-position:0% 33.333333333333336%}
+.food-photo-5 {background-position:33.333333333333336% 33.333333333333336%}
+.food-photo-6 {background-position:66.66666666666667% 33.333333333333336%}
+.food-photo-7 {background-position:100% 33.333333333333336%}
+.food-photo-8 {background-position:0% 66.66666666666667%}
+.food-photo-9 {background-position:33.333333333333336% 66.66666666666667%}
+.food-photo-10 {background-position:66.66666666666667% 66.66666666666667%}
+.food-photo-11 {background-position:100% 66.66666666666667%}
+.food-photo-12 {background-position:0% 100%}
+@media(max-width:760px){.detail-taste{grid-template-columns:1fr;gap:24px}.taste-profile-card{max-width:none}.food-photo{aspect-ratio:1}.food-feature-copy{padding:22px}}
