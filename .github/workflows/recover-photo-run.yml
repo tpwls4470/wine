@@ -1,0 +1,15 @@
+name: Recover stalled photo processing
+on:
+  push:
+    paths: ['.github/workflows/recover-photo-run.yml']
+permissions:
+  actions: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Stop the unresponsive failed photo run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST repos/tpwls4470/wine/actions/runs/46832274545/force-cancel
