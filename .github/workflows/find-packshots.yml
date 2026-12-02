@@ -28,6 +28,6 @@ jobs:
             for heading in soup.find_all(["h2","h3","h4"]):
              if all(s.lower() in heading.get_text().lower() for s in ["Rosa","Red","750ml","Bottle"]):
               parent=heading
-              for _ in range(3):parent=parent.parent
-              print("ROSA_ASSET_HTML",str(parent)[:12000],flush=True)
+              for _ in range(1):parent=parent.parent
+              print("ROSA_ASSET_HTML",str(parent)[:9000],flush=True)
           PY
