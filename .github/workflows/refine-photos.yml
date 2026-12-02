@@ -10,7 +10,7 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: wine-photo-refinement
+  group: wine-photo-refinement-v2
   cancel-in-progress: true
 jobs:
   cut:

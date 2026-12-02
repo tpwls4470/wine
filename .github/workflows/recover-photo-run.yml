@@ -9,7 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Stop the unresponsive failed photo run
+      - name: Stop stale photo runs
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST repos/tpwls4470/wine/actions/runs/46832274545/force-cancel
+        run: |
+          gh api --method POST repos/tpwls4470/wine/actions/runs/46832862786/cancel || true
+          gh api --method POST repos/tpwls4470/wine/actions/runs/46832862786/force-cancel || true
+          gh api --method POST repos/tpwls4470/wine/actions/runs/46832274545/force-cancel || true
