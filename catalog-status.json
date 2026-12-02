@@ -1,0 +1,81 @@
+{
+  "updatedAt": "2026-12-02T06:45:58.114243+00:00",
+  "products": 2049,
+  "categories": {
+    "001": 1249,
+    "004": 168,
+    "001002001": 237,
+    "001002002": 154,
+    "001002003": 133,
+    "001002004": 69,
+    "001002005": 61,
+    "001002006": 40,
+    "001002007": 23,
+    "001002008": 13,
+    "001004001": 99,
+    "001004002": 44,
+    "001004003": 48,
+    "001004004": 42,
+    "001004005": 22,
+    "001004006": 38,
+    "001004007": 14,
+    "001005": 150,
+    "001006": 16,
+    "001007": 26,
+    "001008": 5,
+    "001009": 6,
+    "002": 256,
+    "003": 98,
+    "004001": 137,
+    "004002": 23,
+    "004003": 81,
+    "004004": 26,
+    "005": 129,
+    "006": 130,
+    "007": 8,
+    "009": 60
+  },
+  "detailAccess": "adult_verification_required",
+  "errors": [
+    {
+      "id": "1000003426",
+      "detailError": "Adult verification required: https://seoulwines.com/goods/goods_view.php?goodsNo=1000003426"
+    },
+    {
+      "id": "1000003440",
+      "detailError": "Adult verification required: https://seoulwines.com/goods/goods_view.php?goodsNo=1000003440"
+    },
+    {
+      "id": "1000003430",
+      "detailError": "Adult verification required: https://seoulwines.com/goods/goods_view.php?goodsNo=1000003430"
+    },
+    {
+      "id": "1000003449",
+      "detailError": "Adult verification required: https://seoulwines.com/goods/goods_view.php?goodsNo=1000003449"
+    },
+    {
+      "id": "1000003442",
+      "detailError": "Adult verification required: https://seoulwines.com/goods/goods_view.php?goodsNo=1000003442"
+    },
+    {
+      "id": "1000003436",
+      "detailError": "Adult verification required: https://seoulwines.com/goods/goods_view.php?goodsNo=1000003436"
+    },
+    {
+      "id": "1000003447",
+      "detailError": "Adult verification required: https://seoulwines.com/goods/goods_view.php?goodsNo=1000003447"
+    },
+    {
+      "id": "1000003428",
+      "detailError": "Adult verification required: https://seoulwines.com/goods/goods_view.php?goodsNo=1000003428"
+    },
+    {
+      "id": "1000003438",
+      "detailError": "Adult verification required: https://seoulwines.com/goods/goods_view.php?goodsNo=1000003438"
+    },
+    {
+      "id": "1000003434",
+      "detailError": "Adult verification required: https://seoulwines.com/goods/goods_view.php?goodsNo=1000003434"
+    }
+  ]
+}
