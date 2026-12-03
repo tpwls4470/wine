@@ -1,10 +1,6 @@
 name: Refine photographic backgrounds
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'scripts/refine_photos.py'
-      - '.github/workflows/refine-photos.yml'
 permissions:
   contents: write
   pages: write
@@ -46,6 +42,10 @@ jobs:
           pattern: refine-part-*
           merge-multiple: true
           path: .
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
       - run: python scripts/publish_refined_photos.py
       - name: Save verified results
         run: |

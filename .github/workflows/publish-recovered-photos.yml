@@ -1,0 +1,40 @@
+name: Publish recovered photo results
+on:
+  push:
+    paths: ['.github/workflows/publish-recovered-photos.yml']
+permissions:
+  contents: write
+  actions: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46833665230
+          github-token: ${{ github.token }}
+          pattern: refine-part-*
+          merge-multiple: true
+          path: .
+      - run: python scripts/publish_refined_photos.py
+      - name: Save verified results
+        run: |
+          git config user.name "Wine Photo Bot"
+          git config user.email "wine-photo@users.noreply.github.com"
+          git add assets/cutouts assets/photo-review refined-report-*.json photo-processing-report.json photo-overrides.js index.html
+          git diff --cached --quiet || git commit -m "Recut all product images and store individual review sheets"
+          git pull --rebase origin main
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - uses: actions/deploy-pages@v4
