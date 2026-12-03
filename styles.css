@@ -566,10 +566,11 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 
 /* 선택한 폴더를 은은하게 눌린 상태로 표시 */
 .purpose:has(input:checked)::after {content:none}
-.purpose:has(input:checked) {background:#f4eeeb;box-shadow:inset 0 2px 6px rgba(75,48,52,.13)}
-.purpose:has(input:checked)::before {background:#e9dcdd;box-shadow:inset 0 2px 7px rgba(75,48,52,.16)}
-.purpose:has(input:checked) strong {background:#e9dcdd;color:#702a3b}
-.purpose:hover:not(:has(input:checked))::before {background:#eae5df}
+.purpose:hover:not(:has(input:checked)) {background:#ede6df}
+.purpose:has(input:checked) {background:#e8dbdc;box-shadow:inset 0 2px 6px rgba(75,48,52,.14)}
+.purpose:is(:hover,:has(input:checked))::before {background:transparent;box-shadow:none}
+.purpose:is(:hover,:has(input:checked)) strong {background:transparent}
+.purpose:has(input:checked) strong {color:#702a3b}
 
 @media(min-width:761px){footer .wrap>.social {width:194px;justify-content:flex-start;transform:translateX(-2px)}}
 
@@ -606,7 +607,7 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .faq-list p{padding-top:18px;color:#716863}
 @media(max-width:760px){.site-screen{padding-top:30px}.screen-heading h1{font-size:28px}.collection-toolbar{flex-direction:column;align-items:start}.collection-toolbar>div{flex-wrap:wrap}.info-columns,.consult-steps{grid-template-columns:1fr}.info-card,.info-feature{padding:24px}}
 
-.mobile-cart-shortcut{display:none}.cart-flyer{inset:auto}.mobile-cart-count{position:absolute;right:0;top:-3px;min-width:16px;padding:2px 4px;background:#8b2b43;color:white;border-radius:10px;font-size:10px;line-height:1.2}
+.mobile-cart-shortcut{display:none}.cart-flyer{inset:auto}
 @media(max-width:1100px){.nav .main-nav,.nav .utilities{display:none}.mobile-menu{display:block}.mobile-cart-shortcut{display:inline-flex;position:relative;align-items:center;justify-content:center;flex:none;width:38px;height:38px;margin-left:auto;padding:7px;background:transparent;border:0;color:#30252a}.mobile-cart-shortcut svg{width:24px;height:24px}.mobile-menu{margin-left:8px}}
 
 .saved-count{margin-bottom:24px;color:#716863}.saved-empty{padding:65px 25px;text-align:center;border:1px solid #e5dfd7;border-radius:5px}.saved-empty p{margin:15px 0 28px;color:#716863}
@@ -654,8 +655,18 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .taste-values dt { font-size: 14px; color: #e3d6d1; }
 .taste-values dd { margin: 3px 0 0; font-weight: 700; }
 .taste-profile-card .profile-source { display: inline-block; text-decoration: underline; }
-.wine-story { max-width: 420px; margin-top: 20px; }
-.wine-story h3, .detail-recommend h3 { margin-bottom: 10px; }
+.wine-story { max-width: 420px; }
+.detail-taste .wine-story h3 {
+  margin: 0 0 15px;
+  color: #8b2b43;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  line-height: inherit;
+}
+.taste-intro .wine-story + .taste-profile-card { margin-top: 22px; }
+.detail-recommend h3 { margin-bottom: 10px; }
 .wine-story p { margin: 0; line-height: 1.65; }
 .wine-story p + p { margin-top: 10px; }
 .detail-recommend-grid { margin-top: 16px; gap: 16px; }
@@ -681,4 +692,5 @@ footer .footer-company .escrow .social { justify-content: flex-end; }
 .taste-dots .filled { background: #f4d2ad; }
 .taste-unavailable { color: #e3d6d1; }
 .food-grid .food-tile { margin: 0; }
+.food-tile-new { background-image: url('assets/pairing-food-extra.webp'); }
 

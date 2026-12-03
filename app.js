@@ -2,18 +2,18 @@
 function wineGuide(product){
  const text=product.name+' '+product.en+' '+(product.facts?.grape||'');
  const rules=[
- [/피노\s*(?:누아|누아르|누아르|누아)|피노누아|pinot\s*noir/i,[1,4,3,2],[11,7,4,10],'pinot-noir'],
- [/소비뇽\s*블랑|쇼비뇽\s*블랑|sauvignon\s*blanc/i,[1,5,2,null],[2,1,4,0],'sauvignon-blanc'],
- [/카베르네\s*소비뇽|까베르네\s*(?:쇼비뇽|소비뇽)|cabernet\s*sauvignon/i,[1,4,5,4],[6,12,7,10],'cabernet-sauvignon']
+ [/피노\s*(?:누아르?|누아)|피노누아|pinot\s*noir/i,[1,4,3,2],[18,7,20,16],'pinot-noir'],
+ [/소비뇽\s*블랑|쇼비뇽\s*블랑|sauvignon\s*blanc/i,[1,5,2,null],[23,21,1,0],'sauvignon-blanc'],
+ [/카베르네\s*소비뇽|까베르네\s*(?:쇼비뇽|소비뇽)|cabernet\s*sauvignon/i,[1,4,5,4],[6,19,12,10],'cabernet-sauvignon']
  ];
  const extraRules = [
-  [/네비올로|nebbiolo/i, [1,4,4,5], [7,12,6,10], 'nebbiolo', 'red'],
-  [/알리아니코|aglianico/i, [1,4,4,5], [6,12,7,10], 'aglianico', 'red'],
-  [/산지오베제|sangiovese/i, [1,5,3,4], [7,6,12,10], 'sangiovese', 'red'],
-  [/메를로|\bmerlot\b/i, [1,3,4,3], [6,7,4,10], 'merlot', 'red'],
-  [/시라|shiraz|syrah/i, [1,3,5,4], [12,6,7,10], 'syrah', 'red'],
-  [/말벡|malbec/i, [1,3,5,4], [6,12,7,10], 'malbec', 'red'],
-  [/브라케토|brachetto/i, [4,3,2,1], [8,9,14,10], 'brachetto', 'sparkling']
+  [/네비올로|nebbiolo/i, [1,4,4,5], [7,12,19,24], 'nebbiolo', 'red'],
+  [/알리아니코|aglianico/i, [1,4,4,5], [19,12,7,10], 'aglianico', 'red'],
+  [/산지오베제|sangiovese/i, [1,5,3,4], [24,7,6,10], 'sangiovese', 'red'],
+  [/메를로|\bmerlot\b/i, [1,3,4,3], [18,29,7,16], 'merlot', 'red'],
+  [/시라|shiraz|syrah/i, [1,3,5,4], [12,25,19,10], 'syrah', 'red'],
+  [/말벡|malbec/i, [1,3,5,4], [6,29,25,7], 'malbec', 'red'],
+  [/브라케토|brachetto/i, [4,3,2,1], [8,9,31,17], 'brachetto', 'sparkling']
  ];
  const rule = [...rules, ...extraRules].find((r, i) => r[0].test(text) &&
    product.type === (r[4] || (i === 1 ? 'white' : 'red')));
@@ -247,11 +247,6 @@ try {
 } catch {}
 function updateCart() {
   try { localStorage.setItem(cartKey, JSON.stringify(cart)); } catch {}
-  const count = Object.values(cart).reduce((sum, quantity) => sum + quantity, 0);
-  const element = document.querySelector('#cart-count');
-  element.textContent = '(' + count + ')';
-  element.hidden = !count;
-  const mobileCount=document.querySelector('.mobile-cart-count');mobileCount.textContent=count;mobileCount.hidden=!count;
 }
 function tastingPanel(scores) {
   const values = ['당도', '산도', '바디', '탄닌'];
@@ -272,7 +267,7 @@ function storySection(title, story) {
 
 function wineStory(product, facts, note) {
   if (facts.story) {
-    return storySection('와인 스토리', facts.story);
+    return storySection('WINE STORY', facts.story);
   }
   const statements = [];
   if (facts.origin && facts.grape) {
@@ -283,8 +278,7 @@ function wineStory(product, facts, note) {
     statements.push(`${facts.grape} 품종으로 빚은 ${types[product.type]}입니다.`);
   }
   if (note) statements.push(`${note[1]} 풍미가 특징이며, 추천 음식은 ${note[2]}입니다.`);
-  if (!statements.length) return '';
-  return storySection('와인 스토리', statements.join(' '));
+  return storySection('WINE STORY', statements.join(' ') || '이 와인의 생산자와 양조 정보를 확인 중입니다.');
 }
 // 상품 정보는 서울와인 및 각 상품의 유통 사양을 참고했습니다.
 const verifiedProductFacts = {
@@ -309,17 +303,36 @@ const productOrigins = {
  '1000000027':'스코틀랜드', '1000001782':'스코틀랜드', '1000001597':'스코틀랜드', '1000001940':'스코틀랜드'
 };
 const pairingChoices = {
- '1000000203': [0,1,2,3], '1000002138': [4,5,2,10], '1000001920': [2,1,0,3],
- '1000000705': [6,7,10,12], '1000002361': [8,9,10,3], '1000002408': [6,12,7,10],
- '1000002425': [11,10,13,15], '1000002420': [6,10,12,7], '1000000932': [15,0,4,11],
- '1000000027': [13,10,14,8], '1000001782': [13,14,10,8], '1000001597': [14,13,10,8],
- '1000001940': [13,10,14,8]
+ '1000000203': [0,23,1,21], '1000002138': [4,5,22,20], '1000001920': [2,21,3,1],
+ '1000000705': [6,19,7,25], '1000002361': [8,9,26,17], '1000002408': [12,6,18,10],
+ '1000002425': [20,22,11,16], '1000002420': [19,6,7,10], '1000000932': [15,22,28,11],
+ '1000000027': [10,24,13,31], '1000001782': [27,26,13,16], '1000001597': [31,14,24,13],
+ '1000001940': [24,27,10,26], '1000003929': [26,31,13,27], '1000001574': [31,27,26,10]
 };
-const pairingFoods = ['구운 새우','그린 샐러드','흰살생선 구이','초밥','구운 닭고기','크림 파스타','스테이크','구운 버섯','제철 과일','과일 타르트','숙성 치즈','훈제 연어','양고기 구이','견과류','다크 초콜릿','굴'];
-function pairingGrid(product, guide = wineGuide(product)) {
- const suggestions={red:[6,7,10,12],white:[0,1,2,4],sparkling:[15,0,11,10],rose:[8,9,10,3],fortified:[10,13,14,9],spirit:[13,14,10,8],cognac:[13,14,10,9],sake:[3,2,11,7],liqueur:[9,14,8,13]};
- const indexes = pairingChoices[product.id] || guide?.foods || suggestions[product.type] || [10,13,8,9];
- return '<div class="food-grid">' + indexes.map(i => `<figure class="food-tile"><div class="food-tile-photo food-tile-${i}" role="img" aria-label="${pairingFoods[i]} 예시 이미지"></div></figure>`).join('') + '</div>';
+const pairingFoods = [
+ '구운 새우','그린 샐러드','흰살생선 구이','초밥','구운 닭고기','크림 파스타','스테이크','구운 버섯',
+ '제철 과일','과일 타르트','숙성 치즈','훈제 연어','양고기 구이','견과류','다크 초콜릿','굴',
+ '구운 카망베르','프로슈토와 멜론','오리 가슴살 구이','갈비찜','연어 스테이크','홍합찜','버터 랍스터','세비체',
+ '이베리코 하몽','훈제 삼겹살','크렘 브륄레','버터 쇼트브레드','가라아게','불고기','구운 파인애플','초콜릿 트러플'
+];
+const pairingStyles = {
+ red: [[/템프라니|tempranillo|리오하|rioja/i,[24,12,7,10]], [/그르나슈|가르나차|grenache|garnacha/i,[29,18,25,16]]],
+ white: [[/샤르도네|샤도네이?|chardonnay/i,[22,20,5,4]], [/리슬링|슈냉|게뷔르츠|riesling|chenin|gewurz/i,[28,17,0,30]], [/피노 그리|pinot gri|알바리뇨|albariño|베르데호|verdejo/i,[21,23,0,2]]],
+ sparkling: [[/모스카토|moscato|\basti\b|아스티|demi.sec|드미 섹/i,[8,26,9,17]], [/로제|rosé|rose/i,[20,17,11,0]]],
+ spirit: [[/피트|아일라|라가불린|라프로익|아드벡|보모어|port charlotte|octomore|peat|islay|lagavulin|laphroaig|ardbeg|bowmore/i,[11,25,24,10]], [/셰리|쉐리|sherry|맥캘란|macallan|글렌드로낙|glendronach/i,[31,24,14,13]], [/버번|bourbon|라이 위스키|\brye\b/i,[25,29,30,27]]],
+ sake: [[/긴죠|긴조|다이긴|ginjo/i,[3,2,21,23]], [/준마이|junmai/i,[28,7,19,2]]],
+ liqueur: [[/진토닉|드라이 진|\bgin\b/i,[23,15,20,17]], [/럼|\brum\b/i,[30,25,26,31]], [/데킬라|테킬라|tequila|mezcal/i,[23,0,30,25]]]
+};
+function pairingGrid(product, guide) {
+ const defaults={red:[6,18,7,24],white:[2,0,20,1],sparkling:[15,22,28,17],rose:[17,20,23,16],fortified:[10,13,31,26],spirit:[13,27,24,10],cognac:[31,26,16,24],sake:[3,28,21,7],liqueur:[26,9,27,14],nonalcohol:[8,17,28,30],olive:[16,21,1,7]};
+ const label = [product.name, product.en, product.facts?.grape].join(' ');
+ const style = pairingStyles[product.type]?.find(([pattern]) => pattern.test(label));
+ const indexes = pairingChoices[product.id] || style?.[1] || guide?.foods || defaults[product.type] || [10,13,8,9];
+ return '<div class="food-grid">' + indexes.map(i => {
+   const tile = i < 16 ? `food-tile-${i}` : 'food-tile-new';
+   const position = i < 16 ? '' : ` style="background-position:${(i%4)*100/3}% ${Math.floor((i-16)/4)*100/3}%"`;
+   return `<figure class="food-tile"><div class="food-tile-photo ${tile}"${position} role="img" aria-label="${pairingFoods[i]} 예시 이미지"></div></figure>`;
+ }).join('') + '</div>';
 }
 function recommendationCard(product) {
   if (product.en) return card(product, {showTag:false});
@@ -372,11 +385,11 @@ function openProduct(product) {
       </div>
     </div>
     <section class="detail-taste"><div class="taste-intro">
-      ${isWine ? `<div class="taste-profile-card">${tastingPanel(scores)}
+      ${isWine ? `${wineStory(product, facts, note)}<div class="taste-profile-card">${tastingPanel(scores)}
         <p class="taste-note">향과 지표는 참고 정보로, 개인에 따라 차이가 있을 수 있습니다.</p>
         ${guide && !note ? '<p class="profile-source">품종의 일반적인 스타일을 참고한 지표입니다.</p>' : ''}
-      </div>${wineStory(product, facts, note)}` : facts.story ? storySection('상품 스토리', facts.story) : '<h3>상품 프로필</h3>'}
-    </div><div class="food-feature"><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3></div>${pairingGrid(product, guide)}</div></section>
+      </div>` : storySection('PRODUCT STORY', facts.story || (note ? `${flavor} 풍미가 특징입니다. ${pair}와 함께 즐기기 좋습니다.` : '이 상품의 생산자와 제조 정보를 확인 중입니다.'))}
+    </div><div class="food-feature"><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3></div>${pairingGrid({...product, facts}, guide)}</div></section>
     <section class="detail-recommend"><h3>함께 구매하면 좋은 상품</h3>
       <div class="product-grid detail-recommend-grid">${recommendations.map(recommendationCard).join('')}</div>
     </section>`;
