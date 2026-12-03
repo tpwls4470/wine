@@ -216,7 +216,7 @@ footer.section { margin-top: var(--gap); }
 .detail-image { min-width: 0; background: radial-gradient(ellipse at center, #fff9ef, transparent 69%); }
 .detail-image img { width: 100%; height: min(54vh, 470px); object-fit: contain; display: block; }
 .detail-info h2 { font-size: clamp(26px, 3vw, 43px); }
-.detail-price { font-size: 28px; font-weight: 750; margin-top: 18px; }
+.price-line > * { white-space: nowrap; }
 .detail-facts { margin: 20px 0; border-top: 1px solid #d8cdc3; }
 .detail-facts div { display: grid; grid-template-columns: 105px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid #d8cdc3; }
 .detail-facts dt { font-weight: 650; }
@@ -229,6 +229,8 @@ footer.section { margin-top: var(--gap); }
 .cart-row img { width: 50px; height: 66px; object-fit: contain; }
 .cart-row a { color: var(--wine); font-weight: 600; text-decoration: underline; }
 .cart-row button { background: transparent; border: 1px solid #bdaea6; border-radius: 3px; padding: 5px 8px; }
+.cart-price { margin-top: 3px; }
+.cart-price strong { font-size: inherit; }
 .cart-total, .cart-empty { margin-top: 20px; }
 @media (max-width: 850px) {
   .detail-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
@@ -292,8 +294,8 @@ footer h2{font-size:20px;font-weight:700}.phone{display:inline-block;font-size:3
 .detail-image img{height:440px;max-height:60vh;width:100%;object-fit:contain}
 .detail-info h2{font-size:clamp(25px,2.3vw,34px);line-height:1.35;word-break:keep-all}
 .detail-en{font-size:16px;color:#8a7e77;margin-top:8px}.detail-price-block{margin-top:22px;padding-bottom:22px;border-bottom:1px solid #e2d9d2}
-.detail-price-block del{font-size:16px;color:#9b8e86}.detail-discount{color:#b84e3d;margin-left:12px;font-size:16px;font-weight:700}
-.detail-price{font-size:30px;margin:4px 0 0}.detail-lead{line-height:1.8;margin-top:20px;color:#605852}
+.detail-price-block del{font-size:16px;color:#9b8e86}.detail-price-block .discount{font-size:16px;color:#b84e3d}
+.detail-price-block strong{font-size:30px;font-weight:750}.detail-lead{line-height:1.8;margin-top:20px;color:#605852}
 .detail-facts{margin:20px 0;border:0}.detail-facts div{grid-template-columns:110px 1fr;gap:16px;padding:9px 0;border:0}.detail-facts dt{font-weight:500;color:#8a7e77}.detail-facts dd{font-weight:600}
 .detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.detail-actions .btn{min-height:56px}
 .detail-pickup{font-size:16px;color:#6b625d;line-height:1.6}.detail-official{display:inline-block;font-size:16px;margin-top:12px;color:#783044}

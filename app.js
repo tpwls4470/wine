@@ -50,8 +50,14 @@ function animateCart(source) {
 const SITE='https://seoulwines.com';
 const goods=(id)=>`${SITE}/goods/goods_view.php?goodsNo=${id}`;
 const won=n=>n>0?n.toLocaleString('ko-KR')+'원':'가격 문의';
+function priceMarkup({price, old}) {
+  const hasDiscount = price > 0 && old > price;
+  const discount = hasDiscount ? Math.round((1 - price / old) * 100) : 0;
+  return (hasDiscount ? `<span class="discount">${discount || '&lt;1'}%</span><del>${won(old)}</del>` : '') +
+    `<strong>${won(price)}</strong>`;
+}
 function detail(p){return p.searchTerm?`${SITE}/goods/goods_search.php?keyword=${encodeURIComponent(p.searchTerm)}`:p.id?goods(p.sourceId||p.id):`${SITE}/goods/goods_search.php?keyword=${encodeURIComponent(p.name)}`}
-function card(p, {showTag = true} = {}){const discount=p.old>p.price&&p.price>0?Math.round((1-p.price/p.old)*100):null;return `<article class="product">${heartButton(p)}<a class="product-photo" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener" aria-label="${escapeText(p.name)} 상품 상세 보기"><img src="${/^(https?:)?\/\//.test(p.img) ? p.img : 'assets/' + p.img}" alt="${escapeText(p.name)}" loading="lazy" width="400" height="500"></a><a class="product-name" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener">${escapeText(p.name)}<span class="product-en">${escapeText(p.en || '')}</span></a><p class="price-line">${discount?`<span class="discount">${discount}%</span>`:''}<strong>${won(p.price)}</strong>${p.old>p.price&&p.price>0?`<del>${won(p.old)}</del>`:''}</p>${showTag&&p.tag?`<p class="tag">${escapeText(p.tag)}</p>`:''}</article>`}
+function card(p, {showTag = true} = {}){return `<article class="product">${heartButton(p)}<a class="product-photo" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener" aria-label="${escapeText(p.name)} 상품 상세 보기"><img src="${/^(https?:)?\/\//.test(p.img) ? p.img : 'assets/' + p.img}" alt="${escapeText(p.name)}" loading="lazy" width="400" height="500"></a><a class="product-name" data-product="${p.id}" href="${detail(p)}" target="_blank" rel="noopener">${escapeText(p.name)}<span class="product-en">${escapeText(p.en || '')}</span></a><p class="price-line">${priceMarkup(p)}</p>${showTag&&p.tag?`<p class="tag">${escapeText(p.tag)}</p>`:''}</article>`}
 function render(id,items){document.getElementById(id).innerHTML=items.map(card).join('')}
 render('popular-grid',catalog.slice(0,5));render('premium-grid',catalog.slice(5,9));render('spirit-grid',catalog.slice(9,13));
 
@@ -370,7 +376,7 @@ function openProduct(product) {
         <p class="eyebrow">${types[product.type]}</p>
         <h2 id="detail-title">${escapeText(product.name)}</h2>
         <p class="detail-en">${escapeText(product.en)}</p>
-        <div class="detail-price-block">${product.old>product.price&&product.price>0 ? `<del>${won(product.old)}</del><span class="detail-discount">${Math.round((1-product.price/product.old)*100)}%</span>` : ''}<p class="detail-price">${won(product.price)}</p></div>
+        <p class="price-line detail-price-block">${priceMarkup(product)}</p>
         <p class="detail-lead">${tastingNotes[product.id] ? flavor+'의 풍미를 만나보세요.<br>'+pair+'와 함께 즐기기 좋습니다.' : '상품의 스타일을 살펴보고, 함께 즐길 음식을 골라보세요.'}</p>
         <dl class="detail-facts">
           ${fact('지역',facts.origin)}${fact(isWine ? '품종' : '종류',facts.grape)}${fact('용량',facts.volume)}${product.type==='olive'?'':fact('알코올 도수',facts.alcohol)}
@@ -409,7 +415,7 @@ function renderCart() {
   document.querySelector('#cart-items').innerHTML = items.length ? items.map(product => `
     <article class="cart-row">
       <img src="${/^(https?:)?\/\//.test(product.img) ? product.img : 'assets/' + product.img}" alt="">
-      <div><strong>${escapeText(product.name)}</strong><p>${won(product.price)} × ${cart[product.id]}개</p></div>
+      <div><strong>${escapeText(product.name)}</strong><p class="price-line cart-price">${priceMarkup(product)}<span>× ${cart[product.id]}개</span></p></div>
       <a href="${detail(product)}" target="_blank" rel="noopener">구매하기 ↗</a>
       <button type="button" data-remove="${product.id}" aria-label="${escapeText(product.name)} 삭제">삭제</button>
     </article>`).join('') + `<p class="cart-total">상품 합계 <strong>${won(items.reduce((total, p) => total + p.price * cart[p.id], 0))}</strong></p>${items.some(p=>!p.price)?'<p class="sub">가격 문의 상품의 금액은 합계에 포함되지 않습니다.</p>':''}` :
