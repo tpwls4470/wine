@@ -6,7 +6,17 @@ function wineGuide(product){
  [/소비뇽\s*블랑|쇼비뇽\s*블랑|sauvignon\s*blanc/i,[1,5,2,null],[2,1,4,0],'sauvignon-blanc'],
  [/카베르네\s*소비뇽|까베르네\s*(?:쇼비뇽|소비뇽)|cabernet\s*sauvignon/i,[1,4,5,4],[6,12,7,10],'cabernet-sauvignon']
  ];
- const rule=rules.find((r,i)=>r[0].test(text)&&(i===1?product.type==='white':product.type==='red'));
+ const extraRules = [
+  [/네비올로|nebbiolo/i, [1,4,4,5], [7,12,6,10], 'nebbiolo', 'red'],
+  [/알리아니코|aglianico/i, [1,4,4,5], [6,12,7,10], 'aglianico', 'red'],
+  [/산지오베제|sangiovese/i, [1,5,3,4], [7,6,12,10], 'sangiovese', 'red'],
+  [/메를로|\bmerlot\b/i, [1,3,4,3], [6,7,4,10], 'merlot', 'red'],
+  [/시라|shiraz|syrah/i, [1,3,5,4], [12,6,7,10], 'syrah', 'red'],
+  [/말벡|malbec/i, [1,3,5,4], [6,12,7,10], 'malbec', 'red'],
+  [/브라케토|brachetto/i, [4,3,2,1], [8,9,14,10], 'brachetto', 'sparkling']
+ ];
+ const rule = [...rules, ...extraRules].find((r, i) => r[0].test(text) &&
+   product.type === (r[4] || (i === 1 ? 'white' : 'red')));
  return rule?{scores:rule[1],foods:rule[2],source:'https://winefolly.com/grapes/'+rule[3]+'/'}:null;
 }
 function pageButtons(page,total,attribute){
@@ -243,27 +253,35 @@ function updateCart() {
   const mobileCount=document.querySelector('.mobile-cart-count');mobileCount.textContent=count;mobileCount.hidden=!count;
 }
 function tastingPanel(scores) {
-  return '<h3>와인 프로필</h3><dl class="taste-values">' + ['당도', '산도', '바디', '탄닌'].map((label, i) =>
-    `<div><dt>${label}</dt><dd>${Number.isFinite(scores?.[i]) ? scores[i] + ' / 5' : 'N/A'}</dd></div>`
-  ).join('') + '</dl>';
-}
-const wineStories = {
-  '1000003402': {
-    text: '티냐넬로는 토스카나에서 산지오베제를 작은 오크통에 숙성하고 카베르네 품종을 블렌딩해 당시 키안티 클라시코의 관행에서 벗어난 와인입니다.',
-    source: 'https://www.antinori.it/en/vino/tignanello-en/?wineyear=2022'
-  },
-  '1000002420': {
-    text: '샤또 오브리옹은 보르도 1855년 분류에서 1등급으로 선정된 와인입니다. 생산자는 2019년 레드 와인의 특징으로 미네랄 풍미와 길게 이어지는 여운을 꼽습니다.',
-    source: 'https://www.haut-brion.com/nos-vins/chateau-haut-brion-rouge/chateau-haut-brion-rouge-2019/'
+  const values = ['당도', '산도', '바디', '탄닌'];
+  if (!scores?.some(Number.isFinite)) {
+    return '<h3>와인 프로필</h3><p class="taste-note">확인된 시음 지표가 없습니다.</p>';
   }
-};
-function wineStory(product, facts) {
-  const story = wineStories[product.id] || wineStories[product.sourceId];
-  const factsText = [facts.origin && '산지 ' + facts.origin, facts.grape && '품종 ' + facts.grape].filter(Boolean).join(' · ');
-  const description = story?.text || factsText;
-  return `<section class="wine-story"><h3>와인 스토리</h3>${description ? `<p>${escapeText(description)}</p>` : ''}
-    ${story ? `<a href="${story.source}" target="_blank" rel="noopener">생산자 자료</a><span aria-hidden="true"> · </span>` : ''}
-    <a href="${escapeText(detail(product))}" target="_blank" rel="noopener">서울와인 상품정보 보기</a></section>`;
+  return '<h3>와인 프로필</h3><dl class="taste-values">' + values.map((label, i) => {
+    const score = scores[i];
+    const dots = Number.isFinite(score)
+      ? `<span class="taste-dots" role="img" aria-label="5점 중 ${score}점">${Array.from({length:5}, (_, n) =>
+          `<i class="${n < score ? 'filled' : ''}"></i>`).join('')}</span>`
+      : '<span class="taste-unavailable" aria-label="확인된 시음 지표 없음">—</span>';
+    return `<div><dt>${label}</dt><dd>${dots}</dd></div>`;
+  }).join('') + '</dl>';
+}
+
+function wineStory(product, facts, note) {
+  if (facts.story) {
+    return `<section class="wine-story"><h3>와인 스토리</h3><p>${escapeText(facts.story)}</p></section>`;
+  }
+  const statements = [];
+  if (facts.origin && facts.grape) {
+    statements.push(`산지는 ${facts.origin}이며, 상품 정보에 표시된 품종은 ${facts.grape}입니다.`);
+  } else if (facts.origin) {
+    statements.push(`${facts.origin}에서 생산한 ${types[product.type]}입니다.`);
+  } else if (facts.grape) {
+    statements.push(`${facts.grape} 품종으로 빚은 ${types[product.type]}입니다.`);
+  }
+  if (note) statements.push(`${note[1]} 풍미가 특징이며, 추천 음식은 ${note[2]}입니다.`);
+  if (!statements.length) return '';
+  return `<section class="wine-story"><h3>와인 스토리</h3><p>${escapeText(statements.join(' '))}</p></section>`;
 }
 // 상품 정보는 서울와인 및 각 상품의 유통 사양을 참고했습니다.
 const verifiedProductFacts = {
@@ -295,10 +313,10 @@ const pairingChoices = {
  '1000001940': [13,10,14,8]
 };
 const pairingFoods = ['구운 새우','그린 샐러드','흰살생선 구이','초밥','구운 닭고기','크림 파스타','스테이크','구운 버섯','제철 과일','과일 타르트','숙성 치즈','훈제 연어','양고기 구이','견과류','다크 초콜릿','굴'];
-function pairingGrid(product) {
+function pairingGrid(product, guide = wineGuide(product)) {
  const suggestions={red:[6,7,10,12],white:[0,1,2,4],sparkling:[15,0,11,10],rose:[8,9,10,3],fortified:[10,13,14,9],spirit:[13,14,10,8],cognac:[13,14,10,9],sake:[3,2,11,7],liqueur:[9,14,8,13]};
- const indexes = pairingChoices[product.id] || wineGuide(product)?.foods || suggestions[product.type] || [10,13,8,9];
- return '<div class="food-grid">' + indexes.map(i => `<figure class="food-tile"><figcaption>${pairingFoods[i]}</figcaption><div class="food-tile-photo food-tile-${i}" role="img" aria-label="${pairingFoods[i]} 예시 이미지"></div></figure>`).join('') + '</div>';
+ const indexes = pairingChoices[product.id] || guide?.foods || suggestions[product.type] || [10,13,8,9];
+ return '<div class="food-grid">' + indexes.map(i => `<figure class="food-tile"><div class="food-tile-photo food-tile-${i}" role="img" aria-label="${pairingFoods[i]} 예시 이미지"></div></figure>`).join('') + '</div>';
 }
 function recommendationCard(product) {
   if (product.en) return card(product, {showTag:false});
@@ -313,14 +331,21 @@ function openProduct(product) {
     const ids = Array.isArray(saved) ? saved.map(resolveProductId).filter(id => id !== product.id && catalog.some(item => item.id === id)) : [];
     localStorage.setItem(key, JSON.stringify([product.id, ...ids]));
   } catch { /* Browsing remains available if storage is disabled. */ }
-  const guide=wineGuide(product);
-  const [scores, flavor, pair] = tastingNotes[product.id] || [guide?.scores || [null,null,null,null], '상품별 풍미', '취향에 맞는 음식'];
-  const facts = {...(verifiedProductFacts[product.id] || {}),...(product.facts || {})};
+  const note = tastingNotes[product.id];
+  const facts = {
+    ...readCatalogFacts(product),
+    ...verifiedProductFacts[product.id],
+    ...catalogResearch[product.sourceId || product.id],
+    ...Object.fromEntries(Object.entries(product.facts || {}).filter(([, value]) =>
+      typeof value === 'string' && value.trim() && !/^(?:n\/a|미표기|-)$/i.test(value.trim())))
+  };
+  const guide = wineGuide({...product, facts});
+  const [scores, flavor, pair] = note || [guide?.scores, '', ''];
   const isWine = ['red','white','sparkling','rose','fortified','nonalcohol'].includes(product.type);
   const recommendations = catalog.filter(item => item.id !== product.id)
     .sort((a,b) => Number(b.type === product.type) - Number(a.type === product.type))
     .slice(0,4);
-  const fact = (label, value) => `<div><dt>${label}</dt><dd>${escapeText(value || 'N/A')}</dd></div>`;
+  const fact = (label, value) => `<div><dt>${label}</dt><dd>${escapeText(value || '상품 라벨 확인')}</dd></div>`;
   document.querySelector('#detail-content').innerHTML = `
     <div class="detail-overline">SEOUL WINE <span>·</span> PRODUCT SELECTION</div>
     <div class="detail-layout">
@@ -332,7 +357,7 @@ function openProduct(product) {
         <div class="detail-price-block">${product.old>product.price&&product.price>0 ? `<del>${won(product.old)}</del><span class="detail-discount">${Math.round((1-product.price/product.old)*100)}%</span>` : ''}<p class="detail-price">${won(product.price)}</p></div>
         <p class="detail-lead">${tastingNotes[product.id] ? flavor+'의 풍미를 만나보세요.<br>'+pair+'와 함께 즐기기 좋습니다.' : '상품의 스타일을 살펴보고, 함께 즐길 음식을 골라보세요.'}</p>
         <dl class="detail-facts">
-          ${fact('지역',facts.origin)}${fact(product.type === 'spirit' ? '종류' : '품종',facts.grape)}${fact('용량',facts.volume)}${product.type==='olive'?'':fact('알코올 도수',facts.alcohol)}
+          ${fact('지역',facts.origin)}${fact(isWine ? '품종' : '종류',facts.grape)}${fact('용량',facts.volume)}${product.type==='olive'?'':fact('알코올 도수',facts.alcohol)}
           <div class="benefit-row"><dt>구매혜택</dt><dd><span class="mileage-icon" aria-hidden="true">M</span> 적립 마일리지 ${product.id === '1000001920' ? '<strong>+230원</strong> <span class="benefit-hint">(상품: 230원)</span>' : '<a class="benefit-link" href="' + detail(product) + '" target="_blank" rel="noopener">혜택 확인</a>'}</dd></div>
         </dl>
         <p class="fact-note">알코올 도수는 빈티지에 따라 편차가 있을 수 있습니다.</p>
@@ -346,9 +371,9 @@ function openProduct(product) {
     <section class="detail-taste"><div class="taste-intro">
       ${isWine ? `<div class="taste-profile-card">${tastingPanel(scores)}
         <p class="taste-note">향과 지표는 참고 정보로, 개인에 따라 차이가 있을 수 있습니다.</p>
-        ${guide && !tastingNotes[product.id] ? `<a class="profile-source" href="${guide.source}" target="_blank" rel="noopener">품종별 스타일 참고</a>` : ''}
-      </div>${wineStory(product, facts)}` : '<h3>상품 프로필</h3>'}
-    </div><div class="food-feature"><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3></div>${pairingGrid(product)}</div></section>
+        ${guide && !note ? '<p class="profile-source">품종의 일반적인 스타일을 참고한 지표입니다.</p>' : ''}
+      </div>${wineStory(product, facts, note)}` : facts.story ? `<section class="wine-story"><h3>상품 스토리</h3><p>${escapeText(facts.story)}</p></section>` : '<h3>상품 프로필</h3>'}
+    </div><div class="food-feature"><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3></div>${pairingGrid(product, guide)}</div></section>
     <section class="detail-recommend"><h3>함께 구매하면 좋은 상품</h3>
       <div class="product-grid detail-recommend-grid">${recommendations.map(recommendationCard).join('')}</div>
     </section>`;

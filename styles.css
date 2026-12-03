@@ -674,3 +674,10 @@ footer .footer-company .escrow .social { justify-content: flex-end; }
 @media (max-width: 760px) {
   .detail-recommend-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+
+.floating #customer-toggle { background: #555; }
+.taste-dots { display: inline-flex; gap: 3px; align-items: center; }
+.taste-dots i { width: 7px; height: 7px; border-radius: 50%; background: #75666a; }
+.taste-dots .filled { background: #f4d2ad; }
+.taste-unavailable { color: #e3d6d1; }
+.food-grid .food-tile { margin: 0; }

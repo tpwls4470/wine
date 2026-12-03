@@ -61,14 +61,15 @@ for(const raw of imported){
  if(existing && raw.imageSource)photosBySource.set(raw.imageSource.split('/').pop(),existing.img);
 }
 for(const raw of imported) {
- const item={...raw,type:importedType(raw)};
+ const item={...raw,type:catalogResearch[raw.id]?.type || importedType(raw)};
  const imageKey=raw.imageSource?.split('/').pop();
  if(item.type==='other' && typesByPhoto.has(imageKey))item.type=typesByPhoto.get(imageKey);
  if(photosBySource.has(imageKey))item.img=photosBySource.get(imageKey);
  item.purposes=importedPurposes(item);
  const existing=existingBySource.get(item.id);
  if(existing){
-  existing.categories=item.categories;existing.facts=item.facts;
+  existing.categories=item.categories;
+  existing.facts={...existing.facts,...Object.fromEntries(Object.entries(item.facts || {}).filter(([, value]) => value))};
   existing.price=item.price;existing.old=item.old;
  }else catalog.push(item);
 }
