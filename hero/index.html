@@ -430,6 +430,7 @@ footer b { color: #FFFFFF; }
 /* 데스크톱 배치: [문구 + 사진] 묶음을 화면 가운데로, 좌우 여백 같게 · 사진 바닥선 = 버튼 아래선(모든 배너 같은 높이) */
 @media (min-width: 761px) {
   .hx .slide { display: flex; flex-direction: column; }
+  .hx .slide .in { min-height: 550px; padding-block: 55px 31px; }
   /* 배치 규칙(5개 배너 공통): 내용 영역 = 두 화살표 사이. 화살표 위치 = max(20px, (화면폭-1280px)/2 - 116px), 폭 52px.
      글자 시작점 = 왼쪽 화살표 끝 + 60px, 와인 묶음(아치·트리 등 장식 포함) 오른쪽 끝 = 오른쪽 화살표 앞 60px.
      좁은 화면에서는 와인 묶음이 먼저 작아짐(JS fitPhotos) */
@@ -444,9 +445,13 @@ footer b { color: #FFFFFF; }
   .hx-grp, .s-gift .hx-grp { bottom: 72px; }
   .hx-pool { bottom: 50px; }
   .hx .ctl { bottom: 28px; }
-  .hx-tree { bottom: 138px; } /* 트리 화분 바닥 = 와인 바닥선(620px 배너에서 아래로부터 138px) */
+  .hx-tree { bottom: 138px; } /* 트리 화분 바닥 = 와인 바닥선 */
 }
 
+@media (min-width: 1200px) {
+  .hx .s-event .in { gap: 24px; }
+  .s-event .hx-copy { width: min(500px, 48%); }
+}
 @media (max-width: 760px) {
   .hx-stage { height: 260px; }
   .hx-grp, .s-gift .hx-grp { bottom: 18px; }
