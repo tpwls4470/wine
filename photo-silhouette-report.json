@@ -2127,8 +2127,7 @@
   },
   {
     "id": "1000000754",
-    "status": "repaired",
-    "method": "preserved-packaging"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000003447",
@@ -3150,7 +3149,7 @@
   {
     "id": "1000000420",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000002068",
@@ -4589,7 +4588,8 @@
   },
   {
     "id": "1000002561",
-    "status": "unchanged"
+    "status": "repaired",
+    "method": "restored-silhouette"
   },
   {
     "id": "1000002539",
@@ -5138,7 +5138,8 @@
   },
   {
     "id": "1000002318",
-    "status": "unchanged"
+    "status": "repaired",
+    "method": "restored-silhouette"
   },
   {
     "id": "1000002300",
@@ -5440,7 +5441,8 @@
   },
   {
     "id": "1000003582",
-    "status": "unchanged"
+    "status": "repaired",
+    "method": "restored-silhouette"
   },
   {
     "id": "1000003565",
@@ -5872,7 +5874,8 @@
   },
   {
     "id": "1000000326",
-    "status": "unchanged"
+    "status": "repaired",
+    "method": "restored-silhouette"
   },
   {
     "id": "1000000308",
@@ -7436,8 +7439,7 @@
   },
   {
     "id": "1000000752",
-    "status": "repaired",
-    "method": "preserved-packaging"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000003434",
