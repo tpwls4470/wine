@@ -232,6 +232,7 @@ const tastingNotes = {
 tastingNotes['1000003929']=[null,'바닐라 · 오크 · 달콤한 과실','견과류, 다크 초콜릿'];
 const types = {red:'레드 와인', white:'화이트 와인', sparkling:'샴페인 · 스파클링', spirit:'위스키', cognac:'꼬냑', sake:'사케', liqueur:'리큐르', rose:'로제 와인', fortified:'주정강화 와인', nonalcohol:'논알콜 · 무알콜', olive:'올리브오일', other:'주류'};
 const detailDialog = document.querySelector('#product-detail');
+const detailContent = document.querySelector('#detail-content');
 const cartDialog = document.querySelector('#cart-dialog');
 const cartKey = 'seoul-wine-preview-cart';
 let cart = {};
@@ -254,22 +255,24 @@ function updateCart() {
 }
 function tastingPanel(scores) {
   const values = ['당도', '산도', '바디', '탄닌'];
-  if (!scores?.some(Number.isFinite)) {
-    return '<h3>와인 프로필</h3><p class="taste-note">확인된 시음 지표가 없습니다.</p>';
-  }
   return '<h3>와인 프로필</h3><dl class="taste-values">' + values.map((label, i) => {
-    const score = scores[i];
+    const score = scores?.[i];
     const dots = Number.isFinite(score)
       ? `<span class="taste-dots" role="img" aria-label="5점 중 ${score}점">${Array.from({length:5}, (_, n) =>
           `<i class="${n < score ? 'filled' : ''}"></i>`).join('')}</span>`
-      : '<span class="taste-unavailable" aria-label="확인된 시음 지표 없음">—</span>';
+      : '<span class="taste-unavailable">N/A</span>';
     return `<div><dt>${label}</dt><dd>${dots}</dd></div>`;
   }).join('') + '</dl>';
 }
 
+function storySection(title, story) {
+  const paragraphs = story.split('\n').map(paragraph => `<p>${escapeText(paragraph)}</p>`).join('');
+  return `<section class="wine-story"><h3>${title}</h3>${paragraphs}</section>`;
+}
+
 function wineStory(product, facts, note) {
   if (facts.story) {
-    return `<section class="wine-story"><h3>와인 스토리</h3><p>${escapeText(facts.story)}</p></section>`;
+    return storySection('와인 스토리', facts.story);
   }
   const statements = [];
   if (facts.origin && facts.grape) {
@@ -281,7 +284,7 @@ function wineStory(product, facts, note) {
   }
   if (note) statements.push(`${note[1]} 풍미가 특징이며, 추천 음식은 ${note[2]}입니다.`);
   if (!statements.length) return '';
-  return `<section class="wine-story"><h3>와인 스토리</h3><p>${escapeText(statements.join(' '))}</p></section>`;
+  return storySection('와인 스토리', statements.join(' '));
 }
 // 상품 정보는 서울와인 및 각 상품의 유통 사양을 참고했습니다.
 const verifiedProductFacts = {
@@ -346,10 +349,10 @@ function openProduct(product) {
     .sort((a,b) => Number(b.type === product.type) - Number(a.type === product.type))
     .slice(0,4);
   const fact = (label, value) => `<div><dt>${label}</dt><dd>${escapeText(value || '상품 라벨 확인')}</dd></div>`;
-  document.querySelector('#detail-content').innerHTML = `
+  detailContent.innerHTML = `
     <div class="detail-overline">SEOUL WINE <span>·</span> PRODUCT SELECTION</div>
     <div class="detail-layout">
-      <div class="detail-image">${heartButton(product, "detail-heart")}<span class="detail-image-label">${types[product.type]}</span><img src="${/^(https?:)?\/\//.test(product.img) ? product.img : 'assets/' + product.img}" alt="${escapeText(product.name)}"></div>
+      <div class="detail-image">${heartButton(product, "detail-heart")}<img src="${/^(https?:)?\/\//.test(product.img) ? product.img : 'assets/' + product.img}" alt="${escapeText(product.name)}"></div>
       <div class="detail-info">
         <p class="eyebrow">${types[product.type]}</p>
         <h2 id="detail-title">${escapeText(product.name)}</h2>
@@ -372,7 +375,7 @@ function openProduct(product) {
       ${isWine ? `<div class="taste-profile-card">${tastingPanel(scores)}
         <p class="taste-note">향과 지표는 참고 정보로, 개인에 따라 차이가 있을 수 있습니다.</p>
         ${guide && !note ? '<p class="profile-source">품종의 일반적인 스타일을 참고한 지표입니다.</p>' : ''}
-      </div>${wineStory(product, facts, note)}` : facts.story ? `<section class="wine-story"><h3>상품 스토리</h3><p>${escapeText(facts.story)}</p></section>` : '<h3>상품 프로필</h3>'}
+      </div>${wineStory(product, facts, note)}` : facts.story ? storySection('상품 스토리', facts.story) : '<h3>상품 프로필</h3>'}
     </div><div class="food-feature"><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3></div>${pairingGrid(product, guide)}</div></section>
     <section class="detail-recommend"><h3>함께 구매하면 좋은 상품</h3>
       <div class="product-grid detail-recommend-grid">${recommendations.map(recommendationCard).join('')}</div>
@@ -385,7 +388,8 @@ function openProduct(product) {
     if(quantity < 99) animateCart(document.querySelector('#add-to-cart'));
   };
   if (!detailDialog.open) detailDialog.showModal();
-  else { detailDialog.scrollTop = 0; detailDialog.querySelector('[data-dismiss]').focus(); }
+  else detailDialog.querySelector('[data-dismiss]').focus({preventScroll:true});
+  detailContent.scrollTop = 0;
 }
 function renderCart() {
   const items = catalog.filter(product => cart[product.id]);
@@ -573,3 +577,4 @@ document.addEventListener('click',e=>{
  else if(path.endsWith('/private.php'))next='private';
  if(next && !a.closest('#site-screen')){e.preventDefault();location.href='index.html?page='+next}
 });
+

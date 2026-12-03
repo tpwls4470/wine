@@ -283,12 +283,12 @@ footer h2{font-size:20px;font-weight:700}.phone{display:inline-block;font-size:3
 @media (prefers-reduced-motion:reduce){.gooey-active{transition:none}}
 
 /* Detailed product view */
-.detail-dialog{width:min(1180px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:clamp(24px,4vw,56px);background:#faf8f5}
+.detail-dialog{width:min(1180px,calc(100vw - 32px));padding:0;overflow:hidden;background:#faf8f5}
+#detail-content{max-height:calc(100dvh - 34px);overflow-y:auto;overscroll-behavior:contain;padding:clamp(24px,4vw,56px)}
 .detail-overline{font-size:16px;color:#8b2b43;letter-spacing:.12em;font-weight:700;padding:0 60px 24px 0;border-bottom:1px solid #e5dfd7}
 .detail-overline span{color:#c9b5a5}
 .detail-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;padding-top:32px}
 .detail-image{position:relative;min-height:500px;background:#eee8df;border-radius:4px;display:grid;place-items:center}
-.detail-image-label{position:absolute;left:22px;top:20px;font-size:16px;color:#72645e}
 .detail-image img{height:440px;max-height:60vh;width:100%;object-fit:contain}
 .detail-info h2{font-size:clamp(25px,2.3vw,34px);line-height:1.35;word-break:keep-all}
 .detail-en{font-size:16px;color:#8a7e77;margin-top:8px}.detail-price-block{margin-top:22px;padding-bottom:22px;border-bottom:1px solid #e2d9d2}
@@ -656,8 +656,8 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .taste-profile-card .profile-source { display: inline-block; text-decoration: underline; }
 .wine-story { max-width: 420px; margin-top: 20px; }
 .wine-story h3, .detail-recommend h3 { margin-bottom: 10px; }
-.wine-story p { margin: 0 0 8px; line-height: 1.6; }
-.wine-story a { color: var(--wine); font-size: 14px; text-decoration: underline; }
+.wine-story p { margin: 0; line-height: 1.65; }
+.wine-story p + p { margin-top: 10px; }
 .detail-recommend-grid { margin-top: 16px; gap: 16px; }
 .detail-recommend-grid .product-photo img { transform: scale(.84); }
 .detail-recommend-grid .product:hover .product-photo img { transform: scale(.88); }
@@ -681,3 +681,4 @@ footer .footer-company .escrow .social { justify-content: flex-end; }
 .taste-dots .filled { background: #f4d2ad; }
 .taste-unavailable { color: #e3d6d1; }
 .food-grid .food-tile { margin: 0; }
+
