@@ -1,8 +1,7 @@
 name: Finish missing product photos
 on:
-  workflow_run:
-    workflows: ['Refine photographic backgrounds']
-    types: [completed]
+  push:
+    paths: ['.github/workflows/finish-product-photos.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,7 +9,6 @@ permissions:
   id-token: write
 jobs:
   repair:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     environment: github-pages
