@@ -300,6 +300,12 @@ function pairingGrid(product) {
  const indexes = pairingChoices[product.id] || wineGuide(product)?.foods || suggestions[product.type] || [10,13,8,9];
  return '<div class="food-grid">' + indexes.map(i => `<figure class="food-tile"><figcaption>${pairingFoods[i]}</figcaption><div class="food-tile-photo food-tile-${i}" role="img" aria-label="${pairingFoods[i]} 예시 이미지"></div></figure>`).join('') + '</div>';
 }
+function recommendationCard(product) {
+  if (product.en) return card(product, {showTag:false});
+  const bilingual = product.name.match(/^([^]*[가-힣][\s,]*)\s+([A-Z][^가-힣]+)$/);
+  if (!bilingual) return card(product, {showTag:false});
+  return card({...product, name:bilingual[1].trim(), en:bilingual[2].trim()}, {showTag:false});
+}
 function openProduct(product) {
   try {
     const key = 'seoul-wine-recent-products';
@@ -344,7 +350,7 @@ function openProduct(product) {
       </div>${wineStory(product, facts)}` : '<h3>상품 프로필</h3>'}
     </div><div class="food-feature"><div class="food-feature-copy"><p class="food-label">FOOD PAIRING</p><h3>함께하면 좋은 음식</h3></div>${pairingGrid(product)}</div></section>
     <section class="detail-recommend"><h3>함께 구매하면 좋은 상품</h3>
-      <div class="product-grid detail-recommend-grid">${recommendations.map(p => card(p, {showTag:false})).join('')}</div>
+      <div class="product-grid detail-recommend-grid">${recommendations.map(recommendationCard).join('')}</div>
     </section>`;
   document.querySelector('#add-to-cart').onclick = () => {
     const quantity = cart[product.id] || 0;

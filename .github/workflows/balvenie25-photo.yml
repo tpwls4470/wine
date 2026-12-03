@@ -1,0 +1,59 @@
+name: Refresh Balvenie 25 product photo
+on:
+  push:
+    paths: ['.github/workflows/balvenie25-photo.yml']
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests
+      - name: Prepare the producer packshot
+        run: |
+          python - <<'PY'
+          import io, requests
+          from PIL import Image, ImageChops, ImageDraw, ImageFilter
+          url = 'https://access-sdk-apos.s3.amazonaws.com/attachments/ncgaz3ekwcyk791gd00vzvf7-tbv-25-rm-dtc.full.png'
+          response = requests.get(url, timeout=25)
+          response.raise_for_status()
+          image = Image.open(io.BytesIO(response.content)).convert('RGBA')
+          assert image.height >= 400
+          alpha = image.getchannel('A')
+          if alpha.getextrema()[0] == 255:
+              rgb = image.convert('RGB')
+              mask = ImageChops.darker(ImageChops.darker(*rgb.split()[:2]), rgb.split()[2])
+              mask = mask.point(lambda value: 255 if value >= 240 else 0)
+              for xy in [(0,0), (image.width-1,0), (0,image.height-1), (image.width-1,image.height-1)]:
+                  if mask.getpixel(xy) == 255:
+                      ImageDraw.floodfill(mask, xy, 128)
+              alpha = mask.point(lambda value: 0 if value == 128 else 255).filter(ImageFilter.MinFilter(3))
+          assert alpha.getextrema()[0] == 0 and sum(alpha.histogram()[:20]) > image.width * image.height * .08
+          image.putalpha(alpha)
+          image = image.crop(alpha.point(lambda value: 255 if value > 34 else 0).getbbox())
+          image.thumbnail((700,950))
+          image.save('assets/cutouts/1000001574.webp', 'WEBP', quality=96, method=6)
+          print('Official packshot cropped to', image.size)
+          PY
+      - name: Save the reviewed packshot
+        run: |
+          git config user.name "Wine Photo Bot"
+          git config user.email "wine-photo@users.noreply.github.com"
+          git add assets/cutouts/1000001574.webp
+          git diff --cached --quiet || git commit -m "Use the official Balvenie Twenty-Five product photo"
+          git pull --rebase origin main
+          git push origin main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+      - uses: actions/deploy-pages@v4
