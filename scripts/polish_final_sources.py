@@ -25,8 +25,9 @@ sources={
 }
 records=[]
 for id,url in sources.items():
- im=get(url);a=white_mask(im,225 if id=="1000001779" else 240)
+ im=get(url);a=white_mask(im,180 if id=="1000001779" else (215 if id=="1000001574" else 240))
  assert (np.array(a)>100).mean()<.96,id+" unresolved canvas"
+ print("SOURCE_BOUNDS",id,im.size,a.point(lambda v:255 if v>50 else 0).getbbox(),flush=True)
  save(id,im,a);records.append({"id":id,"source":url,"status":"replaced"})
 report=json.loads((root/"photo-processing-report.json").read_text())
 for id in ["1000000754","1000000764"]:
@@ -43,7 +44,7 @@ for id in ["1000000754","1000000764"]:
   white=Image.new("RGB",im.size,"white");white.paste(im,mask=im.getchannel("A"))
   bounds=Image.fromarray((np.array(white).min(axis=2)<235).astype("uint8")*255).getbbox()
   if bounds:im=im.crop(bounds)
-  rgb=np.array(im.convert("RGB"));m=rgb.max(axis=2)>48
+  rgb=np.array(im.convert("RGB")).astype("int16");m=(rgb[:,:,0]-rgb[:,:,2]>25)&(rgb[:,:,0]>rgb[:,:,1])
   # Restrict analysis to the bottle side of this original bottle-and-box photograph.
   m[:,int(im.width*.62):]=False
  n,lab,stats,c=cv2.connectedComponentsWithStats(m.astype("uint8"),8)
