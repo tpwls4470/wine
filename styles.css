@@ -640,3 +640,37 @@ footer .footer-links {padding-right:170px;min-height:40px;align-items:center}
 .sort-options button[aria-selected=true]{background:#eadbd1;color:#793448;font-weight:600}
 .premium-collection-page .sort-trigger,.premium-collection-page .collection-toolbar input{background:#f7f0e8;color:#30252a;border-color:#b7a69b}
 @media(max-width:760px){.collection-toolbar>div{width:100%}.collection-toolbar input{flex:1;min-width:150px}.sort-control{min-width:150px;flex:1}}
+
+/* Homepage banner preview and product details */
+.home-hero-frame { display: block; width: 100%; border: 0; }
+.food-tile figcaption {
+  background: transparent;
+  padding: 0;
+  color: #fff;
+  text-shadow: 0 1px 3px #1e1313, 0 0 5px #1e1313;
+}
+.taste-intro .taste-profile-card { padding: 16px 20px; margin-top: 0; }
+.taste-values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; }
+.taste-values dt { font-size: 14px; color: #e3d6d1; }
+.taste-values dd { margin: 3px 0 0; font-weight: 700; }
+.taste-profile-card .profile-source { display: inline-block; text-decoration: underline; }
+.wine-story { max-width: 420px; margin-top: 20px; }
+.wine-story h3, .detail-recommend h3 { margin-bottom: 10px; }
+.wine-story p { margin: 0 0 8px; line-height: 1.6; }
+.wine-story a { color: var(--wine); font-size: 14px; text-decoration: underline; }
+.detail-recommend-grid { margin-top: 16px; gap: 16px; }
+.detail-recommend-grid .product-photo img { transform: scale(.84); }
+.detail-recommend-grid .product:hover .product-photo img { transform: scale(.88); }
+footer .footer-company .escrow { align-items: flex-end; text-align: right; }
+footer .footer-company .escrow .social { justify-content: flex-end; }
+.floating #back-top, .floating .recent-shortcut, .heart-button,
+.heart-button[aria-pressed="true"], .heart-button:hover {
+  background: #555 !important;
+  border-color: transparent;
+  color: #fff;
+}
+.heart-button[aria-pressed="true"] svg { fill: currentColor; }
+.premium-collection-page .site-screen .product-photo { background: #e9dfd4; }
+@media (max-width: 760px) {
+  .detail-recommend-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

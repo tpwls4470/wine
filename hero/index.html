@@ -1,0 +1,489 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>서울와인 추천 기획전</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>
+/* Layout: a wine-shop storefront prototype. Sticky header, full-bleed bands (hero, B2B, premium, store),
+   1280px content column. Single light look on purpose: it previews the real shop's look. */
+:root {
+  --bg: #FBF9F6;
+  --surface: #F3EEE7;
+  --surface-2: #ECE4D9;
+  --ink: #1E1B1C;
+  --body: #57514E;
+  --muted: #857E7A;
+  --line: #E5DDD2;
+  --wine: #8C2B3E;
+  --wine-ink: #FFFFFF;
+  --deep: #2A1F22;
+  --deep-2: #3A2D31;
+  --deep-text: #E9DFD8;
+  --deep-muted: #B9ACA5;
+  --gold: #C29E68;
+  --sale: #C8402A;
+  --ph: #9A918B;
+  --font: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.6; overflow-x: clip; word-break: keep-all; overflow-wrap: anywhere; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: #FFFFFF; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.in { max-width: 1280px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+
+
+/* header */
+.hd { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: #FFFFFF; border-bottom: 1px solid var(--line); }
+.hd .in { display: flex; align-items: center; gap: 40px; height: 72px; }
+.logo { display: flex; align-items: center; flex: none; }
+.logo img { height: 26px; width: auto; display: block; }
+.gnb { display: flex; gap: 30px; flex: 1; min-width: 0; }
+.gnb a { font-size: 16px; font-weight: 500; white-space: nowrap; padding: 6px 0; }
+.gnb a.b2b { color: var(--wine); font-weight: 700; }
+.util { display: flex; gap: 18px; align-items: center; font-size: 14px; color: var(--body); flex: none; }
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 0; background: var(--wine); color: var(--wine-ink); font-weight: 700; border-radius: 4px; padding: 10px 18px; font-size: 14px; white-space: nowrap; }
+.btn.lg { padding: 14px 26px; font-size: 16px; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn.on-deep { background: var(--gold); color: var(--ink); }
+
+/* hero */
+/* hero = rotating banner carousel (5 slides), native scroll-snap */
+.hero { position: relative; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 24px; padding-block: 90px 66px; min-height: 620px; } /* 히어로 높이 620px: 문구·와인 묶음이 세로 가운데(하단 진행바 공간 감안) */
+.s-b2b { background: linear-gradient(100deg, #F6F1EA 0%, #EDE3D6 100%); }
+.s-gift { background: linear-gradient(100deg, #7A2435 0%, #5A1A28 100%); }
+.s-premium { background: linear-gradient(100deg, #2A1F22 0%, #3E2E33 100%); }
+.s-deal { background: linear-gradient(100deg, #F4E7CF 0%, #EAD6B0 100%); }
+.s-whisky { background: linear-gradient(105deg, #060D18 0%, #0E1E36 100%); }
+.s-event { background: linear-gradient(100deg, #ECEEEF 0%, #D2D7DB 100%); }
+.slide.dark h1 { color: #FFFFFF; }
+.slide.dark .lead { color: var(--deep-text); }
+.slide.dark .eyebrow { color: var(--gold); }
+.slide.dark .btn.ghost { color: #FFFFFF; border-color: rgba(255, 255, 255, .7); }
+.slide.dark .btn:not(.ghost) { background: var(--gold); color: var(--ink); }
+.slide.dark .lineup::after { background: rgba(0, 0, 0, .35); }
+.eyebrow { font-size: 13px; letter-spacing: 3px; color: var(--wine); font-weight: 700; }
+.hero h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.25; letter-spacing: -1px; margin: 16px 0; }
+.hero .lead { font-size: 17px; color: var(--body); max-width: 30em; }
+.hero .ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; padding-bottom: 72px; }
+.ctl { position: absolute; left: 0; right: 0; bottom: 22px; pointer-events: none; }
+.ctl .in { display: flex; align-items: center; gap: 12px; }
+.ctl button { pointer-events: auto; border: 0; background: rgba(255, 255, 255, .85); color: var(--ink); width: 34px; height: 34px; border-radius: 17px; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+.dots { display: flex; gap: 6px; pointer-events: auto; }
+.dots button { width: 26px; height: 6px; border-radius: 3px; padding: 0; background: rgba(140, 130, 125, .45); box-shadow: none; }
+.dots button[aria-current="true"] { background: var(--wine); width: 40px; }
+.ctl .count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; pointer-events: none; background: rgba(255, 255, 255, .85); padding: 4px 10px; border-radius: 12px; }
+.kpi { display: flex; gap: 32px; margin: 36px 0 56px; flex-wrap: wrap; }
+.kpi div { font-size: 13px; color: var(--muted); }
+.kpi b { display: block; font-size: 24px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.lineup { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: 4px; height: 440px; padding-bottom: 32px; min-width: 0; }
+.lineup::after { content: ""; position: absolute; left: 8%; right: 8%; bottom: 26px; height: 16px; border-radius: 50%; background: rgba(60, 40, 30, .15); filter: blur(7px); }
+.lineup img { position: relative; z-index: 1; height: var(--h); width: auto; max-width: 22%; object-fit: contain; object-position: bottom; }
+
+/* sections */
+.sec { padding-block: 72px; }
+.sec + .sec { padding-top: 0; }
+.head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+.head h2 { font-size: 28px; letter-spacing: -.5px; }
+.head .sub { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.more { font-size: 14px; color: var(--body); }
+.more:hover { color: var(--wine); }
+
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.tile { position: relative; background: var(--surface); border-radius: 8px; height: 220px; padding: 20px; overflow: hidden; display: block; transition: background .2s; }
+.tile:hover { background: var(--surface-2); }
+.tile b { font-size: 19px; display: block; }
+.tile span { font-size: 13px; color: var(--muted); }
+.tile img { position: absolute; right: 12px; bottom: 0; height: 160px; width: auto; max-width: 60%; object-fit: contain; object-position: bottom; }
+.tile .code { position: absolute; left: 20px; bottom: 16px; font-size: 12px; color: var(--wine); font-weight: 700; }
+
+/* placeholder for images still to come */
+.ph { border: 2px dashed var(--ph); border-radius: 8px; background: repeating-linear-gradient(45deg, transparent 0 10px, rgba(154, 145, 139, .08) 10px 20px); color: var(--ph); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px; padding: 16px; font-size: 13px; }
+.ph b { font-size: 15px; color: var(--body); }
+.deep .ph { border-color: #6E6064; color: var(--deep-muted); }
+.deep .ph b { color: var(--deep-text); }
+
+.promo { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 14px; }
+.promo .ph { height: 180px; }
+
+/* B2B band */
+.deep { background: var(--deep); color: var(--deep-text); }
+.b2b .in { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) auto; gap: 40px; align-items: center; padding-block: 56px; }
+.b2b .k { color: var(--gold); font-size: 13px; letter-spacing: 3px; font-weight: 700; margin-bottom: 10px; }
+.b2b h2 { font-size: 30px; line-height: 1.3; color: #FFFFFF; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.step { border: 1px solid #4D4246; border-radius: 8px; padding: 18px; }
+.step i { font-style: normal; color: var(--gold); font-weight: 700; font-size: 12px; letter-spacing: 1px; }
+.step b { display: block; font-size: 16px; margin: 6px 0 2px; color: #FFFFFF; }
+.step span { font-size: 13px; color: var(--deep-muted); }
+.b2b .cta { text-align: center; }
+.b2b .cta p { font-size: 13px; color: var(--deep-muted); margin-top: 10px; }
+.b2b .cases { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.b2b .cases .ph { height: 120px; }
+
+/* product cards */
+.grid { display: grid; gap: 18px; }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.card { display: block; min-width: 0; }
+.card .img { aspect-ratio: 4 / 5; max-width: 100%; background: var(--surface); border-radius: 6px; display: flex; align-items: flex-end; justify-content: center; padding: 16px 0 12px; overflow: hidden; }
+.card .img img { height: 88%; width: auto; max-width: 86%; object-fit: contain; object-position: bottom; transition: transform .3s; }
+.card:hover .img img { transform: translateY(-4px); }
+.card .nm { font-size: 14px; line-height: 1.45; margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.9em; }
+.card .pr { margin-top: 4px; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .pr em { font-style: normal; color: var(--sale); margin-right: 6px; }
+.card .pr s { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+.card .tag { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 3px; background: var(--surface-2); color: var(--wine); font-weight: 700; margin-top: 6px; }
+.prem { padding-block: 72px; }
+.prem .head h2 { color: #FFFFFF; }
+.prem .head .sub, .prem .more { color: var(--deep-muted); }
+.prem .card .img { background: var(--deep-2); }
+.prem .card .nm { color: var(--deep-text); }
+.prem .card .pr { color: #FFFFFF; }
+.prem .card .pr s { color: var(--deep-muted); }
+.prem .card .tag { background: #4A3A3F; color: var(--gold); }
+
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tabs button { font-size: 14px; padding: 7px 16px; border-radius: 20px; border: 1px solid var(--line); background: #FFFFFF; color: var(--body); }
+.tabs button[aria-selected="true"] { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+/* store */
+.store { background: var(--surface); }
+.store .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-block: 64px; }
+.store .ph { height: 300px; }
+.store h2 { font-size: 28px; margin: 8px 0 12px; }
+.store p { font-size: 15px; color: var(--body); line-height: 1.9; }
+.store .row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+.tel { user-select: all; font-weight: 700; color: var(--ink); }
+
+footer { background: var(--ink); color: #BDB3AD; font-size: 13px; line-height: 1.9; }
+footer .in { padding-block: 40px 48px; display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+footer b { color: #FFFFFF; }
+
+/* mobile quote bar */
+.mbar { display: none; }
+.toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); background: var(--ink); color: #FFFFFF; padding: 12px 18px; border-radius: 6px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 50; max-width: calc(100% - 32px); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 1080px) {
+  .util .txt { display: none; }
+  .gnb { gap: 20px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .b2b .in { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .hd .in { height: auto; flex-wrap: wrap; gap: 10px 16px; padding-block: 10px; }
+  .logo img { height: 22px; }
+  .gnb { order: 3; flex-basis: 100%; overflow-x: auto; gap: 18px; scrollbar-width: none; }
+  .util .btn { display: none; }
+  .hero .in { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
+  .kpi { margin-bottom: 8px; }
+  .slide .in { min-height: 0; padding-bottom: 0; }
+  .lineup img { height: calc(var(--h) * .62); }
+  .tile span:not(.code) { display: block; max-width: 55%; }
+  .ctl .in { padding-top: 0; }
+  .hero .ctas { padding-bottom: 16px; }
+  .ctl { position: static; padding-block: 10px; background: var(--surface); }
+  .ctl .count { display: none; }
+  .lineup { height: 260px; }
+  .tiles { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 10px; }
+  .tile { flex: 0 0 46%; scroll-snap-align: start; height: 160px; }
+  .tile img { height: 110px; }
+  .promo { grid-template-columns: minmax(0, 1fr); }
+  .scroller { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; }
+  .scroller .card { flex: 0 0 44%; scroll-snap-align: start; }
+  .steps, .b2b .cases { grid-template-columns: minmax(0, 1fr); }
+  .store .in { grid-template-columns: minmax(0, 1fr); }
+  .sec, .prem { padding-block: 48px; }
+  .mbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--ink); color: #FFFFFF; align-items: center; justify-content: space-between; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); font-size: 14px; }
+  body { padding-bottom: 64px; }
+  .toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<style>
+/* ===== hero v2 · 배너 캐러셀 연출 (5 slides) =====
+   VOICE  매장 쇼윈도처럼 화려하지만 상품 사진이 주인공
+   IDEA   슬라이드마다 다른 '진열 조명' 테마, 사진은 원본 그대로
+   PICTURE 실제 상품 사진 + 배경 효과(Canvas·그라데이션·광선)
+   LAYOUT 원본 5:7 그리드·높이 유지, 모바일 1열 */
+.hero.hx { --hx-ease: cubic-bezier(.2, .75, .25, 1); }
+.hx .slide { position: relative; overflow: hidden; isolation: isolate; }
+.hx .slide .in { position: relative; z-index: 2; }
+.hx-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.hx-par { position: absolute; inset: -16px; }
+.hx-par > * { position: absolute; }
+.hx-grad { inset: -12%; }
+.hx-cv { inset: 0; width: 100%; height: 100%; display: block; }
+.hx-fg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; display: block; }
+.hx-copy { position: relative; z-index: 2; min-width: 0; }
+/* 왼쪽 줄 맞춤: 큰 제목 첫 글자의 실제 시작점에 작은 글씨·설명·버튼을 맞춤(값은 JS가 글꼴로 계산) */
+.hx-copy .hx-script { margin-left: var(--ink-s, 0px); } .hx-copy .eyebrow { margin-left: var(--ink-e, 0px); } .hx-copy .lead { margin-left: var(--ink-l, 0px); } .hx-copy .ctas { margin-left: var(--ink-b, 0px); }
+.hx-stage { position: relative; height: 440px; min-width: 0; perspective: 1100px; }
+.hx-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hx-fx > * { position: absolute; }
+.hx-grp { position: absolute; left: 0; right: 0; top: 0; bottom: 32px; z-index: 1; display: flex; align-items: flex-end; justify-content: center; transform-style: preserve-3d; }
+.hx-ph { position: relative; flex: none; transform: rotate(var(--r, 0deg)); transform-origin: 50% 100%; }
+.hx-rise, .hx-fl { position: relative; }
+.hx-img { display: block; height: 300px; width: auto; max-width: none; -webkit-user-drag: none; user-select: none; filter: drop-shadow(0 18px 16px rgba(40, 24, 10, .26)); }
+
+/* 입장 애니메이션: 슬라이드가 활성화될 때마다 .play 재부여로 다시 재생 */
+.hero.hx-on .slide:not(.play) .hx-e,
+.hero.hx-on .slide:not(.play) .hx-rise { opacity: 0; }
+.hero.hx-on .slide.play .hx-e { animation: hxUp .8s var(--hx-ease) var(--d, 0ms) both; }
+.hero.hx-on .slide.play .hx-rise { animation: hxRise 1.05s cubic-bezier(.25, .8, .3, 1) var(--d, 0ms) both; }
+.hero.hx-on .slide.play .hx-fl { animation: hxFloat var(--fd, 3.4s) ease-in-out var(--fo, 0s) infinite; }
+.hero.hx-on .slide.play .hx-bg { animation: hxZoom .85s cubic-bezier(.2, .7, .2, 1) both; }
+.hero.hx-on .slide .in { transition: transform .7s var(--hx-ease), opacity .7s ease; }
+.hero.hx-on .slide:not(.is-active) .in { transform: scale(.94); opacity: .4; }
+.hero.hx-on .slide .hx-bg { transition: opacity .7s ease; }
+.hero.hx-on .slide:not(.is-active) .hx-bg { opacity: .6; }
+.hero.hx-on .slide:not(.play) .hx-bg *, .hero.hx-on .slide:not(.play) .hx-fx * { animation-play-state: paused; }
+@keyframes hxUp { from { opacity: 0; transform: translateY(26px); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes hxRise { 0% { opacity: 0; transform: translateY(130px); } 50% { opacity: 1; } 58% { transform: translateY(-12px); } 76% { transform: translateY(4px); } 90% { transform: translateY(-1.5px); } 100% { opacity: 1; transform: none; } }
+@keyframes hxFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes hxZoom { from { transform: scale(1.14); } to { transform: none; } }
+@keyframes hxFlow { 0% { transform: translate3d(-3%, -2%, 0) scale(1.02); } 100% { transform: translate3d(3%, 2%, 0) scale(1.06); } }
+@keyframes hxSpin { to { transform: rotate(360deg); } }
+.hx-w { display: inline-block; }
+
+/* h1 핵심 단어 금빛 shimmer */
+.hx-kw { --k1: #8d5c15; --k2: #f3d48a;
+  background: linear-gradient(100deg, var(--k1) 0%, var(--k1) 34%, var(--k2) 48%, var(--k1) 62%, var(--k1) 100%) 0 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  background-position: 0% 0; }
+.hero.hx-on .slide.play .hx-kw { animation: hxShim 1.2s ease-in-out calc(var(--d, 0ms) + .7s) 1 both; }
+.slide.dark .hx-kw { --k1: #e8c27a; --k2: #fff7dc; }
+@keyframes hxShim { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+.hx-pulse { display: inline-block; }
+.hero.hx-on .slide.play .hx-pulse { animation: hxShim 1.2s ease-in-out calc(var(--d, 0ms) + .7s) 1 both, hxBeat 1.6s ease-in-out calc(var(--d, 0ms) + .7s) 2; }
+@keyframes hxBeat { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(214, 150, 40, 0)); } 45% { transform: scale(1.08); filter: drop-shadow(0 0 10px rgba(214, 150, 40, .55)); } }
+
+/* 주 버튼: 맥동 글로우 */
+.hx .btn.hx-cta { position: relative; overflow: hidden; isolation: isolate; --glow: 140, 43, 62; }
+.hx .slide.dark .btn.hx-cta { --glow: 226, 186, 112; }
+.hx .btn.hx-cta { box-shadow: 0 6px 18px rgba(var(--glow), .25); }
+.hero.hx-on .slide.play .btn.hx-cta { animation: hxUp .8s var(--hx-ease) var(--d, 0ms) both, hxGlow 2.4s ease-in-out calc(var(--d, 0ms) + .9s) infinite; }
+@keyframes hxGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(var(--glow), .5), 0 6px 18px rgba(var(--glow), .25); } 60% { box-shadow: 0 0 0 12px rgba(var(--glow), 0), 0 8px 28px rgba(var(--glow), .5); } }
+
+/* 트랙: transform으로 이동(앞뒤 복제 슬라이드), 세로 스크롤은 브라우저에 맡김 */
+.hx .slides { overflow: hidden; scroll-snap-type: none; touch-action: pan-y; }
+.hx-track { display: flex; width: 100%; will-change: transform; }
+.hx-track > .slide { flex: 0 0 100%; }
+.hero.hx-drag .slides { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.hx-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 배너 탭 바: 위쪽 2px 진행 바 + 번호 + 짧은 제목. 밝은·어두운 배너에 맞춰 색 전환 */
+.hero.hx { --c-ink: #1E1B1C; --c-line: rgba(30, 27, 28, .16); --c-fill: var(--wine); --c-stop: rgba(30, 27, 28, .42); --c-glass: rgba(255, 255, 255, .62); --c-bd: rgba(30, 27, 28, .12); }
+.hero.hx[data-tone="dark"] { --c-ink: #FBF6EE; --c-line: rgba(255, 255, 255, .2); --c-fill: var(--gold); --c-stop: rgba(255, 255, 255, .5); --c-glass: rgba(20, 14, 16, .32); --c-bd: rgba(255, 255, 255, .26); }
+.hx .ctl .in { justify-content: center; align-items: center; gap: 14px; }
+.hx-tabs { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
+.hx .ctl .hx-tabs button { position: relative; display: block; width: 44px; height: 28px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; opacity: .6; transition: opacity .25s ease, width .35s ease; }
+.hx .ctl .hx-tabs button::before, .hx .ctl .hx-tabs button i { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; }
+.hx .ctl .hx-tabs button::before { background: var(--c-line); transition: background-color .3s; }
+.hx .ctl .hx-tabs button i { background: var(--c-fill); transform: scaleX(0); transform-origin: 0 50%; transition: background-color .3s; }
+.hx .ctl .hx-tabs button:hover { opacity: .9; }
+.hx .ctl .hx-tabs button[aria-current="true"] { opacity: 1; width: 64px; }
+.hero.hx-paused .ctl .hx-tabs button i { background: var(--c-stop); }
+.hx .ctl .hx-pause { pointer-events: auto; width: 34px; height: 34px; margin-left: 6px; border-radius: 50%; padding: 0; background: var(--c-glass); color: var(--c-ink); border: 1px solid var(--c-bd); box-shadow: none; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .25s, color .3s, border-color .3s; }
+.hx .ctl button svg, .hx-arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hx .ctl button svg .f { fill: currentColor; stroke: none; }
+.hx .ctl :focus-visible, .hx-arrow:focus-visible { outline: 2px solid var(--c-fill); outline-offset: 3px; }
+
+/* 좌우 화살표: 배너 양옆 가운데, 평소 반투명 → hover 시 또렷 */
+.hx-arrow { position: absolute; top: 50%; z-index: 5; width: 52px; height: 52px; margin-top: -26px; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--c-glass); color: var(--c-ink); border: 1px solid var(--c-bd); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
+  opacity: .35; transition: opacity .3s ease, transform .3s ease, background-color .3s, color .3s; }
+/* 좌우 화살표: 예전 위치보다 60px씩 바깥으로, 화면 가장자리에서는 최소 20px */
+.hx-prev { left: max(20px, calc((100% - 1280px) / 2 - 116px)); }
+.hx-next { right: max(20px, calc((100% - 1280px) / 2 - 116px)); }
+.hero.hx:hover .hx-arrow, .hx-arrow:focus-visible { opacity: 1; }
+.hx-arrow:hover { transform: scale(1.06); }
+.hx-arrow svg { width: 22px; height: 22px; }
+
+/* 1 · b2b 샴페인 */
+.s-b2b .hx-grad { background: radial-gradient(ellipse 48% 60% at 78% 30%, rgba(255, 234, 186, .95), rgba(255, 234, 186, 0) 70%), radial-gradient(ellipse 50% 60% at 18% 92%, rgba(228, 200, 152, .55), rgba(228, 200, 152, 0) 70%), linear-gradient(100deg, #F7F2EA 0%, #EFE4D3 60%, #EADBC3 100%); animation: hxFlow 16s ease-in-out infinite alternate; }
+.s-b2b .hx-rays { inset: 0; background: repeating-conic-gradient(from 196deg at 88% -12%, rgba(255, 252, 240, 0) 0deg 5deg, rgba(255, 250, 232, .5) 5deg 7deg, rgba(255, 252, 240, 0) 7deg 12deg); -webkit-mask: linear-gradient(200deg, #000 10%, transparent 70%); mask: linear-gradient(200deg, #000 10%, transparent 70%); animation: hxRays 7s ease-in-out infinite alternate; }
+@keyframes hxRays { from { opacity: .45; } to { opacity: 1; } }
+.s-b2b .hx-glow { left: 50%; bottom: 0; width: 760px; height: 420px; margin-left: -380px; background: radial-gradient(closest-side, rgba(255, 240, 205, .9), rgba(255, 228, 170, .35) 55%, rgba(255, 228, 170, 0)); }
+.s-b2b .hx-img { filter: drop-shadow(0 18px 14px rgba(90, 60, 20, .24)) }
+
+/* 2 · gift 크리스마스 */
+.s-gift { background: #071317; }
+.s-gift .hx-grad { background: radial-gradient(ellipse 55% 50% at 80% 100%, rgba(150, 18, 38, .6), rgba(150, 18, 38, 0) 72%), radial-gradient(ellipse 45% 55% at 8% 0%, rgba(22, 96, 66, .55), rgba(22, 96, 66, 0) 72%), radial-gradient(ellipse 35% 35% at 62% 22%, rgba(214, 170, 82, .16), rgba(214, 170, 82, 0) 72%), linear-gradient(180deg, #06111a 0%, #0a1f1c 46%, #2c0a15 100%); animation: hxFlow 18s ease-in-out infinite alternate; }
+.hx-tree { right: max(4px, calc((100% - 1280px) / 2 - 40px)); bottom: 34px; height: min(80%, 430px); width: auto; filter: drop-shadow(0 0 22px rgba(255, 206, 112, .3)); }
+.hx-tree .hx-tl { animation: hxTw 1.8s ease-in-out calc(var(--k) * 130ms) infinite; }
+.hx-tree .hx-tglow { transform-box: view-box; transform-origin: 110px 40px; animation: hxStarGlow 2.6s ease-in-out infinite; }
+.hx-tree .hx-trays { transform-box: view-box; transform-origin: 110px 40px; animation: hxSpin 16s linear infinite; }
+@keyframes hxTw { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+@keyframes hxStarGlow { 0%, 100% { opacity: .65; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.12); } }
+.hx-snow { left: 0; right: 0; bottom: 16px; height: 64px; }
+.hx-snow svg { display: block; width: 100%; height: 100%; }
+.hx-lights { left: 0; top: 10px; overflow: visible; }
+.hx-bulb .hx-bh { opacity: .25; animation: hxBulbH 2.4s ease-in-out calc(var(--k) * 120ms) infinite; }
+.hx-bulb .hx-bb { animation: hxBulb 2.4s ease-in-out calc(var(--k) * 120ms) infinite; }
+@keyframes hxBulb { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes hxBulbH { 0%, 100% { opacity: .1; } 50% { opacity: .9; } }
+.hx-orn { top: 18px; left: var(--x, 50%); width: 30px; margin-left: -15px; transform-origin: 50% 0; animation: hxSwing var(--sw, 3s) ease-in-out infinite alternate; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .45)); }
+.hx-orn i { display: block; width: 1px; height: var(--l, 40px); margin: 0 auto; background: linear-gradient(#d8b465, #8a6a2a); }
+.hx-orn svg { display: block; margin-top: -1px; }
+@keyframes hxSwing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.s-gift .hx-halo { left: 50%; bottom: 6px; width: 700px; height: 540px; margin-left: -350px; background: radial-gradient(closest-side, rgba(255, 216, 140, .62), rgba(255, 168, 76, .24) 46%, rgba(255, 168, 76, 0) 76%); animation: hxHalo 4.2s ease-in-out infinite; }
+@keyframes hxHalo { 0%, 100% { opacity: .78; transform: scale(.96); } 50% { opacity: 1; transform: scale(1.04); } }
+.s-gift .hx-img { filter: drop-shadow(0 20px 18px rgba(0, 0, 0, .5)) drop-shadow(0 0 22px rgba(255, 196, 110, .28)); }
+.hx-script { margin: 0 0 8px; font-family: 'Segoe Script', 'Brush Script MT', 'Snell Roundhand', 'Apple Chancery', 'URW Chancery L', cursive; font-size: clamp(26px, 3vw, 38px); line-height: 1.15; font-weight: 400; letter-spacing: .5px;
+  background: linear-gradient(100deg, #c38a2a 0%, #f7d98c 30%, #fff4cf 46%, #e3b04f 62%, #b07a20 100%) 0 0 / 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(255, 198, 96, .35)); background-position: 0% 0; }
+.hero.hx-on .slide.play .hx-script { animation: hxWrite 1.3s ease var(--d, 0ms) both, hxShim 1.4s ease-in-out 1.1s 1 both; }
+@keyframes hxWrite { from { opacity: .2; clip-path: inset(-20% 100% -20% 0); } to { opacity: 1; clip-path: inset(-20% -5% -20% 0); } }
+
+/* 3 · premium: 호텔 라운지·명품 매장. 깊은 와인색→검정, 금빛 빛줄기·후광·바닥 반사, 금 장식선 */
+.s-premium { background: #090706; }
+/* 배경은 거의 검정(따뜻한 흑갈색) — 와인과 경쟁하지 않게 색을 빼고, 빛은 와인 뒤에만 */
+.s-premium .hx-grad { background:
+    radial-gradient(ellipse 45% 60% at 70% 50%, rgba(120, 84, 44, .22), rgba(120, 84, 44, 0) 70%),
+    radial-gradient(ellipse 40% 50% at 20% 20%, rgba(90, 64, 36, .14), rgba(90, 64, 36, 0) 70%),
+    linear-gradient(105deg, #070605 0%, #15100c 45%, #0d0a08 70%, #050403 100%);
+  animation: hxFlow 22s ease-in-out infinite alternate; }
+.s-premium .hx-vig { inset: 0; background: radial-gradient(ellipse 85% 95% at 55% 50%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .55) 100%); }
+.s-premium .hx-velvet { inset: 0; background: linear-gradient(115deg, rgba(220, 180, 110, 0) 36%, rgba(230, 190, 120, .05) 47%, rgba(220, 180, 110, 0) 58%) 0 0 / 240% 100%; animation: hxVelvet 18s ease-in-out infinite alternate; }
+/* 금색 장식선: 얇은 테두리 + 네 귀퉁이 꺾쇠 + 위아래 가운데 작은 마름모 */
+.hx-frame { inset: 32px; border: 1px solid rgba(214, 178, 112, .18); }
+.hx-frame::before { content: ""; position: absolute; inset: -5px; --c: rgba(232, 198, 128, .75);
+  background: linear-gradient(var(--c), var(--c)) 0 0 / 44px 1.5px, linear-gradient(var(--c), var(--c)) 0 0 / 1.5px 44px,
+    linear-gradient(var(--c), var(--c)) 100% 0 / 44px 1.5px, linear-gradient(var(--c), var(--c)) 100% 0 / 1.5px 44px,
+    linear-gradient(var(--c), var(--c)) 0 100% / 44px 1.5px, linear-gradient(var(--c), var(--c)) 0 100% / 1.5px 44px,
+    linear-gradient(var(--c), var(--c)) 100% 100% / 44px 1.5px, linear-gradient(var(--c), var(--c)) 100% 100% / 1.5px 44px;
+  background-repeat: no-repeat; }
+.hx-frame::after { content: ""; position: absolute; left: 50%; top: -4px; width: 7px; height: 7px; margin-left: -3.5px; transform: rotate(45deg); background: #e2c07e; box-shadow: 0 0 8px rgba(240, 200, 120, .6); }
+/* 와인 위 금빛 빛줄기(여러 갈래) · 와인 뒤 후광 · 바닥 반사광 */
+.hx-shafts { left: 50%; top: -200px; width: 1100px; height: calc(100% + 200px); margin-left: -550px;
+  background: repeating-conic-gradient(from 160deg at 50% 0, rgba(255, 222, 150, 0) 0deg 5deg, rgba(255, 214, 140, .07) 5deg 6.4deg, rgba(255, 222, 150, 0) 6.4deg 11deg);
+  -webkit-mask: radial-gradient(ellipse 50% 100% at 50% 0, #000 30%, transparent 88%); mask: radial-gradient(ellipse 50% 100% at 50% 0, #000 30%, transparent 88%);
+  animation: hxShaft 8s ease-in-out infinite alternate; }
+@keyframes hxShaft { from { opacity: .4; } to { opacity: 1; } }
+.hx-niche { left: -70px; right: -70px; top: 0; bottom: 72px; border-radius: 50% 50% 0 0 / 34% 34% 0 0; overflow: hidden;
+  background: radial-gradient(ellipse 85% 80% at 50% 40%, #FFF4DC 0%, #F6DEAE 34%, #E2BC7E 60%, #B98C52 84%, #8A6234 100%);
+  box-shadow: inset 0 0 0 1px rgba(236, 202, 132, .7), inset 0 0 0 6px rgba(20, 14, 10, .55), inset 0 0 0 7px rgba(236, 202, 132, .35), 0 0 60px rgba(240, 196, 120, .18); }
+.hx-niche::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 250, 236, .35), rgba(255, 250, 236, 0) 40%); animation: hxBreath 7s ease-in-out infinite; }
+.hx-aura { left: 50%; bottom: 40px; width: 640px; height: 480px; margin-left: -320px; background: radial-gradient(closest-side, rgba(255, 216, 146, .5), rgba(222, 168, 86, .2) 48%, rgba(214, 160, 80, 0)); animation: hxHalo 7s ease-in-out infinite; }
+.hx-floor { left: -70px; right: -70px; bottom: 0; height: 72px; background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(255, 222, 160, .3), rgba(255, 222, 160, 0)); }
+.hx-floor::before { content: ""; position: absolute; left: 4%; right: 4%; top: 0; height: 1px; background: linear-gradient(90deg, rgba(232, 196, 120, 0), rgba(240, 206, 136, .7), rgba(232, 196, 120, 0)); }
+.s-premium .hx-beam { background: linear-gradient(180deg, rgba(255, 228, 170, .5), rgba(240, 196, 120, .12) 62%, rgba(240, 196, 120, 0)); }
+/* 강조 글자: 진한 금 → 샴페인 금 그라데이션, 천천히 빛이 흐름 */
+.s-premium .hx-kw { background-image: linear-gradient(100deg, #b4863a 0%, #e8c780 16%, #fff3d4 30%, #d9b066 44%, #a5762b 60%, #edd08e 78%, #c4954a 100%); filter: drop-shadow(0 0 14px rgba(230, 180, 90, .25)); }
+.hero.hx-on .s-premium.play .hx-kw { animation: hxShim 4.5s ease-in-out calc(var(--d, 0ms) + .7s) infinite alternate; }
+.s-premium .eyebrow { color: #dcbb76; }
+.s-premium h1 { text-shadow: 0 2px 24px rgba(0, 0, 0, .45); }
+@keyframes hxVelvet { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+.hx-beam { left: 50%; top: -150px; width: 600px; height: calc(100% + 150px); margin-left: -300px; background: linear-gradient(180deg, rgba(255, 238, 200, .5), rgba(255, 226, 170, .12) 62%, rgba(255, 226, 170, 0)); clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%); filter: blur(8px); }
+.hx-pool { left: 50%; bottom: 8px; width: 560px; height: 76px; margin-left: -280px; background: radial-gradient(closest-side, rgba(255, 228, 176, .42), rgba(255, 228, 176, 0)); }
+.hero.hx-on .slide:not(.play) .hx-beam, .hero.hx-on .slide:not(.play) .hx-pool { opacity: 0; }
+.hero.hx-on .slide.play .hx-beam, .hero.hx-on .slide.play .hx-pool { animation: hxFlicker 1.7s linear .15s both, hxBreath 5s ease-in-out 1.9s infinite; }
+@keyframes hxFlicker { 0% { opacity: 0; } 6% { opacity: .8; } 9% { opacity: .05; } 14% { opacity: .9; } 17% { opacity: .15; } 24% { opacity: .65; } 27% { opacity: .1; } 40%, 100% { opacity: 1; } }
+@keyframes hxBreath { 0%, 100% { opacity: 1; } 50% { opacity: .84; } }
+.s-premium .hx-img { filter: drop-shadow(0 16px 16px rgba(30, 16, 4, .45)) drop-shadow(0 2px 3px rgba(30, 16, 4, .35));
+  -webkit-box-reflect: below 0 linear-gradient(transparent 76%, rgba(255, 255, 255, .26)); } /* 바닥에 살짝 비치는 반사 */
+
+/* 4 · deal 밝은 골드 */
+.s-deal .hx-grad { background: radial-gradient(ellipse 55% 70% at 72% 55%, rgba(255, 248, 222, .95), rgba(255, 240, 200, 0) 70%), radial-gradient(ellipse 40% 50% at 10% 10%, rgba(255, 226, 150, .6), rgba(255, 226, 150, 0) 70%), linear-gradient(100deg, #F6E5C1 0%, #EDD39C 55%, #E4C283 100%); animation: hxFlow 15s ease-in-out infinite alternate; }
+.hx-sunglow { left: 50%; top: 50%; width: 640px; height: 640px; margin: -320px 0 0 -320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 252, 236, .95), rgba(255, 236, 180, .4) 50%, rgba(255, 236, 180, 0)); }
+.hx-sun { left: 50%; top: 50%; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .6) 0deg 5deg, rgba(255, 255, 255, 0) 5deg 15deg); -webkit-mask: radial-gradient(closest-side, #000 14%, rgba(0, 0, 0, .5) 42%, transparent 72%); mask: radial-gradient(closest-side, #000 14%, rgba(0, 0, 0, .5) 42%, transparent 72%); animation: hxSpin 40s linear infinite; }
+.s-deal .hx-img { filter: drop-shadow(0 18px 14px rgba(110, 70, 10, .28)) }
+
+/* 4 · whisky 스피릿: 프리미엄처럼 차분한 스포트라이트(짙은 에스프레소·호박색) */
+/* 4 · whisky 스피릿 — 시안 A 미드나잇 네이비: 남색 배경 + 은빛 조명, 위스키 호박색이 돋보이게 */
+.s-whisky .hx-grad { background: radial-gradient(ellipse 50% 70% at 70% 45%, rgba(46, 86, 140, .45), rgba(46, 86, 140, 0) 70%), radial-gradient(ellipse 45% 60% at 12% 95%, rgba(24, 48, 90, .55), rgba(24, 48, 90, 0) 70%), linear-gradient(105deg, #060D18 0%, #0E1E36 48%, #0A1628 72%, #050A13 100%); animation: hxFlow 18s ease-in-out infinite alternate; }
+.s-whisky .hx-velvet { inset: 0; background: radial-gradient(ellipse 85% 95% at 55% 50%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .5) 100%); }
+.hx-backlight { left: -160px; right: -160px; top: -90px; bottom: 20px; background: radial-gradient(ellipse 50% 55% at 50% 48%, rgba(224, 238, 255, .78) 0%, rgba(168, 200, 238, .42) 38%, rgba(90, 130, 190, .12) 62%, rgba(80, 120, 180, 0) 78%); animation: hxBreath 6s ease-in-out infinite; }
+/* 위에서 내려오는 빛: 경계 없이 번지는 원뿔 2겹 + 광원 빛무리. 아래로 갈수록 자연스럽게 사라짐 */
+.hx-silverbeam { left: 50%; top: -160px; width: 900px; height: calc(100% + 160px); margin-left: -450px; filter: blur(14px);
+  background: conic-gradient(at 50% 0, rgba(220, 234, 255, 0) 0deg 158deg, rgba(214, 230, 252, .16) 164deg, rgba(232, 242, 255, .48) 175deg, rgba(244, 249, 255, .6) 180deg, rgba(232, 242, 255, .48) 185deg, rgba(214, 230, 252, .16) 196deg, rgba(220, 234, 255, 0) 202deg 360deg);
+  -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .85) 50%, rgba(0, 0, 0, .4) 82%, transparent 100%); mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .85) 50%, rgba(0, 0, 0, .4) 82%, transparent 100%);
+  animation: hxBreath 7s ease-in-out infinite; }
+.hx-silverbeam::before { content: ""; position: absolute; inset: 0; background: conic-gradient(at 50% 0, rgba(200, 220, 250, 0) 0deg 146deg, rgba(200, 220, 250, .12) 166deg, rgba(210, 228, 252, .18) 180deg, rgba(200, 220, 250, .12) 194deg, rgba(200, 220, 250, 0) 214deg 360deg); }
+.hx-silverbeam::after { content: ""; position: absolute; left: 50%; top: 100px; width: 360px; height: 180px; margin-left: -180px; border-radius: 50%; background: radial-gradient(closest-side, rgba(244, 249, 255, .75), rgba(220, 234, 255, .25) 55%, rgba(220, 234, 255, 0)); }
+.hx-icefloor { left: 0; right: 0; bottom: 0; height: 72px; background: radial-gradient(ellipse 50% 80% at 50% 0, rgba(200, 222, 250, .22), rgba(200, 222, 250, 0)); }
+.hx-icefloor::before { content: ""; position: absolute; left: 4%; right: 4%; top: 0; height: 1px; background: linear-gradient(90deg, rgba(200, 222, 250, 0), rgba(220, 234, 255, .7), rgba(200, 222, 250, 0)); }
+.s-whisky .eyebrow { color: #E3B56E; }
+.s-whisky .lead { color: #D9E0E8; }
+.s-whisky .hx-kw { background-image: linear-gradient(100deg, #C9873A 0%, #F4C98A 30%, #FFE9C4 46%, #D9984A 62%, #C9873A 100%); }
+.slide.dark.s-whisky .btn:not(.ghost) { background: #E0A65C; color: #1A1206; }
+.hx .slide.dark.s-whisky .btn.hx-cta { --glow: 224, 166, 92; }
+.s-whisky .hx-img { filter: drop-shadow(0 16px 16px rgba(0, 0, 0, .55)); }
+
+/* 5 · event 행사 와인(검정 선물세트): 차가운 펄 그레이 + 샴페인 빛 */
+.s-event .hx-grad { background: radial-gradient(ellipse 48% 60% at 78% 28%, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 70%), radial-gradient(ellipse 50% 60% at 16% 92%, rgba(214, 192, 152, .4), rgba(214, 192, 152, 0) 70%), linear-gradient(100deg, #F1F2F3 0%, #E0E4E7 58%, #CDD3D8 100%); animation: hxFlow 16s ease-in-out infinite alternate; }
+.s-event .hx-rays { inset: 0; background: repeating-conic-gradient(from 196deg at 88% -12%, rgba(255, 255, 255, 0) 0deg 5deg, rgba(255, 255, 255, .55) 5deg 7deg, rgba(255, 255, 255, 0) 7deg 12deg); -webkit-mask: linear-gradient(200deg, #000 10%, transparent 70%); mask: linear-gradient(200deg, #000 10%, transparent 70%); animation: hxRays 7s ease-in-out infinite alternate; }
+.s-event .hx-glow { left: 50%; bottom: 0; width: 760px; height: 420px; margin-left: -380px; background: radial-gradient(closest-side, rgba(255, 255, 255, .95), rgba(240, 228, 204, .4) 55%, rgba(240, 228, 204, 0)); }
+.s-event .hx-img { filter: drop-shadow(0 22px 18px rgba(20, 24, 30, .26)); }
+
+/* 데스크톱 배치: [문구 + 사진] 묶음을 화면 가운데로, 좌우 여백 같게 · 사진 바닥선 = 버튼 아래선(모든 배너 같은 높이) */
+@media (min-width: 761px) {
+  .hx .slide { display: flex; flex-direction: column; }
+  /* 배치 규칙(5개 배너 공통): 내용 영역 = 두 화살표 사이. 화살표 위치 = max(20px, (화면폭-1280px)/2 - 116px), 폭 52px.
+     글자 시작점 = 왼쪽 화살표 끝 + 60px, 와인 묶음(아치·트리 등 장식 포함) 오른쪽 끝 = 오른쪽 화살표 앞 60px.
+     좁은 화면에서는 와인 묶음이 먼저 작아짐(JS fitPhotos) */
+  .hx .slide .in { flex: 1 0 auto; width: 100%; max-width: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 72px;
+    padding-inline: max(calc(max(20px, (100% - 1280px) / 2 - 116px) + 132px), calc((100% - 1120px) / 2)); }
+  /* 덩어리(글자+와인) 폭 = 최대 1120px로 고정, 두 화살표 사이 가운데. 화살표 안쪽 최소 80px(화살표 폭 52 + 80 = 132).
+     글자 시작선 = 덩어리 왼쪽 끝(5개 배너 동일), 와인 묶음 = 덩어리 오른쪽 끝, 사이 간격 72px. 좁으면 와인부터 작아짐 */
+  .s-premium .hx-shafts { left: -70px; right: -70px; width: auto; margin-left: 0; }
+  .hx-copy { flex: 0 0 auto; width: min(560px, 52%); }
+  .hx-copy .lead { max-width: 27em; } /* 설명 글: 길면 단어 단위로 2줄 */
+  .hx-stage { flex: 0 0 auto; }
+  .hx-grp, .s-gift .hx-grp { bottom: 72px; }
+  .hx-pool { bottom: 50px; }
+  .hx .ctl { bottom: 28px; }
+  .hx-tree { bottom: 138px; } /* 트리 화분 바닥 = 와인 바닥선(620px 배너에서 아래로부터 138px) */
+}
+
+@media (max-width: 760px) {
+  .hx-stage { height: 260px; }
+  .hx-grp, .s-gift .hx-grp { bottom: 18px; }
+  .hx-tree { height: 200px; bottom: 22px; right: 2px; }
+  .hx-beam { width: 340px; margin-left: -170px; }
+  .hx-pool { width: 320px; margin-left: -160px; }
+  .hx-frame { inset: 22px; }
+  .hx-shafts { width: 640px; margin-left: -320px; }
+  .hx-aura { width: 380px; height: 300px; margin-left: -190px; bottom: 10px; }
+  .hx-floor { left: 2%; right: 2%; height: 18px; }
+  .hx-backlight { left: 4%; right: 4%; bottom: 10px; }
+  .hx-silverbeam { width: 520px; margin-left: -260px; filter: blur(10px); }
+  .hx-icefloor { left: 2%; right: 2%; height: 18px; }
+  .hx-niche { left: 6%; right: 6%; bottom: 18px; }
+  .hx-sun { width: 640px; height: 640px; margin: -320px 0 0 -320px; }
+  .hx-sunglow { width: 400px; height: 400px; margin: -200px 0 0 -200px; }
+  .s-gift .hx-halo { width: 400px; height: 320px; margin-left: -200px; }
+  .s-b2b .hx-glow, .s-event .hx-glow, .hx-amber { width: 420px; height: 280px; margin-left: -210px; }
+  .hero.hx[data-tone] { --c-ink: #1E1B1C; --c-line: rgba(30, 27, 28, .16); --c-fill: var(--wine); --c-stop: rgba(30, 27, 28, .42); --c-glass: #FFFFFF; --c-bd: rgba(30, 27, 28, .12); }
+  .hx-arrow { display: none; }
+  .hx .ctl { padding-block: 10px 12px; }
+  .hx .ctl .in { align-items: center; gap: 10px; }
+  .hx-tabs { flex: 1; gap: 6px; }
+  .hx .ctl .hx-tabs button, .hx .ctl .hx-tabs button[aria-current="true"] { flex: 1; width: auto; min-width: 0; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero.hx * { animation: none !important; }
+  .hero.hx .slides { scroll-behavior: auto; }
+}
+</style>
+<style>html,body{margin:0;padding:0;overflow:hidden}</style></head><body><section class="hero" aria-roledescription="carousel" aria-label="메인 배너">
+  <div class="slides" id="slides" tabindex="0"></div>
+  <div class="ctl"><div class="in">
+    <button type="button" id="prev" aria-label="이전 배너">‹</button>
+    <div class="dots" id="dots"></div>
+    <button type="button" id="next" aria-label="다음 배너">›</button>
+    <button type="button" id="pause" aria-label="자동 넘김 멈춤">❚❚</button>
+    <span class="count" id="count">1 / 5</span>
+  </div></div>
+</section><script src="carousel.js?v=20261203-27"></script></body></html>
