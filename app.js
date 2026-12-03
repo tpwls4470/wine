@@ -76,7 +76,7 @@ if (!location.search || new URLSearchParams(location.search).has('product')) {
     fitBanner();
     new ResizeObserver(fitBanner).observe(banner);
   }, {once:true});
-  heroFrame.src = 'hero/index.html?v=20261203-36';
+  heroFrame.src = 'hero/index.html?v=20261203-37';
 }
 
 const priceCheck=(p,v)=>v==='all'||v==='under30'&&p.price>0&&p.price<=30000||v==='30to50'&&p.price>30000&&p.price<=50000||v==='50to100'&&p.price>50000&&p.price<=100000||v==='over100'&&p.price>100000;

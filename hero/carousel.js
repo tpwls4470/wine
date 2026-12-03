@@ -642,7 +642,7 @@ const BANNERS = [
     items: [{ name: '루이 로드레 크리스탈 로제 Louis Roederer Cristal Rose', img: 'img/p_cristalrose_fix.webp' }, { name: '돔 페리뇽 빈티지 2015 Dom Perignon Vintage 2015', img: 'img/p_domperignon.png' }, { name: '샤또 마고 2015 Chateau Margaux 2015', img: 'img/p_margaux2015.png' }] },
   { key: 'whisky', eyebrow: 'SPIRITS', title: '싱글몰트부터 블렌디드까지,<br>위스키 200여 종',
     lead: '글렌피딕, 맥캘란, 발렌타인. 선물용 케이스 상품도 함께 준비했습니다.', cta: '위스키 보기 →', todo: '위스키(201)', cta2: '스피릿 전체', todo2: '스피릿(200)',
-    items: [{ name: '글렌피딕 18년 Glenfiddich 18 Years Old', img: 'img/w_glenfiddich18.png' }, { name: "발렌타인 21년 Ballantine's 21 Years Old", img: 'img/w_ballantines21.png' }, { name: '맥캘란 12년 쉐리 오크 The Macallan 12 Sherry Oak', img: 'img/macallan-12-hero.webp' }] },
+    items: [{ name: '글렌피딕 18년 Glenfiddich 18 Years Old', img: 'img/w_glenfiddich18.png' }, { name: "발렌타인 21년 Ballantine's 21 Years Old", img: 'img/w_ballantines21.png' }, { name: '맥캘란 12년 쉐리 오크 The Macallan 12 Sherry Oak', img: 'assets/hero/macallan-12-hero.webp' }] },
   { key: 'event', eyebrow: '기업 선물 · 행사 · 웨딩', title: '행사 와인,<br>수량과 예산만 알려주세요',
     lead: '2,000여 종 셀렉션에서 담당자가 용도에 맞는 추천 리스트와 견적서를 보내드립니다.', cta: '견적 요청하기 →', todo: '견적 요청(502)', cta2: '선물세트 보기', todo2: '선물세트(302)',
     items: [{ name: '아트 인 더 글라스 와인 선물세트 Art in the Glass Gift Set', img: 'img/e_giftset_art_open.webp' }, { name: '프랑수아 마르트노 샤블리·피노 누아 2본 선물세트 Francois Martenot Gift Set', img: 'img/e_giftset_duo.webp' }] }

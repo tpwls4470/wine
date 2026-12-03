@@ -700,3 +700,11 @@ footer .footer-company .escrow .social { justify-content: flex-end; }
 #business .steps li { border-color: var(--line); }
 #business .steps p, #business .business-bottom { color: #655b55; }
 #business .gold, #business .steps span, #business .business-bottom a { color: var(--wine); }
+
+.purpose-copy small { text-align: right; }
+.finder-actions { display: grid; gap: 8px; justify-self: end; }
+.finder-actions .btn { min-height: 42px; padding: 9px 16px; gap: 12px; }
+.finder-actions .finder-reset { background: #eee6de; border-color: #d8cabd; color: #57443b; }
+.finder-actions .finder-reset:hover { background: #e2d4c8; }
+@media (max-width: 1050px) { .finder-actions { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .finder-actions { justify-self: stretch; } }
