@@ -1,0 +1,631 @@
+[
+  {
+    "id": "1000003402",
+    "name": "[2022] 안티노리 티냐넬로 2022 Antinori Tignanello",
+    "source": "https://s3.amazonaws.com/thewinespies-production/uploads/product/bottle_image/9223-3c58419edf9cb616f9ddc920ba82fb549ee6e24a/bottle_image.jpg",
+    "foregroundRatio": 0.6544,
+    "inputSize": [
+      354,
+      1392
+    ],
+    "bounds": [
+      0,
+      0,
+      354,
+      1212
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000003791",
+    "name": "프란지아 화이트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003791/image/main/1000003791_main_039.jpg",
+    "foregroundRatio": 0.5664,
+    "inputSize": [
+      297,
+      383
+    ],
+    "bounds": [
+      0,
+      0,
+      297,
+      373
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000003467",
+    "name": "오초아 8A 크리안자 Ochoa 8A Crianza",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003467/image/main/1000003467_main_04.jpg",
+    "foregroundRatio": 0.1914,
+    "inputSize": [
+      113,
+      440
+    ],
+    "bounds": [
+      4,
+      24,
+      111,
+      307
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000002957",
+    "name": "클라랑델 시네마 에디션 Clarendelle Cinema Edition",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002957/image/main/1000002957_main_020.jpg",
+    "foregroundRatio": 0.1701,
+    "inputSize": [
+      375,
+      441
+    ],
+    "bounds": [
+      132,
+      21,
+      244,
+      417
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001998",
+    "name": "로케이션즈 캘리포니아 레드 Locations CA Red (California)",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001998/image/main/1000001998_main_04.jpg",
+    "foregroundRatio": 0.6395,
+    "inputSize": [
+      149,
+      440
+    ],
+    "bounds": [
+      6,
+      6,
+      143,
+      434
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000000696",
+    "name": "오린 스위프트 블랭크 스테어 Orin Swift Blank Stare 2023",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000696/image/main/1000000696_main_095.png",
+    "foregroundRatio": 0.7123,
+    "inputSize": [
+      137,
+      432
+    ],
+    "bounds": [
+      0,
+      0,
+      137,
+      432
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000000316",
+    "name": "팔메이어 에스테이트 샤도네이 2021 Pahlmeyer Estate Chardonnay",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000316/image/main/1000000316_main_012.png",
+    "foregroundRatio": 0.6508,
+    "inputSize": [
+      123,
+      432
+    ],
+    "bounds": [
+      0,
+      0,
+      123,
+      396
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004137",
+    "name": "류쿠아와모리 잔파 프리미엄 코슈",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004137/image/main/1000004137_main_02.jpg",
+    "foregroundRatio": 0.4883,
+    "inputSize": [
+      158,
+      418
+    ],
+    "bounds": [
+      21,
+      16,
+      136,
+      405
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000002034",
+    "name": "화요 적마에디션 한정판",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002034/image/main/1000002034_main_068.jpg",
+    "foregroundRatio": 0.1907,
+    "inputSize": [
+      357,
+      440
+    ],
+    "bounds": [
+      124,
+      40,
+      246,
+      427
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001317",
+    "name": "몬테알반 미니 데낄라",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001317/image/main/1000001317_main_07.jpg",
+    "foregroundRatio": 0.2456,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      49,
+      23,
+      296,
+      423
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001307",
+    "name": "그레이 구스 씨트론 미니 보드카",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001307/image/main/1000001307_main_023.jpg",
+    "foregroundRatio": 0.1711,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      114,
+      2,
+      262,
+      421
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001298",
+    "name": "페트론 실버 미니 데낄라",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001298/image/main/1000001297_main_01.jpg",
+    "foregroundRatio": 0.274,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      139,
+      33,
+      318,
+      425
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001283",
+    "name": "사우자 골드 데낄라",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001283/image/main/1000001283_main_081.jpg",
+    "foregroundRatio": 0.1891,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      58,
+      38,
+      270,
+      422
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001273",
+    "name": "앱솔루트 보드카 미니",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001273/image/main/1000001273_main_094.jpg",
+    "foregroundRatio": 0.2011,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      53,
+      58,
+      284,
+      423
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001265",
+    "name": "미라클 XO 4 Miracle 미니",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001265/image/main/1000001265_main_025.jpg",
+    "foregroundRatio": 0.5006,
+    "inputSize": [
+      276,
+      450
+    ],
+    "bounds": [
+      22,
+      21,
+      264,
+      427
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001256",
+    "name": "루이스 로얄 미니",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001256/image/main/1000001256_main_080.jpg",
+    "foregroundRatio": 0.4815,
+    "inputSize": [
+      303,
+      450
+    ],
+    "bounds": [
+      26,
+      50,
+      280,
+      429
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000000990",
+    "name": "류쿠아와모리 잔파 블랙",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000990/image/main/1000000990_main_080.jpg",
+    "foregroundRatio": 0.4842,
+    "inputSize": [
+      148,
+      412
+    ],
+    "bounds": [
+      17,
+      19,
+      128,
+      393
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000003929",
+    "name": "올드파 18년 스카치위스키",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003929/image/main/1000003929_main_064.jpg",
+    "foregroundRatio": 0.4646,
+    "inputSize": [
+      246,
+      450
+    ],
+    "bounds": [
+      34,
+      34,
+      218,
+      430
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001578",
+    "name": "발렌타인 글렌버기 12년",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001578/image/main/1000001578_main_015.jpg",
+    "foregroundRatio": 0.5916,
+    "inputSize": [
+      273,
+      440
+    ],
+    "bounds": [
+      12,
+      22,
+      264,
+      423
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001362",
+    "name": "람베이 싱글몰트 아이리쉬 위스키(품절)",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001362/image/main/1000001362_main_056.jpg",
+    "foregroundRatio": 0.3567,
+    "inputSize": [
+      248,
+      440
+    ],
+    "bounds": [
+      54,
+      25,
+      193,
+      397
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000002266",
+    "name": "레몬주스 Lemon Juice",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002266/image/main/1000002266_main_060.jpg",
+    "foregroundRatio": 0.5294,
+    "inputSize": [
+      205,
+      440
+    ],
+    "bounds": [
+      28,
+      9,
+      173,
+      420
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004298",
+    "name": "[2021] 샤또 푸에슈오 떼뜨 드 벨리에 루즈 세트 Chateau Puech-Haut Tete de Belier Rouge Set <프랑스 랑그독 컬트 와인>",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004298/image/main/1000004292_main_015.jpg",
+    "foregroundRatio": 0.2457,
+    "inputSize": [
+      277,
+      435
+    ],
+    "bounds": [
+      15,
+      45,
+      253,
+      416
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004277",
+    "name": "[2024] 까사 솔리스 리제르바 2본 세트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004277/image/main/1000004277_main_014.jpg",
+    "foregroundRatio": 0.4422,
+    "inputSize": [
+      303,
+      415
+    ],
+    "bounds": [
+      15,
+      34,
+      291,
+      381
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004253",
+    "name": "프랑스 보르도, 오메독 2본세트 2호 France Bordeaux, Haut-Medoc Set",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004253/image/main/1000004253_main_047.jpg",
+    "foregroundRatio": 0.4969,
+    "inputSize": [
+      321,
+      440
+    ],
+    "bounds": [
+      9,
+      28,
+      318,
+      440
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004192",
+    "name": "까사 팔메라 2본 세트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004192/image/main/1000004192_main_03.png",
+    "foregroundRatio": 0.4866,
+    "inputSize": [
+      311,
+      411
+    ],
+    "bounds": [
+      18,
+      17,
+      305,
+      399
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004164",
+    "name": "W3. 프랑스 보르도 2본입 세트 2호",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004164/image/main/1000001180_main_060.png",
+    "foregroundRatio": 0.5541,
+    "inputSize": [
+      294,
+      407
+    ],
+    "bounds": [
+      6,
+      31,
+      289,
+      405
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001231",
+    "name": "마우로 벨리오 랑게 네비올로 안젤로 + 마우로 벨리오 바롤로 2본세트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001231/image/main/1000001231_main_027.png",
+    "foregroundRatio": 0.4496,
+    "inputSize": [
+      323,
+      440
+    ],
+    "bounds": [
+      22,
+      11,
+      306,
+      398
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001185",
+    "name": "마츠 4종 시리즈세트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001185/image/main/1000001185_main_031.jpg",
+    "foregroundRatio": 0.5793,
+    "inputSize": [
+      488,
+      401
+    ],
+    "bounds": [
+      106,
+      3,
+      488,
+      385
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001161",
+    "name": "벨라, 벨라 리베라 델 두에로 1본 악세서리세트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001161/image/main/1000001161_main_072.jpg",
+    "foregroundRatio": 0.2844,
+    "inputSize": [
+      294,
+      440
+    ],
+    "bounds": [
+      18,
+      16,
+      281,
+      407
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001127",
+    "name": "바니타, 바니타 프리미티보 디 만두리아 Vanita, Vanita Primitivo di Manduria",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001127/image/main/1000001127_main_048.jpg",
+    "foregroundRatio": 0.2281,
+    "inputSize": [
+      343,
+      387
+    ],
+    "bounds": [
+      112,
+      37,
+      332,
+      370
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001103",
+    "name": "[0000] 칠레 엘 토키 2본세트 El Toqui Set",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001103/image/main/1000001103_main_083.jpg",
+    "foregroundRatio": 0.6118,
+    "inputSize": [
+      323,
+      440
+    ],
+    "bounds": [
+      19,
+      8,
+      308,
+      435
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001085",
+    "name": "[2016] 자비에르 비뇽 샤토네프 뒤 파프 1본입 CDP",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001085/image/main/1000001085_main_0100.jpg",
+    "foregroundRatio": 0.5087,
+    "inputSize": [
+      308,
+      449
+    ],
+    "bounds": [
+      83,
+      39,
+      301,
+      444
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001051",
+    "name": "뷸러 세트 Buehler Set",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001051/image/main/1000001051_main_012.png",
+    "foregroundRatio": 0.3222,
+    "inputSize": [
+      368,
+      418
+    ],
+    "bounds": [
+      155,
+      49,
+      350,
+      404
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001752",
+    "name": "리델 파토마노 시리즈 까베르네 메를로 레드 와인 글라스 RIEDEL Fatto A Mano Cabernet/Merlot White 다크 블루",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001752/image/main/1000001752_main_089.jpg",
+    "foregroundRatio": 0.0366,
+    "inputSize": [
+      260,
+      440
+    ],
+    "bounds": [
+      59,
+      47,
+      196,
+      415
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000003975",
+    "name": "부케흐 XO",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003975/image/main/1000003975_main_018.jpg",
+    "foregroundRatio": 0.6892,
+    "inputSize": [
+      397,
+      286
+    ],
+    "bounds": [
+      0,
+      0,
+      367,
+      282
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000000802",
+    "name": "랑디 디지이어.품절",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000802/image/main/1000000802_main_063.jpg",
+    "foregroundRatio": 0.4637,
+    "inputSize": [
+      186,
+      409
+    ],
+    "bounds": [
+      30,
+      15,
+      158,
+      397
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000000764",
+    "name": "엘라 엑스오 ELLA X.O -품절",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000764/image/main/1000000764_main_0100.jpg",
+    "foregroundRatio": 0.1811,
+    "inputSize": [
+      440,
+      324
+    ],
+    "bounds": [
+      47,
+      45,
+      217,
+      308
+    ],
+    "status": "ready"
+  }
+]

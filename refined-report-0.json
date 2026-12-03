@@ -1,0 +1,631 @@
+[
+  {
+    "id": "1000003447",
+    "name": "반피 로사 리갈 브라케토 다퀴 Banfi ROSA REGALE Brachettod’Acqui",
+    "source": "https://banfiusa.com/wp-content/uploads/2022/06/Rosa-Regale_Red_750ml-scaled.png",
+    "foregroundRatio": 0.6276,
+    "inputSize": [
+      534,
+      1743
+    ],
+    "bounds": [
+      0,
+      2,
+      534,
+      1743
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000003799",
+    "name": "바론 드 세냑 세미 스위트 레드 Baron de Senac",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003799/image/main/1000003799_main_013.jpg",
+    "foregroundRatio": 0.4991,
+    "inputSize": [
+      113,
+      440
+    ],
+    "bounds": [
+      3,
+      5,
+      112,
+      438
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000003573",
+    "name": "비냐란자 레드",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003573/image/main/1000003573_main_048.jpg",
+    "foregroundRatio": 0.4489,
+    "inputSize": [
+      182,
+      420
+    ],
+    "bounds": [
+      38,
+      0,
+      143,
+      420
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000003045",
+    "name": "[2022] 씨 체인지 소비뇽블랑 Sea Change Sauvignon Blanc",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003045/image/main/1000003045_main_093.jpg",
+    "foregroundRatio": 0.5882,
+    "inputSize": [
+      134,
+      440
+    ],
+    "bounds": [
+      13,
+      15,
+      121,
+      440
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000002002",
+    "name": "로케이션즈 프랑스 로제 Locations F Rose (France)",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002002/image/main/1000002002_main_012.jpg",
+    "foregroundRatio": 0.6277,
+    "inputSize": [
+      150,
+      440
+    ],
+    "bounds": [
+      6,
+      7,
+      143,
+      434
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000000840",
+    "name": "플뢰르 드 미라발 로제 Fleur de Miraval / Jolie-Pitt & Perrin",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000840/image/main/1000000840_main_027.jpg",
+    "foregroundRatio": 0.19,
+    "inputSize": [
+      277,
+      361
+    ],
+    "bounds": [
+      148,
+      21,
+      233,
+      341
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000000363",
+    "name": "벵기 스카웃츠 아너 나파 밸리 레드 세트 2021 Venge Scouts Honor Napa Valley Red",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000363/image/main/1000000363_main_082.png",
+    "foregroundRatio": 0.2083,
+    "inputSize": [
+      368,
+      412
+    ],
+    "bounds": [
+      125,
+      28,
+      352,
+      381
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004143",
+    "name": "더 컵,ザ カツプ 사케 젠니혼 청주,보통주-가센(佳撰)",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004143/image/main/1000004143_main_034.jpg",
+    "foregroundRatio": 0.9107,
+    "inputSize": [
+      146,
+      316
+    ],
+    "bounds": [
+      1,
+      0,
+      146,
+      311
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000003842",
+    "name": "글렌 리벳 15년 미니",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003842/image/main/1000001339_main_036.jpg",
+    "foregroundRatio": 0.2041,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      29,
+      29,
+      281,
+      423
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001339",
+    "name": "글렌 리벳 15년 미니",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001339/image/main/1000001339_main_036.jpg",
+    "foregroundRatio": 0.2041,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      29,
+      29,
+      281,
+      423
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001309",
+    "name": "앱솔루트 씨트론 미니 보드카",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001309/image/main/1000001309_main_067.jpg",
+    "foregroundRatio": 0.2215,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      25,
+      37,
+      280,
+      424
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001301",
+    "name": "앱솔루트 어피치 미니",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001301/image/main/1000001301_main_062.jpg",
+    "foregroundRatio": 0.1981,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      27,
+      61,
+      283,
+      423
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001285",
+    "name": "[품절] 파이어볼 미니 리큐르",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001285/image/main/1000001285_main_021.jpg",
+    "foregroundRatio": 0.2267,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      179,
+      42,
+      332,
+      396
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001275",
+    "name": "디플로마티코 레제르바 익스클루시바 미니",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001275/image/main/1000001275_main_060.jpg",
+    "foregroundRatio": 0.2199,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      155,
+      37,
+      307,
+      428
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001267",
+    "name": "타카 애플 보드카 미니",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001267/image/main/1000001267_main_095.jpg",
+    "foregroundRatio": 0.1871,
+    "inputSize": [
+      440,
+      440
+    ],
+    "bounds": [
+      74,
+      29,
+      283,
+      428
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001258",
+    "name": "미라클 XO 1 미니",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001258/image/main/1000001258_main_077.jpg",
+    "foregroundRatio": 0.4271,
+    "inputSize": [
+      284,
+      450
+    ],
+    "bounds": [
+      38,
+      20,
+      261,
+      416
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000000994",
+    "name": "류쿠아와모리 잔파 화이트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000994/image/main/1000000994_main_015.jpg",
+    "foregroundRatio": 0.4841,
+    "inputSize": [
+      142,
+      418
+    ],
+    "bounds": [
+      14,
+      19,
+      128,
+      404
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004365",
+    "name": "죠니워커 (조니워커) 블루 레이블 2027 양띠에디션",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004365/image/main/1000004365_main_093.png",
+    "foregroundRatio": 0.3042,
+    "inputSize": [
+      222,
+      395
+    ],
+    "bounds": [
+      130,
+      22,
+      222,
+      395
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001632",
+    "name": "맥캘란(맥켈란) 200주년 타임스페이스 마스터리",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001632/image/main/1000001632_main_038.jpg",
+    "foregroundRatio": 0.2785,
+    "inputSize": [
+      584,
+      452
+    ],
+    "bounds": [
+      153,
+      51,
+      461,
+      406
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001448",
+    "name": "발렌타인 싱글 몰트 글렌버기 15년 Ballantine’S Single Malt Glenburgie 15",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001448/image/main/1000001448_main_09.jpg",
+    "foregroundRatio": 0.4468,
+    "inputSize": [
+      295,
+      440
+    ],
+    "bounds": [
+      32,
+      48,
+      261,
+      418
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000002298",
+    "name": "라임주스 Lime Juice",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000002298/image/main/1000002298_main_046.jpg",
+    "foregroundRatio": 0.3528,
+    "inputSize": [
+      248,
+      440
+    ],
+    "bounds": [
+      67,
+      8,
+      186,
+      427
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004301",
+    "name": "프랑수아 샤블리,피노누아 2본세트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004301/image/main/1000001233_main_017.jpg",
+    "foregroundRatio": 0.4414,
+    "inputSize": [
+      322,
+      440
+    ],
+    "bounds": [
+      12,
+      34,
+      312,
+      409
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004281",
+    "name": "프랑스 명품 3호 세트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004281/image/magnify/1000004281_magnify_088.jpg",
+    "foregroundRatio": 0.4537,
+    "inputSize": [
+      299,
+      408
+    ],
+    "bounds": [
+      13,
+      28,
+      288,
+      375
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004261",
+    "name": "[2017] 샤또 뒤클뤼조 1입 세트 Chateau Ducluzeau Set",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004261/image/main/1000004261_main_040.jpg",
+    "foregroundRatio": 0.2135,
+    "inputSize": [
+      358,
+      402
+    ],
+    "bounds": [
+      120,
+      35,
+      344,
+      376
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004196",
+    "name": "프랑스 루아르 2본 세트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004196/image/main/1000004196_main_067.png",
+    "foregroundRatio": 0.4522,
+    "inputSize": [
+      297,
+      410
+    ],
+    "bounds": [
+      7,
+      22,
+      288,
+      367
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000004167",
+    "name": "W7. 샤또 보르도 특선 1호",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000004167/image/main/1000001189_main_042.jpg",
+    "foregroundRatio": 0.425,
+    "inputSize": [
+      326,
+      440
+    ],
+    "bounds": [
+      20,
+      15,
+      313,
+      380
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001978",
+    "name": "W8. 프랑스 랑그독 특선 1호 <파레 뒤몽 피노누아 + 도멘 게이다, 비오니에>",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001978/image/main/1000001978_main_084.png",
+    "foregroundRatio": 0.4188,
+    "inputSize": [
+      310,
+      411
+    ],
+    "bounds": [
+      15,
+      33,
+      298,
+      402
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001199",
+    "name": "바타시올로, 랑게 로쏘 Batasiolo, Langhe Rosso",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001199/image/main/1000001199_main_033.jpg",
+    "foregroundRatio": 0.2807,
+    "inputSize": [
+      294,
+      436
+    ],
+    "bounds": [
+      21,
+      23,
+      288,
+      436
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001165",
+    "name": "바타시올로, 바롤로 1본 악세사리세트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001165/image/main/1000001165_main_093.jpg",
+    "foregroundRatio": 0.2816,
+    "inputSize": [
+      290,
+      440
+    ],
+    "bounds": [
+      15,
+      18,
+      289,
+      440
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001135",
+    "name": "[2019] 오린 스위프트, 파피용 + 자페라노 글라스 1본세트",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001135/image/main/1000001135_main_035.jpg",
+    "foregroundRatio": 0.4044,
+    "inputSize": [
+      258,
+      432
+    ],
+    "bounds": [
+      15,
+      0,
+      252,
+      432
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001107",
+    "name": "카브릴로, 나파밸리 까베르네 쇼비뇽 1입세트 Cabrillo, Cabernet Sauvignon",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001107/image/main/1000001107_main_029.jpeg",
+    "foregroundRatio": 0.3651,
+    "inputSize": [
+      199,
+      440
+    ],
+    "bounds": [
+      11,
+      41,
+      183,
+      431
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001089",
+    "name": "펠릭스 솔리스, 깔리자 레드 MST 세트 Caliza Red MST Set",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001089/image/main/1000001089_main_012.png",
+    "foregroundRatio": 0.1839,
+    "inputSize": [
+      299,
+      418
+    ],
+    "bounds": [
+      181,
+      28,
+      273,
+      355
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001057",
+    "name": "안델루나 1300 레드와인 세트 Andeluna, 1300 Redwine Set",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001057/image/main/1000001057_main_05.jpg",
+    "foregroundRatio": 0.3743,
+    "inputSize": [
+      322,
+      401
+    ],
+    "bounds": [
+      110,
+      47,
+      310,
+      388
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000001913",
+    "name": "발베니 21 Balvenie 21 Year Old PortWood Finish Balvenie Single Malt",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000001913/image/main/1000001913_main_073.jpg",
+    "foregroundRatio": 0.4842,
+    "inputSize": [
+      317,
+      440
+    ],
+    "bounds": [
+      42,
+      42,
+      283,
+      380
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000003991",
+    "name": "드세이XO",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000003991/image/main/1000003991_main_048.jpg",
+    "foregroundRatio": 0.7395,
+    "inputSize": [
+      419,
+      400
+    ],
+    "bounds": [
+      3,
+      7,
+      415,
+      395
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000000806",
+    "name": "헤네시 3L 품절",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000806/image/main/1000000806_main_071.jpg",
+    "foregroundRatio": 0.3015,
+    "inputSize": [
+      249,
+      440
+    ],
+    "bounds": [
+      62,
+      0,
+      174,
+      423
+    ],
+    "status": "ready"
+  },
+  {
+    "id": "1000000780",
+    "name": "몽테스큐 프리빌리지(품절)",
+    "source": "https://godomall-storage.cdn-nhncommerce.com/f2390fcb8688e69e15ca665c6cfec637/goods/1000000780/image/main/1000000780_main_046.jpg",
+    "foregroundRatio": 0.4246,
+    "inputSize": [
+      260,
+      370
+    ],
+    "bounds": [
+      21,
+      23,
+      243,
+      364
+    ],
+    "status": "ready"
+  }
+]
