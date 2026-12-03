@@ -1,4 +1,5 @@
 name: Restore product silhouettes
+# Reviewed revisions preserve full packaging and retain transparent packshots.
 on:
   push:
     paths: ['.github/workflows/restore-silhouettes.yml']
