@@ -796,8 +796,7 @@
   },
   {
     "id": "1000001632",
-    "status": "repaired",
-    "method": "preserved-packaging"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000001612",
@@ -960,7 +959,7 @@
   {
     "id": "1000004255",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000004235",
@@ -994,7 +993,7 @@
   {
     "id": "1000001151",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001129",
@@ -1003,17 +1002,17 @@
   {
     "id": "1000001113",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001095",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001073",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001053",
@@ -1044,7 +1043,7 @@
   {
     "id": "1000003991",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000003971",
@@ -1057,8 +1056,7 @@
   },
   {
     "id": "1000000800",
-    "status": "repaired",
-    "method": "restored-silhouette"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000000784",
@@ -1733,7 +1731,7 @@
   {
     "id": "1000001697",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001507",
@@ -1918,8 +1916,7 @@
   },
   {
     "id": "1000001356",
-    "status": "repaired",
-    "method": "preserved-packaging"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000001331",
@@ -2015,7 +2012,7 @@
   {
     "id": "1000004279",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000004260",
@@ -2058,7 +2055,7 @@
   {
     "id": "1000001135",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001117",
@@ -2082,7 +2079,7 @@
   {
     "id": "1000000388",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000002022",
@@ -2091,7 +2088,7 @@
   {
     "id": "1000001880",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001750",
@@ -2131,7 +2128,7 @@
   {
     "id": "1000000754",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000003447",
@@ -3080,7 +3077,7 @@
   {
     "id": "1000004297",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000004281",
@@ -3105,7 +3102,7 @@
   {
     "id": "1000004167",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000004150",
@@ -3115,7 +3112,7 @@
   {
     "id": "1000001217",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001185",
@@ -3125,7 +3122,7 @@
   {
     "id": "1000001161",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001137",
@@ -3165,8 +3162,7 @@
   },
   {
     "id": "1000001752",
-    "status": "repaired",
-    "method": "restored-silhouette"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000001242",
@@ -3180,7 +3176,7 @@
   {
     "id": "1000003977",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000003961",
@@ -3193,8 +3189,7 @@
   },
   {
     "id": "1000000790",
-    "status": "repaired",
-    "method": "restored-silhouette"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000000774",
@@ -4036,7 +4031,7 @@
   {
     "id": "1000001448",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001431",
@@ -4222,8 +4217,7 @@
   },
   {
     "id": "1000001913",
-    "status": "repaired",
-    "method": "preserved-packaging"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000001754",
@@ -4248,13 +4242,11 @@
   },
   {
     "id": "1000000808",
-    "status": "repaired",
-    "method": "restored-silhouette"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000000792",
-    "status": "repaired",
-    "method": "restored-silhouette"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000000776",
@@ -4262,8 +4254,7 @@
   },
   {
     "id": "1000000758",
-    "status": "repaired",
-    "method": "restored-silhouette"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000000013",
@@ -5098,7 +5089,7 @@
   {
     "id": "1000001450",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001433",
@@ -5209,7 +5200,7 @@
   {
     "id": "1000004286",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000004269",
@@ -5233,12 +5224,12 @@
   {
     "id": "1000004152",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001231",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001193",
@@ -5262,7 +5253,7 @@
   {
     "id": "1000001105",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001089",
@@ -5309,13 +5300,11 @@
   },
   {
     "id": "1000000810",
-    "status": "repaired",
-    "method": "restored-silhouette"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000000794",
-    "status": "repaired",
-    "method": "restored-silhouette"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000000778",
@@ -6129,7 +6118,7 @@
   {
     "id": "1000001578",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001560",
@@ -6263,7 +6252,7 @@
   {
     "id": "1000004301",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000004290",
@@ -6300,12 +6289,12 @@
   {
     "id": "1000001199",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001169",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001149",
@@ -6315,12 +6304,12 @@
   {
     "id": "1000001127",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001109",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001093",
@@ -6354,8 +6343,7 @@
   },
   {
     "id": "1000004013",
-    "status": "repaired",
-    "method": "restored-silhouette"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000003987",
@@ -6371,8 +6359,7 @@
   },
   {
     "id": "1000000798",
-    "status": "repaired",
-    "method": "restored-silhouette"
+    "status": "preserved-reviewed-cutout"
   },
   {
     "id": "1000000782",
@@ -7054,7 +7041,7 @@
   {
     "id": "1000001696",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001506",
@@ -7189,7 +7176,7 @@
   {
     "id": "1000001598",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001582",
@@ -7368,17 +7355,17 @@
   {
     "id": "1000001175",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001155",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001131",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001115",
@@ -7407,7 +7394,7 @@
   {
     "id": "1000002016",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001864",
@@ -7450,7 +7437,7 @@
   {
     "id": "1000000752",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000003434",
@@ -8086,7 +8073,7 @@
   {
     "id": "1000004219",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000004202",
@@ -8257,7 +8244,7 @@
   {
     "id": "1000001574",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001558",
@@ -8306,7 +8293,7 @@
   {
     "id": "1000001346",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001323",
@@ -8415,17 +8402,17 @@
   {
     "id": "1000004183",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000004155",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001233",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001197",
@@ -8447,7 +8434,7 @@
   {
     "id": "1000001107",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000001091",
@@ -8503,12 +8490,12 @@
   {
     "id": "1000000780",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000000764",
     "status": "repaired",
-    "method": "restored-silhouette"
+    "method": "preserved-packaging"
   },
   {
     "id": "1000000015",
