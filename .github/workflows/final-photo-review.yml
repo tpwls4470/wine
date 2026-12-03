@@ -19,19 +19,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pillow
+      - run: pip install pillow requests numpy opencv-python-headless
       - name: Check catalog scripts
         run: |
           node --check app.js
           node --check catalog.js
           node --check catalog-import.js
           node --check photo-overrides.js
+      - run: python scripts/polish_final_sources.py
       - run: python scripts/final_photo_review.py
       - name: Save final photo QA and cache revision
         run: |
           git config user.name "Wine Photo Bot"
           git config user.email "wine-photo@users.noreply.github.com"
-          git add assets/photo-review photo-overrides.js index.html
+          git add assets/cutouts assets/photo-review photo-final-source-report.json photo-overrides.js index.html
           git diff --cached --quiet || git commit -m "Refresh final photo QA and invalidate all revised cutout caches"
           git pull --rebase origin main
           git push

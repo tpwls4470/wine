@@ -11,10 +11,10 @@ for i,id in enumerate(ids):
  draw.text((x+4,y+208),id,fill="#292125")
 sheet.save(root/"assets/photo-review/final-detail-check.jpg",quality=95)
 js=(root/"photo-overrides.js").read_text()
-js=re.sub(r"\.webp(?:\?v=[^']*)?'",".webp?v=20261203-final4'",js)
+js=re.sub(r"\.webp(?:\?v=[^']*)?'",".webp?v=20261203-final5'",js)
 (root/"photo-overrides.js").write_text(js)
 html=(root/"index.html").read_text()
-html=re.sub(r'photo-overrides.js\?v=[^"]+','photo-overrides.js?v=20261203-final4',html)
+html=re.sub(r'photo-overrides.js\?v=[^"]+','photo-overrides.js?v=20261203-final5',html)
 (root/"index.html").write_text(html)
 data=json.loads((root/"photo-processing-report.json").read_text())
 for n in range(0,len(data["sources"]),100):
