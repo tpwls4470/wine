@@ -1,4 +1,5 @@
 name: Final photo review and cache refresh
+# Flatten transparent canvases before edge-mask analysis.
 on:
   push:
     paths: ['.github/workflows/final-photo-review.yml']

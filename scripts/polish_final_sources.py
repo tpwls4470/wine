@@ -5,8 +5,9 @@ root=pathlib.Path(".")
 def get(url):
  r=requests.get(url,timeout=35);r.raise_for_status()
  im=Image.open(io.BytesIO(r.content)).convert("RGBA");im.thumbnail((1400,1900));return im
-def white_mask(im):
- rgb=np.array(im.convert("RGB"));near=(rgb.min(axis=2)>240).astype("uint8")
+def white_mask(im,threshold=240):
+ white=Image.new("RGB",im.size,"white");white.paste(im,mask=im.getchannel("A"))
+ rgb=np.array(white);near=(rgb.min(axis=2)>threshold).astype("uint8")
  n,lab,stats,c=cv2.connectedComponentsWithStats(near,8)
  edge=set(np.unique(lab[0]))|set(np.unique(lab[-1]))|set(np.unique(lab[:,0]))|set(np.unique(lab[:,-1]))
  a=(~np.isin(lab,list(edge-{0}))).astype("uint8")*255
@@ -24,7 +25,7 @@ sources={
 }
 records=[]
 for id,url in sources.items():
- im=get(url);a=white_mask(im)
+ im=get(url);a=white_mask(im,225 if id=="1000001779" else 240)
  assert (np.array(a)>100).mean()<.96,id+" unresolved canvas"
  save(id,im,a);records.append({"id":id,"source":url,"status":"replaced"})
 report=json.loads((root/"photo-processing-report.json").read_text())
@@ -39,6 +40,9 @@ for id in ["1000000754","1000000764"]:
   a=Image.new("L",im.size,0);old=Image.open(root/"assets/cutouts"/(id+".webp")).getchannel("A")
   b=p["bounds"];a.paste(old.resize((b[2]-b[0],b[3]-b[1])),(b[0],b[1]));m=np.array(a)>80
  else:
+  white=Image.new("RGB",im.size,"white");white.paste(im,mask=im.getchannel("A"))
+  bounds=Image.fromarray((np.array(white).min(axis=2)<235).astype("uint8")*255).getbbox()
+  if bounds:im=im.crop(bounds)
   rgb=np.array(im.convert("RGB"));m=rgb.max(axis=2)>48
   # Restrict analysis to the bottle side of this original bottle-and-box photograph.
   m[:,int(im.width*.62):]=False
