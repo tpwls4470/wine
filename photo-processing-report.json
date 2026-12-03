@@ -30606,17 +30606,17 @@
     {
       "id": "1000004380",
       "name": "후안 길 블루",
-      "source": "https://cdn-saas-web-116-121.cdn-nhncommerce.com/iikaja69_godomall_com/data/commonimg/ico_noimg_500.gif",
-      "foregroundRatio": 0.066,
+      "source": "https://cdn.vineshop24.de/media/6e/2d/61/1762428745/1804816-juan-gil-blue-label-dop_10203.jpg?ts=1762428745",
+      "foregroundRatio": 0.2028,
       "inputSize": [
-        178,
-        144
+        1200,
+        1200
       ],
       "bounds": [
-        53,
-        46,
-        126,
-        119
+        444,
+        0,
+        754,
+        1200
       ],
       "status": "ready"
     },
