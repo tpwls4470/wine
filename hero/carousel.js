@@ -13,7 +13,7 @@ const HX = (() => {
   const m = (bt, bx, l, r, b, W, H) => ({ bt, bx, l, r, b, W, H });
   const CFG = {
     b2b: { kw: [], gap: [8, 8], z: [1, 2, 3], M: [m(2160, 0, 52, 673, 2165, 725, 2170), m(1900, 0, 140, 972, 2416, 1000, 2534), m(3293, 3492, 19, 2322, 3505, 2336, 3520)] },
-    whisky: { kw: [], gap: [-4, -14], z: [1, 2, 3], M: [m(1192, 1209, 221, 845, 1348, 1052, 1495), m(2047, 2172, 849, 2358, 2611, 3072, 3072), m(2783, 2813, 1383, 2736, 3566, 4096, 4096)] },
+    whisky: { kw: [], gap: [-4, -14], z: [1, 2, 3], M: [m(1192, 1209, 221, 845, 1348, 1052, 1495), m(2047, 2172, 849, 2358, 2611, 3072, 3072), m(835, 876, 241, 661, 887, 900, 900)] },
     premium: { pad: 70, kw: ['그랑크뤼', '프레스티지'], gap: [-8, -6], z: [1, 2, 3], M: [m(2656, 2956, 105, 1900, 2990, 2000, 3000), m(3000, 0, 2, 932, 3000, 932, 3000), m(2168, 0, 100, 622, 2168, 724, 2172)] },
     gift: { kw: [], gap: [12, 12], z: [1, 2, 3], M: [m(1978, 2134, 404, 1616, 2400, 1792, 2400), m(2288, 0, 497, 1354, 2379, 1792, 2400), m(2220, 0, 478, 1314, 2400, 1792, 2400)] },
     deal: { kw: [], gap: [8, 8], z: [1, 2, 3], M: [] },
@@ -642,7 +642,7 @@ const BANNERS = [
     items: [{ name: '루이 로드레 크리스탈 로제 Louis Roederer Cristal Rose', img: 'img/p_cristalrose_fix.webp' }, { name: '돔 페리뇽 빈티지 2015 Dom Perignon Vintage 2015', img: 'img/p_domperignon.png' }, { name: '샤또 마고 2015 Chateau Margaux 2015', img: 'img/p_margaux2015.png' }] },
   { key: 'whisky', eyebrow: 'SPIRITS', title: '싱글몰트부터 블렌디드까지,<br>위스키 200여 종',
     lead: '글렌피딕, 맥캘란, 발렌타인. 선물용 케이스 상품도 함께 준비했습니다.', cta: '위스키 보기 →', todo: '위스키(201)', cta2: '스피릿 전체', todo2: '스피릿(200)',
-    items: [{ name: '글렌피딕 18년 Glenfiddich 18 Years Old', img: 'img/w_glenfiddich18.png' }, { name: "발렌타인 21년 Ballantine's 21 Years Old", img: 'img/w_ballantines21.png' }, { name: '맥캘란 12년 쉐리 오크 The Macallan 12 Sherry Oak', img: 'img/w_macallan12_fix.webp' }] },
+    items: [{ name: '글렌피딕 18년 Glenfiddich 18 Years Old', img: 'img/w_glenfiddich18.png' }, { name: "발렌타인 21년 Ballantine's 21 Years Old", img: 'img/w_ballantines21.png' }, { name: '맥캘란 12년 쉐리 오크 The Macallan 12 Sherry Oak', img: 'img/macallan-12-hero.webp' }] },
   { key: 'event', eyebrow: '기업 선물 · 행사 · 웨딩', title: '행사 와인,<br>수량과 예산만 알려주세요',
     lead: '2,000여 종 셀렉션에서 담당자가 용도에 맞는 추천 리스트와 견적서를 보내드립니다.', cta: '견적 요청하기 →', todo: '견적 요청(502)', cta2: '선물세트 보기', todo2: '선물세트(302)',
     items: [{ name: '아트 인 더 글라스 와인 선물세트 Art in the Glass Gift Set', img: 'img/e_giftset_art_open.webp' }, { name: '프랑수아 마르트노 샤블리·피노 누아 2본 선물세트 Francois Martenot Gift Set', img: 'img/e_giftset_duo.webp' }] }

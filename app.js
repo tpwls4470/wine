@@ -76,7 +76,7 @@ if (!location.search || new URLSearchParams(location.search).has('product')) {
     fitBanner();
     new ResizeObserver(fitBanner).observe(banner);
   }, {once:true});
-  heroFrame.src = 'hero/index.html?v=20261203-35';
+  heroFrame.src = 'hero/index.html?v=20261203-36';
 }
 
 const priceCheck=(p,v)=>v==='all'||v==='under30'&&p.price>0&&p.price<=30000||v==='30to50'&&p.price>30000&&p.price<=50000||v==='50to100'&&p.price>50000&&p.price<=100000||v==='over100'&&p.price>100000;
@@ -148,7 +148,7 @@ const menuGroups = [
     ['행사 이벤트', board('event')], ['올리브오일', category('007')]
   ]],
   ['프리미엄', 'index.html?category=premium', [
-    ['프리미엄 컬렉션', 'index.html?category=premium'], ['샴페인', category('003')]
+    ['프리미엄 컬렉션', 'index.html?category=premium']
   ]],
   ['기업 · 대량구매', 'index.html?page=business', [
     ['대량구매 상담', category('008')], ['1:1 문의', board('qa')]
