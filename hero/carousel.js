@@ -80,7 +80,8 @@ const HX = (() => {
     const tt = titleHTML(b, cfg, t); t = tt.end + STEP;
     copy += `<h1>${tt.html}</h1><p class="lead hx-e" style="--d:${t}ms">${esc(b.lead)}</p>`; t += STEP;
     const kpiAt = -1;
-    copy += `<div class="ctas"><a href="../index.html?${routes[b.todo.match(/\((\d+)\)$/)[1]]}" target="_parent" class="btn lg hx-cta hx-e" style="--d:${t}ms">${esc(b.cta)}</a><a href="../index.html?${routes[b.todo2.match(/\((\d+)\)$/)[1]]}" target="_parent" class="btn lg ghost hx-e" style="--d:${t + STEP}ms">${esc(b.cta2)}</a></div>`;
+    const primaryLink = b.link || '../index.html?'+routes[b.todo.match(/\((\d+)\)$/)[1]];
+    copy += `<div class="ctas"><a href="${esc(primaryLink)}" target="_parent" class="btn lg hx-cta hx-e" style="--d:${t}ms">${esc(b.cta)}</a><a href="../index.html?${routes[b.todo2.match(/\((\d+)\)$/)[1]]}" target="_parent" class="btn lg ghost hx-e" style="--d:${t + STEP}ms">${esc(b.cta2)}</a></div>`;
     const photos = b.items.map((p, j) => {
       const dl = 250 + j * 140;
       return `<div class="hx-ph" style="z-index:${cfg.z[j] || 1}" data-j="${j}"><div class="hx-rise" style="--d:${dl}ms"><div class="hx-fl" style="--fd:${(3.2 + (j % 3) * .3).toFixed(1)}s;--fo:0s"><img class="hx-img" src="${p.img}" alt="${esc(p.name)}" draggable="false"></div></div></div>`;
@@ -291,7 +292,7 @@ const HX = (() => {
       el, key: b.key, cfg, dark: DARK.has(b.key), timers: [], offT: 0, parApplied: false, fgDirty: false,
       inn: el.querySelector('.in'), copy: el.querySelector('.hx-copy'), stage: el.querySelector('.hx-stage'), grp: el.querySelector('.hx-grp'), parEl: el.querySelector('.hx-par'),
       cv: el.querySelector('.hx-cv'), fg: el.querySelector('.hx-fg'), kpiAt: +el.dataset.kpi,
-      imgs: [...el.querySelectorAll('.hx-ph')].map(ph => ({ ph, el: ph.querySelector('.hx-img'), M: cfg.M[+ph.dataset.j] || null })),
+      imgs: [...el.querySelectorAll('.hx-ph')].map(ph => ({ ph, el: ph.querySelector('.hx-img'), M: b.customImage ? null : cfg.M[+ph.dataset.j] || null, custom: b.customImage })),
       zone: { l: 0, t: 0, r: 0, b: 0 }, geo: { stage: { l: 0, t: 0, r: 1, b: 1 }, cx: 0, cy: 0, beamScale: 1 }, pw: 1, ph: 1
     };
     st.ctx = st.cv.getContext('2d');
@@ -314,6 +315,12 @@ const HX = (() => {
       const pad = st.cfg.pad || 0; // 사진 뒤 장식(아치 등)이 차지하는 좌우 폭
       st.stage.style.marginLeft = st.stage.style.marginRight = pad ? pad + 'px' : '';
       avail = Math.max(120, Math.min(MAXW, inner - st.copy.offsetWidth - (parseFloat(cs.columnGap) || 0) - 2 * pad - 4));
+    }
+    for (const image of st.imgs) {
+      if (image.custom && image.el.naturalHeight) {
+        const w = image.el.naturalWidth, h = image.el.naturalHeight;
+        image.M = m(h,0,0,w,h,w,h);
+      }
     }
     const maxH = st.stage.clientHeight - (mob ? 18 : BASE) - 8;
     // 이미지별 배율: 병 = hb, 세트는 상자 ≤ hb×1.05
@@ -649,4 +656,20 @@ const BANNERS = [
 ];
 
 
-HX.init({banners:BANNERS});
+let managedBanners = BANNERS;
+try {
+  const edits = parent.wineStorefrontContent?.banners || {};
+  const model = parent.WineAdminModel;
+  if (model && Object.keys(edits).length) {
+    managedBanners = BANNERS.filter(item=>!edits[item.key]?.hidden).map((item,index)=>{
+      const edit = edits[item.key] || {};
+      const photo = model.imageUrl(edit.image);
+      const url = model.safeUrl(edit.link);
+      return {...item, order:Number.isFinite(edit.order)?edit.order:index,
+        title: edit.title || item.title, lead:edit.description || item.lead, cta:edit.cta || item.cta,
+        link:url.startsWith('index.html') ? '../'+url : url,
+        customImage:Boolean(photo), items:photo ? [{name:edit.title || item.eyebrow,img:photo}] : item.items};
+    }).sort((a,b)=>a.order-b.order);
+  }
+} catch { /* Standalone hero keeps its default slides. */ }
+HX.init({banners:managedBanners.length ? managedBanners : BANNERS});
