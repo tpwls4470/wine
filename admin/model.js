@@ -39,7 +39,47 @@
     product.old = Number.isSafeInteger(product.old) && product.old >= 0 ? product.old : 0;
     return product;
   }
-  const api={types,typeCodes,statuses,empty,data,esc,safeUrl,imageUrl,validId,ids,mergeProduct};
+  const category = code => 'index.html?category=' + code;
+  const board = name => 'index.html?page=' + name;
+  const menuDefaults = [
+    ['와인', 'index.html?category=001', [
+      ['레드 와인', category('001002'), [
+        ['프랑스','001002001'], ['이탈리아','001002002'], ['미국','001002003'],
+        ['칠레','001002005'], ['스페인','001002004'], ['호주','001002006'],
+        ['아르헨티나','001002008'], ['기타','001002007']
+      ]],
+      ['화이트 와인', category('001004'), [
+        ['뉴질랜드','001004004'], ['프랑스','001004001'], ['미국','001004003'],
+        ['칠레','001004007'], ['이탈리아','001004002'], ['스페인','001004005'], ['기타','001004006']
+      ]],
+      ['샴페인 / 스파클링', category('001005')], ['로제 와인', category('001006')],
+      ['논알콜 / 무알콜', category('001008')], ['주정강화 와인', category('001007')],
+      ['미니와인', category('001009')]
+    ]],
+    ['프리미엄', 'index.html?category=premium', [
+      ['프리미엄 컬렉션', 'index.html?category=premium']
+    ]],
+    ['스피릿', 'index.html?category=002', [
+      ['위스키', category('002')], ['꼬냑', category('009')], ['기타주류', category('004')],
+      ['리큐르', category('004001')], ['중국 · 한국 주류', category('004004')],
+      ['사케', category('004002')], ['미니어처', category('004003')]
+    ]],
+    ['선물 · 행사', 'index.html?category=005', [
+      ['와인 선물세트', category('005')], ['특가 세일 상품', category('006')],
+      ['행사 이벤트', board('event')], ['올리브오일', category('007')]
+    ]],
+    ['기업 · 대량구매', 'index.html?page=business', [
+      ['대량구매 상담', category('008')], ['1:1 문의', board('qa')]
+    ]],
+    ['커뮤니티', 'index.html?page=notice', [
+      ['오시는 길', board('store')],
+      ['회사소개', board('company')],
+      ['공지사항', board('notice')], ['Q&A', board('goodsqa')],
+      ['FAQ', board('faq')], ['행사 이벤트', board('event')], ['1:1 문의', board('qa')]
+    ]]
+  ];
+  
+  const api={menuDefaults,types,typeCodes,statuses,empty,data,esc,safeUrl,imageUrl,validId,ids,mergeProduct};
   if (typeof module === 'object') module.exports = api;
   else window.WineAdminModel = api;
 })();

@@ -63,8 +63,8 @@ function productRows() {
     ${list.length > pageSize ? `<div class="pager">${state.offset ? action('prev','이전') : ''}${Math.floor(state.offset/pageSize)+1} / ${Math.ceil(list.length/pageSize)}${state.offset+pageSize<list.length?action('next','다음'):''}</div>`:''}`;
 }
 function productList() {
-  return `<section class="panel"><div class="top"><h2>전체 상품</h2>${action('new','상품 추가','primary')}</div><div class="toolbar">
-    <input id="search" type="search" placeholder="상품명·상품번호 검색" aria-label="상품 검색" value="${esc(state.query)}">
+  return `<section class="panel"><div class="top"><h2>전체 상품</h2>${action('new','상품 추가','primary')}</div><div class="toolbar product-filters">
+    <label class="field">상품 검색<input id="search" type="search" placeholder="상품명·상품번호 검색" aria-label="상품 검색" value="${esc(state.query)}"></label>
     <label class="field">주류 분류<select id="type-filter">${options({'':'전체',...types},state.type)}</select></label>
     <label class="field">판매 상태<select id="status-filter">${options({'':'전체',...statuses},state.status)}</select></label>
     </div><div id="product-rows">${productRows()}</div></section>`;
@@ -97,11 +97,17 @@ function productForm() {
 function collectionForm(kind,items,fields) {
   const id = items[state.id] ? state.id : Object.keys(items)[0];
   const item = draft()[kind][id] || {};
+  const menu = kind === 'navigation' ? window.WineAdminModel.menuDefaults[Object.keys(navigationKeys).indexOf(id)] : null;
+  const rows = menu ? (item.entries ?? menu[2]).flatMap(([title,url,countries]) => [
+    title + ' | ' + url,
+    ...(countries || []).map(([country,target]) => '> ' + country + ' | ' + (/^\d+$/.test(target) ? 'index.html?category=' + target : target))
+  ]).join('\n') : '';
   return `<section class="panel"><h2>${nav[kind]}</h2><div class="tabbar">${Object.entries(items).map(([key,label])=>action('select',label,key===id?'active':'',key)).join('')}</div>
     <form data-form="${kind}" data-key="${id}" class="form-grid">
-    ${fields.map(name=>field(name,item[name],['description'].includes(name)?'textarea':name==='order'?'number':'text')).join('')}
+    ${fields.map(name=>field(name,item[name] ?? (menu ? {title:menu[0],link:menu[1],order:Object.keys(navigationKeys).indexOf(id)}[name] : undefined),['description'].includes(name)?'textarea':name==='order'?'number':'text')).join('')}
+    ${menu ? `<label class="field full">하위 메뉴<textarea name="entries" rows="11" aria-describedby="menu-format">${esc(rows)}</textarea></label><p class="muted full" id="menu-format">한 줄에 메뉴 이름 | 링크를 입력하세요. 줄 순서대로 표시됩니다. 국가별 하위 링크는 줄 앞에 &gt;를 붙이세요.</p>` : ''}
     ${kind==='banners'?'<label class="field full">배너 상품 이미지 업로드<input type="file" name="upload" accept="image/webp,image/png,image/jpeg"></label><div class="full" id="photo-preview">'+(item.image?`<img class="thumb" src="${esc(imageUrl(item.image,backend.demo))}" alt="배너 이미지">`:'')+'</div>':''}
-    ${kind==='banners'||kind==='home'||kind==='navigation'?check('hidden','홈에서 숨기기',item.hidden):''}
+    ${kind==='banners'||kind==='home'||kind==='navigation'?check('hidden',kind==='navigation'?'상단 메뉴에서 숨기기':'홈에서 숨기기',item.hidden):''}
     ${kind==='home'&&['popular','premium','spirits'].includes(id)?field('productIds',(item.productIds||[]).join(', ')):''}
     <div class="actions full">${submit()}${action('preview-item','미리보기')}</div>
     </form></section>`;
@@ -178,6 +184,21 @@ async function readOther(kind,form,save) {
     if (item.phone && !/^\+?[\d -]{7,20}$/.test(item.phone)) throw new Error('전화번호를 숫자와 하이픈으로 입력해 주세요.');
   }
   if (['banners','pages','navigation'].includes(kind)) item.link = checkedUrl(value(form,'link'),'link');
+  if (kind === 'navigation') {
+    item.entries = [];
+    for (const [index,line] of value(form,'entries').split(/\r?\n/).entries()) {
+      if (!line.trim()) continue;
+      const nested = line.trimStart().startsWith('>');
+      const parts = line.trim().replace(/^>\s*/, '').split('|').map(part=>part.trim());
+      if (parts.length !== 2 || !parts[0] || !parts[1]) throw new Error(`하위 메뉴 ${index+1}번째 줄에 이름과 링크를 입력해 주세요.`);
+      const entry = [parts[0],checkedUrl(parts[1],'link')];
+      if (nested) {
+        const parent = item.entries.at(-1);
+        if (!parent) throw new Error('국가별 링크 위에 하위 메뉴를 입력해 주세요.');
+        (parent[2] ??= []).push(entry);
+      } else item.entries.push(entry);
+    }
+  }
   if (kind === 'banners') {
     item.image = checkedUrl(value(form,'image'),'image',true);
     if (save && form.get('upload')?.size) item.image = await backend.upload(form.get('upload'));
