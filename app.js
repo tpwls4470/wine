@@ -15,8 +15,10 @@ for (const [id, edit] of Object.entries(managedContent.products || {})) {
 }
 function homeItems(key) {
   const ids = managedContent.home?.[key]?.productIds;
-  return (Array.isArray(ids) && ids.length ? ids : defaultHomeIds[key])
+  const featured = catalog.filter(product=>product.featured && managedModel.homeGroup(product)===key).reverse();
+  const selected = (Array.isArray(ids) && ids.length ? ids : defaultHomeIds[key])
     .map(id=>catalog.find(p=>p.id===id)).filter(Boolean);
+  return [...new Map([...featured,...selected].map(product=>[product.id,product])).values()].slice(0,key==='popular'?5:4);
 }
 function applyManagedLayout() {
   for (const key of ['finder','popular','premium','spirits','business']) {
@@ -128,7 +130,7 @@ if (!location.search || new URLSearchParams(location.search).has('product')) {
     fitBanner();
     new ResizeObserver(fitBanner).observe(banner);
   }, {once:true});
-  heroFrame.src = 'hero/index.html?v=admin-1';
+  heroFrame.src = 'hero/index.html?v=admin-2';
   if (['gift','b2b','premium','whisky','event'].every(key=>managedContent.banners?.[key]?.hidden)) heroFrame.style.display = 'none';
 }
 
@@ -170,15 +172,20 @@ document.querySelector('.logo').addEventListener('click', event => {
   history.replaceState(null, '', '#home');
 });
 document.getElementById('reset-filter').onclick=()=>{document.getElementById('wine-finder').reset();document.getElementById('finder-results').hidden=true};
-document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const wines=catalog.filter(p=>['red','white','sparkling','rose','fortified','nonalcohol'].includes(p.type));let items=b.dataset.tab==='under30'?wines.filter(p=>p.price>0&&p.price<=30000):b.dataset.tab==='sparkling'?catalog.filter(p=>p.type==='sparkling'):b.dataset.tab==='sale'?[...wines].sort((a,c)=>(1-c.price/c.old)-(1-a.price/a.old)):Array.isArray(managedContent.home?.popular?.productIds) && managedContent.home.popular.productIds.length ? homeItems('popular') : wines;render('popular-grid',items.slice(0,5));document.getElementById('popular-count').textContent=`${b.textContent} ${items.length}개 상품`});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const wines=catalog.filter(p=>['red','white','sparkling','rose','fortified','nonalcohol'].includes(p.type));let items=b.dataset.tab==='under30'?wines.filter(p=>p.price>0&&p.price<=30000):b.dataset.tab==='sparkling'?catalog.filter(p=>p.type==='sparkling'):b.dataset.tab==='sale'?[...wines].sort((a,c)=>(1-c.price/c.old)-(1-a.price/a.old)):homeItems('popular');render('popular-grid',items.slice(0,5));document.getElementById('popular-count').textContent=`${b.textContent} ${items.length}개 상품`});
 const dialog=document.getElementById('search-dialog');document.getElementById('search-open').onclick=()=>dialog.showModal();document.querySelector('.close-dialog').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});document.getElementById('search-form').onsubmit=e=>{e.preventDefault();const q=document.getElementById('query').value.trim();if(!q)return;dialog.close();location.href='index.html?search='+encodeURIComponent(q)};
 document.querySelector('.mobile-menu').onclick=e=>{const b=e.currentTarget,menu=document.getElementById('mobile-nav');menu.hidden=!menu.hidden;b.setAttribute('aria-expanded',String(!menu.hidden))};document.querySelectorAll('#mobile-nav a').forEach(a=>a.onclick=()=>{document.getElementById('mobile-nav').hidden=true;document.querySelector('.mobile-menu').setAttribute('aria-expanded','false')});document.getElementById('back-top').onclick=()=>window.scrollTo({top:0,behavior:media.matches?'instant':'smooth'});
 
 const category = code => 'index.html?category=' + code;
 const board = name => 'index.html?page=' + name;
 const menuGroups = structuredClone(managedModel.menuDefaults);
-const menuKeys = ['001','premium','002','005','business','notice'];
+const menuKeys = [...managedModel.menuIds];
 const menuEdits = managedContent.navigation || {};
+for (const [key,edit] of Object.entries(menuEdits)) {
+  if (!key.startsWith('nav-') || !edit?.title) continue;
+  menuKeys.push(key);
+  menuGroups.push([edit.title,'index.html',[]]);
+}
 const updatedMenu = menuGroups.map(([label,href,children],index)=>{
   const edit = menuEdits[menuKeys[index]] || {};
   return {group:[edit.title || label,managedModel?.safeUrl(edit.link)||href,Array.isArray(edit.entries) ? edit.entries : children,menuKeys[index]],order:Number.isFinite(edit.order)?edit.order:index,hidden:edit.hidden};
@@ -406,7 +413,7 @@ function openProduct(product) {
         <p class="price-line detail-price-block">${priceMarkup(product)}</p>
         <p class="detail-lead">${product.lead ? escapeText(product.lead) : flavor || pair ? [flavor && escapeText(flavor),pair && escapeText(pair)+"와 함께 즐기기 좋습니다."].filter(Boolean).join("<br>") : "상품의 스타일을 살펴보고, 함께 즐길 음식을 골라보세요."}</p>
         <dl class="detail-facts">
-          ${facts.producer ? fact('생산자',facts.producer) : ''}${facts.vintage ? fact('빈티지',facts.vintage) : ''}${fact('지역',facts.origin)}${fact(isWine ? '품종' : '종류',facts.grape)}${fact('용량',facts.volume)}${product.type==='olive'?'':fact('알코올 도수',facts.alcohol)}
+          ${facts.producer ? fact('생산자',facts.producer) : ''}${facts.vintage ? fact('빈티지',facts.vintage) : ''}${product.country ? fact('생산국',product.country) : ''}${fact('지역',facts.origin || product.country)}${fact(isWine ? '품종' : '종류',facts.grape)}${fact('용량',facts.volume)}${product.type==='olive'?'':fact('알코올 도수',facts.alcohol)}
           <div class="benefit-row"><dt>구매혜택</dt><dd><span class="mileage-icon" aria-hidden="true">M</span> 적립 마일리지 ${product.id === '1000001920' ? '<strong>+230원</strong> <span class="benefit-hint">(상품: 230원)</span>' : '<a class="benefit-link" href="' + detail(product) + '" target="_blank" rel="noopener">혜택 확인</a>'}</dd></div>
         </dl>
         <p class="fact-note">알코올 도수는 빈티지에 따라 편차가 있을 수 있습니다.</p>
@@ -515,6 +522,7 @@ const viewParams = new URLSearchParams(location.search);
 const viewCategory = viewParams.get('category');
 const viewPage = viewParams.get('page');
 const viewSearch = viewParams.get('search');
+const viewCountry = viewParams.get('country') || '';
 const screen = document.getElementById('site-screen');
 function escapeText(value) {return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function activateScreen() {
@@ -542,14 +550,18 @@ function catalogScreen(code) {
  const roots=code==='premium'?['premium']:code==='003'?['003']:code==='005'||code==='006'?['005','006']:code==='007'?['007']:code.startsWith('004')||['002','009'].includes(code)?['002','009','004','004001','004002','004003','004004']:['001','001002','001004','001005','001006','001007','001008','001009'];
  document.body.classList.toggle('premium-collection-page',code==='premium');
  const activeRoot = roots.includes(code) ? code : code.slice(0, 6);
+ const collection = categoryItems(code);
+ const countries = [...new Set(collection.map(managedModel.productCountry).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ko'));
+ const countryFilter = countries.length ? `<label class="collection-country">생산국 <select id="collection-country"><option value="">전체 국가</option>${countries.map(country=>`<option value="${escapeText(country)}" ${viewCountry===country?'selected':''}>${escapeText(country)}</option>`).join('')}</select></label>` : '';
  const countryLinks=Object.entries(categoryNames).filter(([key])=>key.length===9 && key.startsWith(code.slice(0,6))).sort((a,b)=>a[1].localeCompare(b[1],'ko'));
  screen.innerHTML=pageHeader('SEOUL WINE COLLECTION',title,'취향에 맞는 한 병을 찾아보세요.')+
  `<nav class="collection-tabs" aria-label="주류 분류">${roots.map(key=>`<a class="${key===activeRoot?'active':''}" ${key===activeRoot?'aria-current="'+(key===code?'page':'true')+'"':''} href="index.html?category=${key}">${escapeText(categoryNames[key])}</a>`).join('')}</nav>`+
  (code.startsWith('001002')||code.startsWith('001004')?`<nav class="country-tabs" aria-label="국가 분류">${countryLinks.map(([key,name])=>`<a href="index.html?category=${key}" class="${code===key?'active':''}">${name.replace(' 레드 와인','').replace(' 화이트 와인','')}</a>`).join('')}</nav>`:'')+
- '<div class="collection-toolbar"><p id="collection-count" role="status"></p><div><input id="collection-search" type="search" aria-label="상품 검색" placeholder="상품명으로 검색"><div class="sort-control"><select id="collection-sort" aria-label="상품 정렬" hidden tabindex="-1"><option value="default">기본순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select><button id="sort-trigger" class="sort-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-options"><span>기본순</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="sort-options" class="sort-options" role="listbox" aria-label="상품 정렬" hidden><button type="button" role="option" aria-selected="true" data-sort="default">기본순</button><button type="button" role="option" aria-selected="false" data-sort="low">낮은 가격순</button><button type="button" role="option" aria-selected="false" data-sort="high">높은 가격순</button><button type="button" role="option" aria-selected="false" data-sort="name">이름순</button></div></div></div></div><div id="collection-grid" class="product-grid five"></div><nav id="collection-pages" class="collection-pages" aria-label="상품 페이지"></nav>';
+ countryFilter + '<div class="collection-toolbar"><p id="collection-count" role="status"></p><div><input id="collection-search" type="search" aria-label="상품 검색" placeholder="상품명으로 검색"><div class="sort-control"><select id="collection-sort" aria-label="상품 정렬" hidden tabindex="-1"><option value="default">기본순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select><button id="sort-trigger" class="sort-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-options"><span>기본순</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="sort-options" class="sort-options" role="listbox" aria-label="상품 정렬" hidden><button type="button" role="option" aria-selected="true" data-sort="default">기본순</button><button type="button" role="option" aria-selected="false" data-sort="low">낮은 가격순</button><button type="button" role="option" aria-selected="false" data-sort="high">높은 가격순</button><button type="button" role="option" aria-selected="false" data-sort="name">이름순</button></div></div></div></div><div id="collection-grid" class="product-grid five"></div><nav id="collection-pages" class="collection-pages" aria-label="상품 페이지"></nav>';
  let page=1;
  const search=document.getElementById('collection-search'),sort=document.getElementById('collection-sort');
  search.value=viewSearch || '';
+ document.getElementById('collection-country')?.addEventListener('change',()=>{page=1;draw()});
 
  const sortTrigger=document.getElementById('sort-trigger'),sortOptions=document.getElementById('sort-options');
  const sortButtons=[...sortOptions.querySelectorAll('[data-sort]')];
@@ -563,7 +575,8 @@ function catalogScreen(code) {
  sortTrigger.onkeydown=e=>{if(e.key==='Escape')closeSort();if(e.key==='ArrowDown'){e.preventDefault();sortOptions.hidden=false;sortTrigger.setAttribute('aria-expanded','true');sortButtons[0]?.focus()}};
 
  function draw(){
- let items=categoryItems(code).filter(p=>(p.name+' '+p.en).toLowerCase().includes(search.value.trim().toLowerCase()));
+ const country = document.getElementById('collection-country')?.value;
+ let items=collection.filter(p=>(!country || managedModel.productCountry(p)===country)).filter(p=>(p.name+' '+p.en).toLowerCase().includes(search.value.trim().toLowerCase()));
  if(sort.value==='low')items.sort((a,b)=>(a.price||Infinity)-(b.price||Infinity));
  if(sort.value==='high')items.sort((a,b)=>b.price-a.price);
  if(sort.value==='name')items.sort((a,b)=>a.name.localeCompare(b.name,'ko'));

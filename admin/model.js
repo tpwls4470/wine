@@ -21,7 +21,7 @@
   const ids = value => [...new Set(String(value || '').split(/[\s,]+/).filter(validId))];
   function mergeProduct(base, edit, id, demo = false) {
     if (!edit || typeof edit !== 'object' || !validId(id)) return base;
-    const fields = ['name','en','sku','type','status','lead','flavor','pair','price','old','categories','purposes','scores','gallery'];
+    const fields = ['name','en','sku','type','status','lead','flavor','pair','price','old','categories','purposes','scores','gallery','country','featured'];
     const overrides = Object.fromEntries(fields.filter(key=>Object.hasOwn(edit,key)).map(key=>[key,edit[key]]));
     const product = {...base,...overrides,id,facts:{...base?.facts,...edit.facts}};
     for (const key of ['name','en','sku','lead','flavor','pair']) product[key] = typeof product[key] === 'string' ? product[key] : '';
@@ -79,7 +79,26 @@
     ]]
   ];
   
-  const api={menuDefaults,types,typeCodes,statuses,empty,data,esc,safeUrl,imageUrl,validId,ids,mergeProduct};
+  const menuIds = ['001','premium','002','005','business','notice'];
+  const countries = ['기타 국가','뉴질랜드','독일','미국','스페인','아르헨티나','영국','이탈리아','일본','칠레','포르투갈','프랑스','한국','호주','남아프리카공화국','오스트리아','캐나다','중국'];
+  function productCountry(product) {
+    if (product.country) return product.country;
+    const origin = product.facts?.origin || '';
+    const mapped = menuDefaults[0][2].flatMap(entry=>entry[2] || []).find(([,code])=>product.categories?.includes(code));
+    return countries.find(country=>origin.includes(country)) || (mapped?.[0] === '기타' ? '기타 국가' : mapped?.[0]) || '';
+  }
+  function productCategories(type,country,extras) {
+    const code = typeCodes[type];
+    const group = menuDefaults[0][2].find(entry=>entry[1] === category(code));
+    const child = group?.[2]?.find(([label])=>label === country || (label === '기타' && country === '기타 국가'));
+    return [...new Set([child?.[1] || code,...extras].filter(Boolean))];
+  }
+  function homeGroup(product) {
+    if (product.purposes?.includes('premium')) return 'premium';
+    if (typeCodes[product.type]?.startsWith('001')) return 'popular';
+    return ['spirit','cognac','sake','liqueur','other'].includes(product.type) ? 'spirits' : '';
+  }
+  const api={menuDefaults,menuIds,countries,productCountry,productCategories,homeGroup,types,typeCodes,statuses,empty,data,esc,safeUrl,imageUrl,validId,ids,mergeProduct};
   if (typeof module === 'object') module.exports = api;
   else window.WineAdminModel = api;
 })();

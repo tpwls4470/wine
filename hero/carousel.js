@@ -89,7 +89,8 @@ const HX = (() => {
     return `
     <div class="slide s-${esc(b.key)}${DARK.has(b.key) ? ' dark' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${d.banners.length}" data-kpi="${kpiAt}">
       <div class="hx-bg" aria-hidden="true"><div class="hx-par">${bg[0]}<canvas class="hx-cv"></canvas>${bg[1]}</div></div>
-      <div class="in">
+      ${b.fullBanner ? `<a class="hx-uploaded-banner" href="${esc(primaryLink)}" target="_parent" aria-label="${esc(b.eyebrow)}"><img src="${esc(b.items[0].img)}" alt="${esc(b.eyebrow)}"></a>` : ''}
+      <div class="in" ${b.fullBanner?'inert style="visibility:hidden"':''}>
         <div class="hx-copy">${copy}</div>
         <div class="hx-stage"><div class="hx-fx" aria-hidden="true">${bg[2]}</div><div class="hx-grp">${photos}</div></div>
       </div>${b.key === 'gift' ? '\n      <canvas class="hx-fg" aria-hidden="true"></canvas>' : ''}
@@ -668,8 +669,11 @@ try {
       return {...item, order:Number.isFinite(edit.order)?edit.order:index,
         title: edit.title || item.title, lead:edit.description || item.lead, cta:edit.cta || item.cta,
         link:url.startsWith('index.html') ? '../'+url : url,
-        customImage:Boolean(photo), items:photo ? [{name:edit.title || item.eyebrow,img:photo}] : item.items};
+        fullBanner:Boolean(photo && edit.fullBanner), customImage:Boolean(photo), items:photo ? [{name:edit.title || item.eyebrow,img:photo}] : item.items};
     }).sort((a,b)=>a.order-b.order);
   }
 } catch { /* Standalone hero keeps its default slides. */ }
-HX.init({banners:managedBanners.length ? managedBanners : BANNERS});
+const requestedSlide = new URLSearchParams(location.search).get('slide');
+const singleSlide = BANNERS.find(banner=>banner.key===requestedSlide);
+if (singleSlide) document.documentElement.classList.add('hero-single-preview');
+HX.init({banners:singleSlide ? [singleSlide] : managedBanners.length ? managedBanners : BANNERS});
