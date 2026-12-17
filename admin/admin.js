@@ -1,15 +1,23 @@
 import {backend} from './backend.js';
 
-const {types,statuses,data,esc,imageUrl,safeUrl,ids,mergeProduct} = window.WineAdminModel;
+const {types,statuses,data,esc,imageUrl,safeUrl,mergeProduct} = window.WineAdminModel;
 const app = document.querySelector('#app');
 const {menuIds,menuDefaults,countries,productCountry,productCategories,homeGroup} = window.WineAdminModel;
 let previewUrls = [];
 const base = new Map(catalog.map(product => [product.id,product]));
 const nav = {dashboard:'대시보드',products:'상품 관리',banners:'홈 배너',home:'홈 섹션',pages:'안내 페이지',navigation:'상단 메뉴',categories:'카테고리',settings:'운영 정보',history:'게시 이력'};
 const bannerKeys = {gift:'연말 선물',b2b:'와인 소개',premium:'프리미엄',whisky:'스피릿',event:'기업 행사'};
-const homeKeys = {finder:'와인 찾기',popular:'베스트 셀러 와인',premium:'프리미엄 컬렉션',spirits:'스피릿 컬렉션',business:'기업 대량구매'};
+const homeKeys = {finder:'어떤 와인을 찾고 계세요?',popular:'베스트 셀러 와인',premium:'프리미엄 컬렉션',spirits:'스피릿 컬렉션',business:'기업 행사 납품, 3단계로 끝납니다'};
+const homeSubtitles = {premium:'그랑 크뤼 · 프레스티지 샴페인 · 올드 빈티지',spirits:'싱글몰트 · 블렌디드 · 꼬냑'};
+const homeLimits = {popular:5,premium:4,spirits:4};
+const homeStarts = {popular:0,premium:5,spirits:9};
 const navigationKeys = {'001':'와인',premium:'프리미엄','002':'스피릿','005':'선물 · 행사',business:'기업 · 대량구매',notice:'커뮤니티'};
-const categoryKeys = {'001':'와인','001002':'레드 와인','001004':'화이트 와인','001005':'샴페인 · 스파클링','001006':'로제 와인','001007':'주정강화 와인','001008':'논알콜 · 무알콜','002':'위스키','009':'꼬냑','005':'선물 · 행사',premium:'프리미엄 컬렉션'};
+const categoryKeys = {"001":"와인","001002":"레드 와인","001002001":"프랑스 레드 와인","001002002":"이탈리아 레드 와인","001002003":"미국 레드 와인","001002004":"스페인 레드 와인","001002005":"칠레 레드 와인","001002006":"호주 레드 와인","001002007":"기타 국가 레드 와인","001002008":"아르헨티나 레드 와인","001004":"화이트 와인","001004001":"프랑스 화이트 와인","001004002":"이탈리아 화이트 와인","001004003":"미국 화이트 와인","001004004":"뉴질랜드 화이트 와인","001004005":"스페인 화이트 와인","001004006":"기타 국가 화이트 와인","001004007":"칠레 화이트 와인","001005":"샴페인 · 스파클링","001006":"로제 와인","001007":"주정강화 와인","001008":"논알콜 · 무알콜","001009":"미니 와인","002":"위스키","003":"샴페인","004":"기타 주류","004001":"리큐르","004002":"사케","004003":"미니어처","004004":"중국 · 한국 주류","005":"와인 선물세트","006":"특가 세일 상품","007":"올리브오일","008":"기업 · 대량구매 상담","009":"꼬냑","premium":"프리미엄 컬렉션"};
+const categoryGroups = {
+  wine:['와인',Object.keys(categoryKeys).filter(key=>key.startsWith('001'))],
+  spirits:['스피릿 · 기타 주류',['002','003','004','004001','004002','004003','004004','009']],
+  special:['컬렉션 · 기획',['premium','005','006','007','008']]
+};
 const pageKeys = {company:'회사 소개',store:'매장 안내',business:'기업 대량구매',notice:'공지사항',event:'행사 · 이벤트',faq:'FAQ'};
 const labels = {country:'생산국',name:'한글 상품명',en:'영문 상품명',sku:'상품 코드',type:'주류 종류',status:'판매 상태',price:'판매가 (원)',old:'정상가 (원)',img:'대표 이미지 URL',buyUrl:'구매 링크',producer:'생산자',origin:'생산 지역',vintage:'빈티지',grape:'품종 · 원료',volume:'용량',alcohol:'도수',story:'상품 스토리',lead:'한 줄 소개',sweet:'당도 (0~5)',acid:'산도 (0~5)',body:'바디 (0~5)',tannin:'탄닌 (0~5)',flavor:'테이스팅 노트',pair:'어울리는 음식',categories:'추가 분류 코드',purposes:'추천 태그',gallery:'추가 이미지 URL (줄마다 하나)',title:'제목',subtitle:'소개 문구',description:'설명',cta:'버튼 문구',link:'버튼 링크',image:'이미지 URL',order:'노출 순서',productIds:'추천 상품번호 (쉼표 구분)',headline:'상단 안내 문구',phone:'매장 전화',address:'매장 주소',hours:'영업시간',instagram:'인스타그램 URL',kakao:'카카오톡 URL',youtube:'유튜브 URL'};
 const state = {session:null, record:null, page:'dashboard', id:null, query:'', type:'', status:'', offset:0, busy:false};
@@ -123,31 +131,84 @@ function bannerGuide(id) {
     <iframe src="../hero/index.html?slide=${encodeURIComponent(id)}" title="홈페이지 첫 화면의 기본 배너" loading="lazy" tabindex="-1"></iframe>
     <p>홈페이지 첫 화면 · ${esc(bannerKeys[id])}</p><div class="site-map-next">어떤 와인을 찾고 계세요?</div></div>`;
 }
+function homeMap(id) {
+  return `<aside class="home-map" aria-label="홈페이지 위에서 아래 순서">
+    <div class="map-brand">Seoul Wine</div><button type="button" class="map-banner" data-action="go-banners">홈 배너</button>
+    ${Object.entries(homeKeys).map(([key,title],index)=>`<button type="button" data-action="select" data-id="${key}" ${id===key?'aria-current="true"':''}><small>${index+1}</small><span>${esc(title)}</span></button>`).join('')}
+    <a href="../index.html#${id}" target="_blank" rel="noopener">홈페이지에서 위치 보기 ↗</a>
+  </aside>`;
+}
+function homeSelection(id,item) {
+  if (Array.isArray(item.productIds) && (item.customProducts || item.productIds.length)) return item.productIds;
+  const start = homeStarts[id];
+  return [...base.keys()].slice(start,start+homeLimits[id]);
+}
+function homeCards(ids) {
+  return ids.map(id=>{
+    const product = mergeProduct(base.get(id),draft().products[id],id,backend.demo);
+    return product ? `<div class="home-product-card">${thumb(photo(product.img))}<strong>${esc(product.name)}</strong>${product.status==='hidden'?'<small>홈페이지에서 숨김</small>':''}</div>` : '';
+  }).join('');
+}
+function homePicker(id,item) {
+  if (!homeLimits[id]) return '';
+  const ids = homeSelection(id,item);
+  return `<div class="full home-picker" data-picker>
+    <h3>이 구역의 추천 상품</h3>
+    <p class="muted">최대 ${homeLimits[id]}개까지 고를 수 있어요. 상품 관리에서 ‘홈 추천 상품에 표시’를 켠 상품이 앞에 표시됩니다.</p>
+    <label class="field">상품 검색<input type="search" data-home-search placeholder="상품명을 입력해 추가하세요"></label>
+    <div data-home-results></div>
+    <div data-home-selected>${homeSelected(ids)}</div>
+  </div>`;
+}
+function homeSelected(ids) {
+  const cards = ids.map(id=>`<div>${homeCards([id])}<input type="hidden" name="homeProduct" value="${esc(id)}">${action('home-remove','빼기','',id)}</div>`).join('');
+  return `<div class="home-products">${cards || '<p class="muted">선택된 상품이 없습니다.</p>'}</div>`;
+}
+function categoryTabs(id,items) {
+  return Object.values(categoryGroups).map(([label,keys])=>`<div class="category-group"><strong>${label}</strong><div class="tabbar">${keys.map(key=>action('select',esc(items[key]),key===id?'active':'',key)).join('')}</div></div>`).join('');
+}
+function categoryGuide(id,item) {
+  const parent = id.length===9 ? categoryKeys[id.slice(0,6)] : id.length===6 ? categoryKeys[id.slice(0,3)] : '전체 상품';
+  const title = item.title || categoryKeys[id];
+  return `<div class="full category-guide"><small>상품 목록 페이지</small><p>홈 / ${esc(parent)}</p><strong>${esc(title)}</strong><a href="../index.html?category=${encodeURIComponent(id)}" target="_blank" rel="noopener">상품 목록 열기 ↗</a></div>`;
+}
 function collectionForm(kind,items,fields) {
   const editingMenu = kind === 'navigation';
   const draftItems = draft()[kind];
   const id = Object.hasOwn(items,state.id) ? state.id : Object.keys(items)[0];
   const item = draftItems[id] || {};
+  const isHome = kind==='home';
+  const isCategory = kind==='categories';
   const menu = editingMenu ? menuDefaults[menuIds.indexOf(id)] || ['', '', []] : null;
   const rows = menu ? (item.entries ?? menu[2]).flatMap(([title,url,countries]) => [
     [title,url], ...(countries || []).map(([country,target])=>[country,/^\d+$/.test(target)?'index.html?category='+target:target,'country'])
   ]) : [];
-  return `<section class="panel"><h2>${nav[kind]}</h2><div class="tabbar">${Object.entries(items).map(([key,label])=>action('select',esc(label),key===id?'active':'',key)).join('')}${editingMenu?action('menu-new','상위 메뉴 추가'):''}</div>
+  return `<section class="panel"><h2>${nav[kind]}${kind==='banners'?' <small class="size-label">(1920 X 550 px)</small>':''}</h2>
+    ${isHome?'<p class="muted">왼쪽에서 홈페이지 구역을 선택해 제목과 추천 상품을 편집하세요.</p>':isCategory?'<p class="muted">상품 목록의 페이지 제목과 분류 탭 이름을 수정합니다. 메뉴 이름은 상단 메뉴에서, 상품이 속할 종류와 생산국은 상품 관리에서 바꿀 수 있어요.</p>'+categoryTabs(id,items):`<div class="tabbar">${Object.entries(items).map(([key,label])=>action('select',esc(label),key===id?'active':'',key)).join('')}${editingMenu?action('menu-new','상위 메뉴 추가'):''}</div>`}
+    ${isHome?`<div class="home-editor">${homeMap(id)}`:''}
     <form data-form="${kind}" data-key="${esc(id)}" class="form-grid">
     ${kind==='banners' ? bannerGuide(id)+'<input type="hidden" name="bannerKey" value="'+esc(id)+'">' : ''}
-    ${fields.map(name=>field(name,item[name] ?? (menu ? {title:menu[0],link:menu[1],order:Math.max(0,Object.keys(items).indexOf(id))}[name] : undefined),name==='description'?'textarea':name==='order'?'number':'text')).join('')}
+    ${isHome?`<input type="hidden" name="homeSection" value="${id}"><h3 class="full">${esc(homeKeys[id])}</h3>`:isCategory?categoryGuide(id,item):''}
+    ${fields.filter(name=>!isHome || name!=='subtitle' || Object.hasOwn(homeSubtitles,id)).map(name=>field(name,item[name] ?? (menu ? {title:menu[0],link:menu[1],order:Math.max(0,Object.keys(items).indexOf(id))}[name] : isHome ? {title:homeKeys[id],subtitle:homeSubtitles[id]}[name] : isCategory ? categoryKeys[id] : undefined),name==='description'?'textarea':name==='order'?'number':'text')).join('')}
     ${menu ? `<div class="full"><h3>하위 메뉴</h3><div data-menu-rows>${rows.map(menuRow).join('')}</div>${action('menu-add','하위 메뉴 추가')}</div>` : ''}
     ${kind==='banners'?'<label class="field full">완성된 배너 이미지 업로드<input type="file" name="upload" accept="image/webp,image/png,image/jpeg"></label>':''}
     ${['banners','home','navigation'].includes(kind)?check('hidden',editingMenu?'상단 메뉴에서 숨기기':'홈에서 숨기기',item.hidden):''}
     ${kind==='banners' && item.image ? check('resetBanner','기본 배너로 복원',false) : ''}
-    ${kind==='home'&&['popular','premium','spirits'].includes(id)?field('productIds',(item.productIds||[]).join(', ')):''}
+    ${isHome?homePicker(id,item):''}
     <div class="actions full">${submit()}${action('preview-item','미리보기')}${editingMenu?action('menu-delete','메뉴 삭제','',id):''}</div>
     ${inlinePreview()}
-    </form></section>`;
+    </form>${isHome?'</div>':''}</section>`;
 }
 function history() {
-  return `<section class="panel"><h2>게시 · 복원 기록</h2><p class="muted">복원하면 선택한 버전이 새 버전으로 공개됩니다.</p><div class="table"><table><thead><tr><th>버전</th><th>날짜</th><th>작업</th><th></th></tr></thead><tbody>
-  ${state.record.revisions.map(item=>`<tr><td>${Number(item.id)}</td><td>${new Date(item.created_at).toLocaleString('ko-KR')}</td><td>${item.action==='restore'?'복원':'게시'}</td><td>${action('restore','이 버전 복원','',item.id)}</td></tr>`).join('') || '<tr><td colspan="4">게시된 변경사항이 없습니다.</td></tr>'}</tbody></table></div></section>`;
+  const revisions = state.record.revisions;
+  const current = state.record.published?.version ?? state.record.published?.id;
+  const previous = revisions.find(item=>item.id < current);
+  return `<section class="panel"><div class="top"><h2>게시 · 복원 기록</h2>${previous?action('restore','직전 버전으로 복원','',previous.id):''}</div>
+    <p class="muted">원하는 게시본으로 돌아갈 수 있어요. 복원하면 선택한 내용이 새 버전으로 게시되고, 현재 초안은 그 내용으로 바뀝니다.</p>
+    <div class="table"><table><thead><tr><th>버전</th><th>게시 일시</th><th>작업</th><th>복원</th></tr></thead><tbody>
+    ${revisions.map(item=>`<tr><td><strong>버전 ${Number(item.id)}</strong> ${item.id===current?'<span class="history-current">현재 게시 중</span>':''}</td>
+    <td>${new Date(item.created_at).toLocaleString('ko-KR')}</td><td>${item.action==='restore'?'이전 버전 복원':'게시'}</td><td>${item.id===current?'':action('restore','이 버전으로 복원','',item.id)}</td></tr>`).join('') || '<tr><td colspan="4">게시된 변경사항이 없습니다.</td></tr>'}
+    </tbody></table></div></section>`;
 }
 function pageContent() {
   switch (state.page) {
@@ -240,7 +301,10 @@ async function readOther(kind,form,save) {
   }
   if (['banners','home','navigation'].includes(kind)) item.hidden = form.has('hidden');
   if (['banners','navigation'].includes(kind) && value(form,'order') !== '') item.order=Number(form.get('order'));
-  if (kind === 'home' && form.has('productIds')) item.productIds = ids(value(form,'productIds'));
+  if (kind === 'home' && Object.hasOwn(homeLimits,form.get('homeSection'))) {
+    item.productIds = form.getAll('homeProduct');
+    item.customProducts = true;
+  }
   return item;
 }
 
@@ -358,6 +422,11 @@ function previewForm(form, reveal = false) {
     }).filter(item=>item.title && !item.hidden).sort((a,b)=>a.order-b.order);
     const list = menuEntries(input).map(([title,,children])=>`<li>${esc(title)}${children?.length?`<ul>${children.map(([name])=>`<li>${esc(name)}</li>`).join('')}</ul>`:''}</li>`).join('');
     html = `<div class="menu-preview"><strong>Seoul Wine</strong>${menus.map(item=>`<span class="${item.key===id?'selected':''}">${esc(item.title)}</span>`).join('')}</div>${list?`<ul class="menu-children">${list}</ul>`:''}`;
+  } else if (kind === 'home') {
+    const id = form.dataset.key;
+    html = `<div class="category-guide"><h3>${esc(value(input,'title') || homeKeys[id])}</h3><p>${esc(value(input,'subtitle'))}</p><div class="home-products">${homeCards(input.getAll('homeProduct'))}</div></div>`;
+  } else if (kind === 'categories') {
+    html = categoryGuide(form.dataset.key,{title:value(input,'title')});
   } else {
     html = `<h3>${esc(value(input,'title') || nav[kind])}</h3><p>${esc(value(input,'description') || value(input,'subtitle') || value(input,'headline'))}</p>`;
   }
@@ -370,12 +439,21 @@ function updateLive(form) {
   if (form.dataset.form==='product') updateDestinations(form);
   previewForm(form);
 }
+function updateHomeSearch(form) {
+  const query = form.querySelector('[data-home-search]').value.trim().toLocaleLowerCase('ko');
+  const chosen = new FormData(form).getAll('homeProduct');
+  const matches = query ? products().filter(product=>product.status!=='hidden' && !chosen.includes(product.id) &&
+    [product.name,product.en,product.sku].some(value=>String(value || '').toLocaleLowerCase('ko').includes(query))).slice(0,8) : [];
+  form.querySelector('[data-home-results]').innerHTML = matches.length ? `<div class="home-search-results">${matches.map(product=>action('home-add',esc(product.name),'',product.id)).join('')}</div>` : query ? '<p class="muted">추가할 상품을 찾지 못했어요.</p>' : '';
+}
 app.addEventListener('submit',event=>{
   event.preventDefault();
   if (event.target.dataset.form) work(()=>saveForm(event.target));
 });
 app.addEventListener('input',event=>{
-  updateLive(event.target.closest('form'));
+  const form = event.target.closest('form');
+  if (event.target.matches('[data-home-search]')) return updateHomeSearch(form);
+  updateLive(form);
   if (event.target.id!=='search') return;
   state.query=event.target.value; state.offset=0;
   document.querySelector('#product-rows').innerHTML=productRows();
@@ -408,6 +486,15 @@ app.addEventListener('click',event=>{
   if (task==='duplicate') {
     const source=products().find(item=>item.id===id);
     navigate('products','new'); state.copy={...source,name:source.name+' 복사본'}; render();
+  }
+  if (task==='home-add' || task==='home-remove') {
+    const form = button.closest('form');
+    const selected = new FormData(form).getAll('homeProduct');
+    if (task==='home-add' && selected.length>=homeLimits[form.dataset.key]) return tell('선택한 상품을 하나 빼고 추가해 주세요.');
+    const next = task==='home-add' ? [...selected,id] : selected.filter(key=>key!==id);
+    form.querySelector('[data-home-selected]').innerHTML = homeSelected(next);
+    updateHomeSearch(form);
+    updateLive(form);
   }
   if (task==='preview-item') previewForm(button.closest('form'),true);
   if (task==='menu-new') {state.id='nav-'+crypto.randomUUID();render();}
@@ -448,7 +535,7 @@ app.addEventListener('click',event=>{
   if (task==='publish' && confirm('저장한 초안을 게시할까요? 입력 중인 변경사항은 임시저장 후 게시할 수 있습니다.')) {
     work(async()=>{await backend.write('publish',state.record.draft.version,draft());await refresh();tell('게시했습니다.');});
   }
-  if (task==='restore' && confirm('선택한 버전으로 복원하고 새로 게시할까요? 현재 초안을 교체합니다.')) {
+  if (task==='restore' && confirm(`버전 ${Number(id)}으로 복원할까요? 선택한 내용이 새 버전으로 게시되고 현재 초안도 교체됩니다.`)) {
     work(async()=>{await backend.write('restore',state.record.draft.version,null,Number(id));await refresh();tell('복원하고 게시했습니다.');});
   }
 });

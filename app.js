@@ -14,9 +14,10 @@ for (const [id, edit] of Object.entries(managedContent.products || {})) {
   else catalog.push(record);
 }
 function homeItems(key) {
-  const ids = managedContent.home?.[key]?.productIds;
+  const config = managedContent.home?.[key];
+  const ids = config?.productIds;
   const featured = catalog.filter(product=>product.featured && managedModel.homeGroup(product)===key).reverse();
-  const selected = (Array.isArray(ids) && ids.length ? ids : defaultHomeIds[key])
+  const selected = (Array.isArray(ids) && (config.customProducts || ids.length) ? ids : defaultHomeIds[key])
     .map(id=>catalog.find(p=>p.id===id)).filter(Boolean);
   return [...new Map([...featured,...selected].map(product=>[product.id,product])).values()].slice(0,key==='popular'?5:4);
 }
@@ -556,7 +557,7 @@ function catalogScreen(code) {
  const countryLinks=Object.entries(categoryNames).filter(([key])=>key.length===9 && key.startsWith(code.slice(0,6))).sort((a,b)=>a[1].localeCompare(b[1],'ko'));
  screen.innerHTML=pageHeader('SEOUL WINE COLLECTION',title,'취향에 맞는 한 병을 찾아보세요.')+
  `<nav class="collection-tabs" aria-label="주류 분류">${roots.map(key=>`<a class="${key===activeRoot?'active':''}" ${key===activeRoot?'aria-current="'+(key===code?'page':'true')+'"':''} href="index.html?category=${key}">${escapeText(categoryNames[key])}</a>`).join('')}</nav>`+
- (code.startsWith('001002')||code.startsWith('001004')?`<nav class="country-tabs" aria-label="국가 분류">${countryLinks.map(([key,name])=>`<a href="index.html?category=${key}" class="${code===key?'active':''}">${name.replace(' 레드 와인','').replace(' 화이트 와인','')}</a>`).join('')}</nav>`:'')+
+ (code.startsWith('001002')||code.startsWith('001004')?`<nav class="country-tabs" aria-label="국가 분류">${countryLinks.map(([key,name])=>`<a href="index.html?category=${key}" class="${code===key?'active':''}">${escapeText(name.replace(' 레드 와인','').replace(' 화이트 와인',''))}</a>`).join('')}</nav>`:'')+
  countryFilter + '<div class="collection-toolbar"><p id="collection-count" role="status"></p><div><input id="collection-search" type="search" aria-label="상품 검색" placeholder="상품명으로 검색"><div class="sort-control"><select id="collection-sort" aria-label="상품 정렬" hidden tabindex="-1"><option value="default">기본순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option><option value="name">이름순</option></select><button id="sort-trigger" class="sort-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-options"><span>기본순</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button><div id="sort-options" class="sort-options" role="listbox" aria-label="상품 정렬" hidden><button type="button" role="option" aria-selected="true" data-sort="default">기본순</button><button type="button" role="option" aria-selected="false" data-sort="low">낮은 가격순</button><button type="button" role="option" aria-selected="false" data-sort="high">높은 가격순</button><button type="button" role="option" aria-selected="false" data-sort="name">이름순</button></div></div></div></div><div id="collection-grid" class="product-grid five"></div><nav id="collection-pages" class="collection-pages" aria-label="상품 페이지"></nav>';
  let page=1;
  const search=document.getElementById('collection-search'),sort=document.getElementById('collection-sort');
